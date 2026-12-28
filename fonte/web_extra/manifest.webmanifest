@@ -1,0 +1,2 @@
+{"name":"O que tem no bar","short_name":"Meu bar","description":"Marque as bebidas que você tem em casa e veja o que dá para fazer, com o passo a passo.","lang":"pt-BR","start_url":"./","scope":"./","display":"standalone","background_color":"#000000","theme_color":"#000000","categories":["food","lifestyle"],
+"icons":[{"src":"icone-192.png","sizes":"192x192","type":"image/png"},{"src":"icone-512.png","sizes":"512x512","type":"image/png"},{"src":"icone-recorte.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
