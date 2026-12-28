@@ -1,0 +1,27 @@
+# Mudou algo em fonte/? Confere as receitas, monta o site e coloca no ar sozinho.
+name: publica o site
+on:
+  workflow_dispatch:
+  push: { branches: [main], paths: ['fonte/site/**', 'fonte/web_extra/**', 'fonte/*.mjs', 'fonte/package.json', '.github/workflows/publica-site.yml'] }
+permissions: { contents: write, pages: write }
+concurrency: { group: publica, cancel-in-progress: false }
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: confere e monta
+        working-directory: fonte
+        run: npm install --silent --no-audit --no-fund && npm run --silent monta
+      - name: coloca no ar
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          cp -R fonte/web/. .
+          git add -A
+          if git diff --cached --quiet; then echo 'nada mudou no site'; exit 0; fi
+          git config user.name 'publica o site'; git config user.email 'publica@users.noreply.github.com'
+          git commit -qm 'Site montado' && git push -q
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq .status

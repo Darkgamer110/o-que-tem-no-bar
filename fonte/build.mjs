@@ -1,6 +1,6 @@
-// Junta e encolhe o site: node build.mjs  (lê site/, grava pronto/)
+// Junta e encolhe o site: npm run monta  (lê site/, grava web/ para o site e pronto/ para a versão do Claude)
 import fs from 'fs';import vm from 'vm';import {createRequire} from 'module';
-const {buildSync,transformSync}=createRequire('/tmp/esb/node_modules/')('esbuild');
+const {transformSync}=createRequire(import.meta.url)('esbuild');
 const S=new URL('./site/',import.meta.url),D=new URL('./pronto/',import.meta.url),le=f=>fs.readFileSync(new URL(f,S),'utf8');
 let dados=le('dados.js');
 // marca os enfeites aqui, uma vez, para o celular não ter que refazer essa conta toda vez que abre
@@ -36,3 +36,8 @@ fs.writeFileSync(new URL('index.html',W),w);fs.writeFileSync(new URL('app.js',W)
 fs.mkdirSync(new URL('./apk/assets/',import.meta.url),{recursive:true});
 fs.writeFileSync(new URL('./apk/assets/sem-internet.html',import.meta.url),w.replace(/<link rel="(manifest|icon|apple-touch-icon|preload)"[^>]*>/g,'').replace('url(archivo.woff2)',()=>'url(data:font/woff2;base64,'+lx('archivo.woff2').toString('base64')+')').replace(/<script src="app\.js[^"]*" defer><\/script>\n/,'').replace('</body>',()=>'<script>'+js.replace(/<\/script/g,'<\\/script')+'</script></body>'));
 console.log('versão web',v);
+// lista dos nomes de ingrediente aceitos nas receitas, para quem edita à mão
+const c3=vm.createContext({document:{getElementById(){}}});vm.runInContext(dados+';var _I=I,_C=CATS,_B=BASE',c3);
+let md='# Nomes de ingrediente para usar nas receitas\n\nEscreva o nome da esquerda em `fonte/site/dados.js`. Este arquivo é feito sozinho.\n\n**Sempre à mão:** '+Object.entries(c3._B).map(([k,n])=>`\`${k}\` ${n}`).join(', ')+'\n';
+for(const p of'bc')for(const[k,ids]of Object.entries(c3._C[p]))md+=`\n**${k}:** `+ids.filter(i=>!c3._I[i].tipo).map(i=>`\`${i}\` ${c3._I[i].n}`).join(', ')+'\n';
+fs.writeFileSync(new URL('./INGREDIENTES.md',import.meta.url),md);

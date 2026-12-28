@@ -1,0 +1,10 @@
+fonte/web/
+fonte/pronto/
+fonte/node_modules/
+fonte/package-lock.json
+fonte/apk/out/
+fonte/apk/sdk/
+fonte/apk/assets/
+fonte/apk/chave/
+*.jks
+senha.txt

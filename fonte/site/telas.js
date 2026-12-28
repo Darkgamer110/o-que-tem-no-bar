@@ -225,6 +225,10 @@ const limpo=(v,n=0)=>typeof v=='string'?v.replace(/[<>`]/g,'').slice(0,400):type
 const COR=/^#[0-9a-f]{6}$/i,receitaOk=r=>r&&/^[\w-]+$/.test(r.id)&&typeof r.n=='string'&&r.g in COPO&&Array.isArray(r.c)&&r.c.every(c=>COR.test(c))&&Array.isArray(r.s)&&r.s.every(x=>typeof x=='string')&&Array.isArray(r.it)&&r.it.every(t=>t&&typeof t.q=='number'&&/^[\p{L} ]{1,24}$/u.test(t.u)&&Array.isArray(t.a)&&t.a.every(a=>/^[\w-]+$/.test(a)));
 const deCod=async t=>{const m=/BAR1\.([A-Za-z0-9+/=\r\n]+)/.exec(String(t));if(!m)return null;let o;try{o=JSON.parse(new TextDecoder().decode(await passa(Uint8Array.from(atob(m[1].replace(/\s/g,'')),c=>c.charCodeAt(0)),DecompressionStream)))}catch{return null}
  const s={};for(const[k,v]of Object.entries(o||{}).slice(0,3000)){if(!v||typeof v!='object'||!/^([irfq]-[\w-]+|p-festa|p-copos)$/.test(k))continue;if(k[0]=='q'){if(FOTO.test(v.d)&&v.d.length<9e4)s[k]={k:'q',d:v.d}}else{const x=limpo(v);if(k.startsWith('r-')&&(!receitaOk(x.r)||k!='r-'+x.r.id))continue;s[k]=x}}return s};
+// número do APK mais novo. Quem abre o site por um app mais antigo vê o aviso com o link
+const APK_ATUAL=1;
+const meuApk=+(/OQueTemNoBar\/(\d+)/.exec(navigator.userAgent)||[])[1]||0;
+if(meuApk&&meuApk<APK_ATUAL)$('novoapk').hidden=false;
 const noClaude=!!window.claude,noApp=/OQueTemNoBar/.test(navigator.userAgent),noAndroid=/Android/.test(navigator.userAgent),noIphone=/iPhone|iPad/.test(navigator.userAgent),jaInstalado=noApp||matchMedia('(display-mode:standalone)').matches;let pedeInstalar=null;
 const abreDados=()=>{const inst=!noClaude&&!jaInstalado;$('dd').textContent=inst?'Instalar e levar meus dados':'Levar meus dados';$('d-app').hidden=!inst;$('d-apk').hidden=!noAndroid;$('d-inst').hidden=noAndroid||!pedeInstalar;
  $('d-como').textContent=noAndroid?'Abra o arquivo baixado e permita a instalação quando o celular perguntar. Depois disso o app se atualiza sozinho.':noIphone?'No iPhone: abra no Safari, toque em Compartilhar e em Adicionar à Tela de Início.':'No celular Android, abra este mesmo endereço para baixar o app.';

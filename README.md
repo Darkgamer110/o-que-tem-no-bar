@@ -8,17 +8,33 @@ Marque as bebidas que você tem em casa e veja o que dá para fazer, com o passo
 
 ## Como atualizar
 
-O app abre o próprio site, então basta atualizar o site: o celular recebe a versão nova na próxima vez que abrir com internet. Não precisa instalar o APK de novo.
+O app abre o próprio site. Mudou o site, mudou o app: não precisa instalar o APK de novo.
 
-1. Mude os arquivos em `fonte/site/`. As receitas ficam em `dados.js`, uma por linha: `nome|copo|#cor1,#cor2|ingrediente=quantidade unidade,...|passo;passo|dica`. `?` marca opcional e `*` marca enfeite.
-2. Rode `node build.mjs`, que junta tudo em `web/`.
-3. Envie o conteúdo de `web/` para a raiz deste repositório. O GitHub publica em um ou dois minutos.
+**Jeito mais fácil:** peça ao Claude, em qualquer conversa com o GitHub conectado: "atualiza o repositório o-que-tem-no-bar: ...".
 
-O APK só precisa ser refeito para mudar nome, ícone ou o que é do Android (`fonte/apk/`). A chave de assinatura não fica aqui: sem ela, uma versão nova do APK não instala por cima da antiga.
+**À mão, pelo navegador:**
+
+1. Abra [`fonte/site/dados.js`](https://github.com/Darkgamer110/o-que-tem-no-bar/edit/main/fonte/site/dados.js).
+2. Procure por `const R=(` e cole a receita nova em uma linha logo abaixo:
+
+   ```
+   Meu drink|high|#f0c040,#fcecb0|vodka=50 ml,limao=1 un,gelo=1 copo,hortela=3 folha*|Encha o copo de gelo.;Junte a vodka e o suco do limão e mexa.|Dica, se quiser.
+   ```
+
+   - Ordem: nome, copo, duas cores, ingredientes, passos (separados por `;`) e dica.
+   - Copos: `rocks` baixo, `high` alto, `mart` taça de coquetel, `wine` taça grande, `flute` espumante, `mug` caneca, `shot` dose, `coupe`, `cobre`, `copao`.
+   - `?` depois da quantidade é opcional e `*` é só enfeite. Os nomes aceitos estão em [`fonte/INGREDIENTES.md`](fonte/INGREDIENTES.md).
+3. Toque em **Commit changes**. Em uns 2 minutos o site e o app estão atualizados.
+
+Se algo estiver escrito errado, nada vai para o ar: a aba **Actions** mostra a linha e o que arrumar.
+
+## Quando o APK muda
+
+Só para trocar nome, ícone ou algo do Android (`fonte/apk/`). Aumente o número da versão em `AndroidManifest.xml`, em `Principal.java` (`OQueTemNoBar/N`) e em `telas.js` (`APK_ATUAL`), monte com `fonte/apk/monta.sh` usando a chave de assinatura, que não fica aqui, e troque o arquivo em `app/`. Quem tem o app antigo vê no menu "Tem versão nova do app: baixar".
 
 ## O que fica salvo
 
-O que cada pessoa marca e cria fica só no aparelho dela. Em "Levar meus dados" dá para copiar um código e colar em outro aparelho.
+O que cada pessoa marca e cria fica só no aparelho dela. Em "Levar meus dados" dá para copiar um código e colar em outro aparelho. Atualizar o site não apaga nada.
 
 Bebidas com álcool são só para maiores de 18 anos. Se beber, não dirija.
 
