@@ -1,0 +1,21 @@
+# Instala o APK num Android de verdade (emulador), abre com e sem internet e guarda as telas no ramo "teste"
+name: testa o app
+on:
+  workflow_dispatch:
+  push: { paths: ['app/**', 'teste/**', '.github/workflows/testa-app.yml'], branches: [main] }
+permissions: { contents: write }
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with: { api-level: 34, arch: x86_64, target: google_apis, profile: pixel_6, disable-animations: false, script: bash teste/app.sh }
+      - if: always()
+        run: |
+          git config user.name teste; git config user.email teste@users.noreply.github.com
+          git checkout --orphan teste-telas; git rm -rfq --cached .; git add -f saida; git commit -qm telas; git push -f origin teste-telas
