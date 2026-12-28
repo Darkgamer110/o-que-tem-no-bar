@@ -15,7 +15,8 @@ const ICU={coqueteleira:ic('<path d="M10 2h4v3h-4ZM8.500 5h7l1.500 5H7ZM6.500 10
 const ENF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9.500"/><circle cx="12" cy="12" r="7"/><path d="M12 5v14M5 12h14M7 7l10 10M17 7 7 17"/></svg>';
 
 // ---------- números do menu e da barra ----------
-function contas(){const np=todasR().filter(r=>!falta(r).length&&!r.ia&&(!ui.semalc||!comAlc(r))).length,nb=meus('b').length,nc=meus('c').length,t=np?np+(np>1?' receitas prontas':' receita pronta'):'Nenhuma receita pronta ainda';
+const okAlc=r=>!ui.alc||(ui.alc=='com')==!!comAlc(r);
+function contas(){const np=todasR().filter(r=>!falta(r).length&&!r.ia&&okAlc(r)).length,nb=meus('b').length,nc=meus('c').length,t=np?np+(np>1?' receitas prontas':' receita pronta'):'Nenhuma receita pronta ainda';
  $('n-r').textContent=$('conta').textContent=t;$('n-m').textContent=nb+nc?`${nb} ${nb==1?'bebida':'bebidas'} e ${nc} ${nc==1?'complemento':'complementos'}`:'Marque o que você tem';
  $('n-f').textContent='O que beber agora e quanto comprar';$('aba-b').textContent=`Bebidas (${nb})`;$('aba-c').textContent=`Complementos (${nc})`}
 
@@ -41,16 +42,16 @@ const KITS={'Whisky e energético':['m-red-label','m-red-bull','gelo_coco','m-co
 const kits=()=>`<div class="row">${Object.keys(KITS).map(k=>`<button class="pill" data-kit="${k}">${k}</button>`).join('')}</div>`;
 const EST='<i class="fama" role="img" aria-label="Famosa">★</i>',est=r=>FAMA.has(r.id)?EST:'';
 const resumo=r=>esc((TB[r.id]?TB[r.id]+'. ':'')+partes(r).map(nomeIt).join(', '))+(comAlc(r)?'':'. Sem álcool');
-function lista(){const todas=todasR(),n1=r=>falta(r).length,ok=r=>!ui.semalc||!comAlc(r),prontas=todas.filter(r=>!n1(r)&&!r.ia||r.ia),umas=todas.filter(r=>n1(r)==1),minhas=criadas();
+function lista(){const todas=todasR(),n1=r=>falta(r).length,ok=okAlc,prontas=todas.filter(r=>!n1(r)&&!r.ia||r.ia),umas=todas.filter(r=>n1(r)==1),minhas=criadas();
  const M={prontas:['Dá para fazer',prontas],falta1:['Falta 1 item',umas],favoritas:['Favoritas',todas.filter(fav)],famosas:['★ Famosas',todas.filter(r=>FAMA.has(r.id))],...(minhas.length?{minhas:['Minhas',minhas]}:{}),todas:['Todas',todas]};if(!M[ui.modo])ui.modo='prontas';
- const el=$('modos'),sx=el.scrollLeft;el.innerHTML=Object.keys(M).map(k=>`<button data-modo="${k}" aria-pressed="${k==ui.modo}">${M[k][0]} (${M[k][1].filter(ok).length})</button>`).join('');el.scrollLeft=sx;$('semalc').setAttribute('aria-pressed',ui.semalc);
+ const el=$('modos'),sx=el.scrollLeft;el.innerHTML=Object.keys(M).map(k=>`<button data-modo="${k}" aria-pressed="${k==ui.modo}">${M[k][0]} (${M[k][1].filter(ok).length})</button>`).join('');el.scrollLeft=sx;$('semalc').setAttribute('aria-pressed',ui.alc=='sem');$('comalc').setAttribute('aria-pressed',ui.alc=='com');
  const np=prontas.filter(ok).length;$('titulo').textContent=np?np+(np>1?' receitas para fazer agora':' receita para fazer agora'):'Receitas';$('sorteio').hidden=!np;
  const q=norm(ui.buscar);let l=M[ui.modo][1].filter(ok).filter(r=>!q||textoDe(r).includes(q));
  const n={};umas.filter(ok).forEach(r=>falta(r)[0].a.forEach(i=>n[i]=(n[i]||0)+1));const top=Object.entries(n).sort((a,b)=>b[1]-a[1]).slice(0,8),c=$('compra'),cx=c.scrollLeft;
  c.hidden=ui.modo!='falta1'||!top.length;c.innerHTML=top.map(([i,k])=>`<button data-compra="${esc(i)}" aria-pressed="${ui.compra==i}">Com ${esc(min(inf(i)?.n||''))}: +${k}</button>`).join('');c.scrollLeft=cx;
  if(ui.compra&&ui.modo=='falta1')l=l.filter(r=>falta(r)[0].a.includes(ui.compra));
  const tenho=new Map(l.map(r=>[r,r.it.filter(t=>!t.a?.some(i=>i in BASE)&&t.a?.some(tem)).length]));
- const fm=r=>FAMA.has(r.id),vazioBar=!meus().length;if(/todas|famosas/.test(ui.modo))l=[...l].sort((a,b)=>(vazioBar?0:n1(a)-n1(b))||fm(b)-fm(a));if(ui.modo=='prontas')l.sort((a,b)=>tenho.get(b)-tenho.get(a)||fm(b)-fm(a));if(ui.modo=='falta1')l.sort((a,b)=>fm(b)-fm(a));
+ const fm=r=>-(FO.get(r.id)??999),vazioBar=!meus().length;if(/todas|famosas/.test(ui.modo))l=[...l].sort((a,b)=>(vazioBar?0:n1(a)-n1(b))||fm(b)-fm(a));if(ui.modo=='prontas')l.sort((a,b)=>tenho.get(b)-tenho.get(a)||fm(b)-fm(a));if(ui.modo=='falta1')l.sort((a,b)=>fm(b)-fm(a));
  if(q){const no=r=>{const n=norm(r.n+' '+(TB[r.id]||''));return n.startsWith(q)?0:n.includes(q)?1:2};l=l.map(r=>[r,no(r)]).sort((a,b)=>a[1]-b[1]).map(x=>x[0])}
  if(ui.modo=='prontas'&&l.length&&l.length<9&&!q)l=[...l,...umas.filter(ok).slice(0,12)];
  const vz=!l.length&&!q&&!meus().length,cartao=r=>{const f=falta(r);return`<button data-r="${esc(r.id)}">${mini(r.id)}<h3>${esc(r.n)}${est(r)}</h3><em class="${f.length?'':'ok'}">${f.length?(f.length==1?'Falta '+esc(nomeMin(f[0])):'Faltam '+f.length+' itens'):'Pronta'}</em><small>${resumo(r)}</small></button>`},
@@ -204,9 +205,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  else if(s.ir)entra(b,()=>location.hash=s.ir);
  else if(s.modo){ui.modo=s.modo;ui.compra=null;lista();$('lista').scrollTop=0;foco(`[data-modo="${s.modo}"]`)}
  else if(s.compra){ui.compra=ui.compra==s.compra?null:s.compra;lista();$('lista').scrollTop=0;foco(`[data-compra="${s.compra}"]`)}
- else if(b.id=='semalc'){ui.semalc=!ui.semalc;contas();lista();foco('#semalc')}
+ else if(b.id=='semalc'||b.id=='comalc'){const a=b.id.slice(0,3);ui.alc=ui.alc==a?'':a;contas();lista();foco('#'+b.id)}
  else if(b.id=='abreia')$('dia').showModal();
- else if(b.id=='sorteio')surpresa(todasR().filter(r=>!falta(r).length&&(!ui.semalc||!comAlc(r))));
+ else if(b.id=='sorteio')surpresa(todasR().filter(r=>!falta(r).length&&okAlc(r)));
  else if(s.esc)entra(b,()=>responde($('anada').dataset.p,s.esc));
  else if(b.id=='anada')responde(s.p,s.p=='base'?'zero':null);
  else if(s.avolta!=null)location.hash=ui.ag.r.length?hashAgora(ui.ag.r.length-1):'festa';

@@ -4,7 +4,7 @@ let base=lido('bar-base',{}),pend=lido('bar-pend',{}),col=null,gravando=false;
 // as fotos ficam fora da cópia local da base, para não encher o navegador
 const guarda=()=>{const poe=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
  poe('bar-base',col?Object.fromEntries(Object.entries(base).filter(([k])=>!k.startsWith('q-'))):base);poe('bar-pend',pend)};
-const ui={lado:'b',catb:'Whisky',catc:'Energéticos',modo:'prontas',semalc:false,compra:null,busca:'',buscar:'',buscaf:'',buscag:'',pedido:'',ag:{r:[],l:[],k:0},cr:null};
+const ui={lado:'b',catb:'Whisky',catc:'Energéticos',modo:'prontas',alc:'',compra:null,busca:'',buscar:'',buscaf:'',buscag:'',pedido:'',ag:{r:[],l:[],k:0},cr:null};
 const docs=()=>{const o={...base,...pend};for(const k in o)if(!o[k])delete o[k];return o};
 // D: todos os registros. HA: o que a pessoa tem, por item e por tipo. X: itens que ela cadastrou
 let D,HA,X,FT,RS,RM,BU,pref={},aqui=new Set; // aqui: o que foi dito em “O que beber agora”

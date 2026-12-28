@@ -66,14 +66,14 @@ public class Principal extends Activity {
     private void usaReserva() {
         if (reserva) return;
         reserva = true;
-        web.post(() -> {
+        web.post(new Runnable() { @Override public void run() {
             try (InputStream i = getAssets().open("sem-internet.html")) {
                 ByteArrayOutputStream o = new ByteArrayOutputStream();
                 byte[] b = new byte[16384];
                 for (int n; (n = i.read(b)) > 0; ) o.write(b, 0, n);
                 web.loadDataWithBaseURL(SITE, o.toString("UTF-8"), "text/html", "UTF-8", SITE);
             } catch (java.io.IOException e) { finish(); }
-        });
+        } });
     }
 
     @Override protected void onActivityResult(int pedido, int resultado, Intent dados) {
@@ -85,12 +85,12 @@ public class Principal extends Activity {
 
     /** Voltar: fecha a janelinha aberta, depois volta uma tela e, no menu, sai do app. */
     @Override public void onBackPressed() {
-        web.evaluateJavascript("(()=>{const d=document.querySelector('dialog[open]');if(d){d.close();return 1}return document.querySelector('main').dataset.v=='inicio'?2:0})()", r -> {
+        web.evaluateJavascript("(()=>{const d=document.querySelector('dialog[open]');if(d){d.close();return 1}return document.querySelector('main').dataset.v=='inicio'?2:0})()", new ValueCallback<String>() { @Override public void onReceiveValue(String r) {
             if ("1".equals(r)) return;
             if ("0".equals(r) && web.canGoBack()) web.goBack();
             else if ("0".equals(r)) web.evaluateJavascript("location.hash='inicio'", null);
             else moveTaskToBack(true);
-        });
+        } });
     }
 
     @Override protected void onSaveInstanceState(Bundle b) { super.onSaveInstanceState(b); if (!reserva) web.saveState(b); }
