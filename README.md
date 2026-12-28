@@ -15,7 +15,7 @@ O app abre o próprio site. Mudou o site, mudou o app: não precisa instalar o A
 **À mão, pelo navegador:**
 
 1. Abra [`fonte/site/dados.js`](https://github.com/Darkgamer110/o-que-tem-no-bar/edit/main/fonte/site/dados.js).
-2. Procure por `const R=(` e cole a receita nova em uma linha logo abaixo:
+2. Procure por `RECEITAS: cole` e cole a receita nova em uma linha só dela, logo abaixo de `const R=(`:
 
    ```
    Meu drink|high|#f0c040,#fcecb0|vodka=50 ml,limao=1 un,gelo=1 copo,hortela=3 folha*|Encha o copo de gelo.;Junte a vodka e o suco do limão e mexa.|Dica, se quiser.
@@ -25,6 +25,12 @@ O app abre o próprio site. Mudou o site, mudou o app: não precisa instalar o A
    - Copos: `rocks` baixo, `high` alto, `mart` taça de coquetel, `wine` taça grande, `flute` espumante, `mug` caneca, `shot` dose, `coupe`, `cobre`, `copao`.
    - `?` depois da quantidade é opcional e `*` é só enfeite. Os nomes aceitos estão em [`fonte/INGREDIENTES.md`](fonte/INGREDIENTES.md).
 3. Toque em **Commit changes**. Em uns 2 minutos o site e o app estão atualizados.
+
+O desenho do drink, a animação do preparo, o tempo, a força, o rendimento, os utensílios e a troca de copo saem sozinhos da receita. Para ficar certo, cite cada ingrediente nos passos e diga onde bater ("na coqueteleira", "no liquidificador").
+
+**Ingrediente que ainda não existe:** no mesmo arquivo, ache a categoria (linhas com `# Frutas`, `# Refrigerantes`...) e ponha uma linha `nome_curto|Nome que aparece|#cor|letra|teor de álcool|`. A letra escolhe o desenho: `b` garrafa, `l` lata, `c` caixa, `f` fruta, `h` erva, `j` pote. Exemplo: `gengibirra|Gengibirra|#d8a850|l|0|`.
+
+**Estrela de famosa e outros nomes do drink** são listas à parte no mesmo arquivo (`FAMA` e `TB`).
 
 Se algo estiver escrito errado, nada vai para o ar: a aba **Actions** mostra a linha e o que arrumar.
 

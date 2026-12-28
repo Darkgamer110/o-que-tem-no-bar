@@ -263,6 +263,11 @@ const molde={},arteDe=i=>molde[i.id]??=(()=>{const t=i.tipo||i.id,k=i.k||0,n=nor
  else if(LATF[t]!=null){alto=1;b=lata(0,k*2+t.length,LATF[t])}
  else if(FORMA[t]||'bq'.includes(i.d)){alto=1;const f=FORMA[t]||(/^x_/.test(t)?[['x1'],[7],[4,2,0],[0]]:[Object.keys(PER).slice(0,12),[0,1,2],[0,2,4,1],[0]]),z=k||(FORMA[t]?0:n.length);
   b=vidro({p:pg(f[0],z),cap:pg(f[1],z),rot:pg(f[2],z+(z>>2)),rel:pg(f[3],z),cor:i.cor,e:sab||FRL[t]||(z*3+t.length),gas:/^(espumante|sidra|espsem|cerv|ice|kombucha|gas)/.test(t),frio:/^(espumante|cerv|ice|soju|gas)/.test(t),selo:z%4==1&&/^(whisky|cachaca|conhaque|rum|tinto)/.test(t)})}
+ // item novo, ainda sem desenho próprio: lata, caixa, fruta, erva ou pote, conforme a letra dele no catálogo
+ else if(i.d=='l'||i.d=='e'){alto=1;b=lata(i.d=='e'?1:0,k*2+n.length,n.length)}
+ else if(i.d=='c')b=caixa(0);
+ else if(i.d=='f'||i.d=='r')b=G(50,66,1.05,C(0,4,31,W)+P('M10-25A31 31 0 0 1 10 33Q30 4 10-25Z',HA2)+P('M-22-6q4-12 14-15M-25 4v4',fz(2.2))+cabo('M0-26q0-9 7-14')+fl(4,-32,4,.8));
+ else if(i.d=='h')b=P('M50 112Q46 74 50 22',fz(3))+[[96,1],[80,-1],[64,1],[48,-1],[34,1]].map(([y,l])=>`<g transform="translate(50 ${y}) scale(${l} 1)">${fl(0,0,0,.95)}</g>`).join('');
  else b=pote(ondinha(48,LL),emb(n.length,50,79,1.3));
  const T=(id,...a)=>b.includes(`#${id}@@`)?trama(id+'@@',...a):'';
  return`<svg class="t a${alto?' alto':''}" viewBox="${alto?'14 0 72 168':'0 0 100 122'}" aria-hidden="true"><defs>${T('h',1,-45,3.6)}${T('l',2,45,4.2)}${T('x',2.7,45,4)}${trama('s@@',1.2,90,3.2)}${b.includes('#d@@')?pontos('d@@',5.4,.95):''}</defs><ellipse cx="${alto?55:56}" cy="${alto?161:114}" rx="${alto?30:38}" ry="${alto?4.5:5}" fill="url(#s@@)" stroke="none"/><g class="viva">${b}</g></svg>`})();

@@ -7,3 +7,4 @@
 - Não copie garrafa, rótulo ou logotipo de marca real nos desenhos.
 - APK: `fonte/apk/monta.sh` precisa da chave do dono (`chave-do-app.zip`, que ele guardou). Nunca suba a chave. Não use lambda no Java: o conversor não entende e o app fecha sozinho. A ação `testa o app` instala o APK num Android e deixa as telas no ramo `teste-telas`.
 - A mesma página também roda como artefato do Claude, com `fonte/pronto` (usa `window.claude`).
+- Receita nova: os desenhos e a animação saem sozinhos (copo, cor, ingredientes, passos). Item novo ganha um desenho genérico pela letra do catálogo; o ideal é fazer um próprio em `desenhos.js` (`UN`, `F`, `FORMA`). Decida também se entra em `FAMA` (estrela) e `TB` (outros nomes).

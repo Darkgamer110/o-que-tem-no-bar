@@ -247,7 +247,9 @@ const FR=Object.keys(Q).flatMap(f=>{const n=norm(I[f].n)==I[f].n?I[f].n:I[f].n[0
  if(cr||['morango','manga','goiaba','pessego','abacaxi'].includes(f))l.push(`Batida de ${f=='coco'?'coco fresco':n}|high|${c},#fff4e0|cachaca|vodka=50 ml,${f}=${q},condensado=40 ml,gelo=1 copo|Pique a fruta, sem caroço.;Bata tudo no liquidificador até ficar cremoso.;Sirva na hora.|`);
  if(!cr)l.push(`Soda de ${n}|high|${c},#fdeee4|${f}=${q},gas|soda=180 ml,acucar=1 colher de chá?,limao=0.5 un?,gelo=1 copo|Amasse a fruta, sem caroço, com o açúcar no fundo do copo.;Junte gelo e o limão, se tiver.;Complete com o gás e mexa.|`);
  return l});
-const R=(`Gimlet|coupe|#dcecb0,#f6fae4|gin=60 ml,limao=20 ml de suco,acucar=2 colher de chá,gelo=1 copo|Bata gin, suco do limão e açúcar com gelo na coqueteleira.;Coe para a taça gelada.|
+// RECEITAS: cole a sua em uma linha nova logo abaixo desta
+const R=(`
+Gimlet|coupe|#dcecb0,#f6fae4|gin=60 ml,limao=20 ml de suco,acucar=2 colher de chá,gelo=1 copo|Bata gin, suco do limão e açúcar com gelo na coqueteleira.;Coe para a taça gelada.|
 Bamboo|coupe|#e8d088,#f8f0cc|xerez=45 ml,seco=45 ml,bitter=2 gota,laranja=1 fatia*,gelo=1 copo|Mexa xerez, vermute e Angostura com bastante gelo por 20 segundos.;Coe para a taça gelada.|É leve em álcool e bem seco.
 Vieux Carré|rocks|#9a4020,#d88850|whisky=30 ml,conhaque=30 ml,rosso=30 ml,benedictine=5 ml,bitter=3 gota,gelo=4 cubo|Ponha whisky, conhaque, vermute, Bénédictine e Angostura no copo com gelo.;Mexa por 20 segundos.|
 Margarita de mezcal|rocks|#e0e4a8,#f8fae0|mezcal=50 ml,laranjal=20 ml,limao=20 ml de suco,sal=1 pitada*,gelo=1 copo|Bata mezcal, licor de laranja e suco do limão com gelo na coqueteleira.;Coe para um copo com gelo.|
