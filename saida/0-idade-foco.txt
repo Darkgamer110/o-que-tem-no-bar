@@ -1,0 +1,1 @@
+  mCurrentFocus=Window{78c027e u0 io.github.darkgamer110.bar/io.github.darkgamer110.bar.Principal}

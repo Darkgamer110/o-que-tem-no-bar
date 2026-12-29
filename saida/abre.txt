@@ -1,0 +1,7 @@
+Starting: Intent { cmp=io.github.darkgamer110.bar/.Principal }
+Status: ok
+LaunchState: COLD
+Activity: io.github.darkgamer110.bar/.Principal
+TotalTime: 4244
+WaitTime: 4387
+Complete
