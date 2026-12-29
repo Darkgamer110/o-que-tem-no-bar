@@ -134,14 +134,19 @@ function preps(){const c=ui.cr,P=c.prep,p=P[c.pa],onde=id=>P.map((x,i)=>x.ids.in
 function novoPrep(){const c=ui.cr;if(!c.prep)c.prep=[{mp:c.mp,ids:c.it.filter(t=>!t.en).map(t=>t.id)}];const ja=c.prep.map(p=>p.mp),mp=c.it.some(deAmassar)&&!ja.includes('soca')&&!ja.includes('blender')?'soca':['shaker','copo','blender','mix','pan','soca'].find(m=>!ja.includes(m));
  if(mp=='soca'&&!c.prepEu){c.prep.unshift({mp,ids:[]});aoSocar(c);c.pa=0}else{c.prep.push({mp,ids:[]});c.pa=c.prep.length-1}c.mpEu=true;ajusta();modos();pintaCr();bate(mp)}
 function final(){const c=ui.cr,r=montaCr();$('c-nome').value=c.n;$('c-nome').placeholder=nomeAuto(c);$('c-dica').value=c.d;$('c-apaga').hidden=!c.id;delete $('c-apaga').dataset.certo;$('c-apaga').textContent='Apagar esta receita';coposCr(r)}
-function coposCr(r=montaCr()){const c=ui.cr,v=volume(r);$('c-copos').innerHTML=Object.keys(COPO).map(g=>`<button type="button" data-g="${g}" aria-pressed="${g==c.g}"><i class="mini">${drink({...r,g})}</i>${COPO[g]}<small>${v>ML[g]*1.05?'Não cabe':ML[g]+' ml'}</small></button>`).join('');
+// o primeiro botão devolve a escolha ao site; os outros fixam o copo (gEu)
+const botoesCopo=(r,c,v=volume(r))=>{const a=copoAuto(c),q=(g,k,n,d,on)=>`<button type="button" data-g="${k}" aria-pressed="${on}"><i class="mini">${drink({...r,g})}</i>${n}<small>${d}</small></button>`;return q(a,'auto','Automático','O site escolhe',!c.gEu)+Object.keys(COPO).map(g=>q(g,g,COPO[g],v>ML[g]*1.05?'Não cabe':ML[g]+' ml',c.gEu&&g==c.g)).join('')};
+const poeCopo=g=>{const c=ui.cr;c.gEu=g!='auto';c.g=c.gEu?g:copoAuto(c);pintaCr()};
+function abreCopoCr(){$('crc-copos').innerHTML=botoesCopo(montaCr(),ui.cr);$('dcrc').showModal();$('dcrc').scrollTop=0;$('crc-copos').querySelector('[aria-pressed=true]')?.focus({preventScroll:true})}
+$('dcrc').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;poeCopo(b.dataset.g);if(ui.cr.et==4)coposCr();else if(ui.cr.et==3)modos();$('dcrc').close();$('c-tcopo').focus({preventScroll:true})});
+function coposCr(r=montaCr()){const c=ui.cr,v=volume(r);$('c-copos').innerHTML=botoesCopo(r,c,v);
  $('c-tons').innerHTML=['auto',...Object.keys(TONS)].map(t=>`<button type="button" data-tom="${t}" aria-pressed="${t==c.tom}"><i class="mini">${drink({...r,c:corCr({...c,tom:t})})}</i>${t=='auto'?'Natural':t}</button>`).join('')}
 
 // ---------- o copo que enche enquanto a pessoa monta ----------
 const calmo=matchMedia('(prefers-reduced-motion:reduce)');let batendo;
 function pintaCr(){const c=ui.cr;if(!c)return;const r=montaCr(),p=$('c-copo'),v=volume(r),n=v?Math.max(.12,Math.min(1,(v/(ML[c.g]*.8))**.8)):0,antes=+p.style.getPropertyValue('--n')||0,tg=temGelo(itensCr(c)),de=c.it.filter(t=>t.en).length,sig=JSON.stringify([c.g,r.c,r.it.map(t=>t.a[0]+t.en),r.s]);
  if(p.sig!=sig){p.sig=sig;const mudaG=tg&&!p.tg,mudaE=de>(p.de||0);p.innerHTML=drink(r);p.className=(tg&&!mudaG?'':'semgelo ')+(mudaE?'semdec':'');void p.offsetWidth;p.className=n>antes+.02?'enche':''}else p.classList.remove('vaso');p.tg=tg;p.de=de;p.style.setProperty('--n',n);
- const N=numeros(r),k=c.it.length,en=c.it.some(t=>tipoDe(t.id)=='energetico')&&N.a>.05;$('c-qn').textContent=c.n.trim()||(k?nomeAuto(c):'Seu drink');
+ $('c-tcopo').setAttribute('aria-label',`${COPO[c.g]}, ${c.gEu?'escolhido por você':'automático'}. Trocar copo`);const N=numeros(r),k=c.it.length,en=c.it.some(t=>tipoDe(t.id)=='energetico')&&N.a>.05;$('c-qn').textContent=c.n.trim()||(k?nomeAuto(c):'Seu drink');
  $('c-res').textContent=k?`${k} ${k>1?'ingredientes':'ingrediente'}${v?`, ${Math.round(v/5)*5} ml`:''}`:'Escolha o que vai no drink';$('c-nums').textContent=k?[N.forca+(N.ab>=.5?`, ${Math.round(N.ab)}%`:''),N.a>.05?N.a.toFixed(1).replace('.',',')+(N.a<1.95?' dose':' doses')+' de álcool':''].filter(Boolean).join('. '):'Toque nos desenhos e veja o copo encher';
  $('c-av').textContent=v>ML[c.g]*1.05?`São ${Math.round(v/10)*10} ml e ${VS[c.g]} tem ${ML[c.g]} ml. Diminua ou troque o copo.`:N.a>=3?`Está muito forte: ${N.a.toFixed(1).replace('.',',')} doses em um drink só.`:en?'Energético disfarça a embriaguez.':'';
  const ch=$('c-chips'),s2=c.it.map(t=>t.id).join();if(ch.sig!=s2){const nv=(ch.sig||'').split(',').length<c.it.length;ch.sig=s2;ch.innerHTML=c.it.map(t=>`<button type="button" data-tira="${esc(t.id)}" aria-label="Tirar ${esc(infCr(t).n)}">${slot(t.id)}<span>${esc(infCr(t).n)}</span>${tiraX}</button>`).join('');vigia(ch);if(nv)ch.scrollLeft=1e5}
@@ -192,7 +197,8 @@ $('criar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
  else if(s.mp){c.mp=s.mp;c.mpEu=true;if(s.mp=='soca')aoSocar(c);ajusta();modos();pintaCr();bate();volta1(`[data-mp="${s.mp}"]`)}
  else if(s.fr){c.p=(c.p.trim()?c.p.trim()+'\n':'')+FRASE[s.fr][2](c);$('c-passos').value=c.p;$('c-passos').scrollTop=1e5;lidoLiv();pintaCr();bate()}
  else if(b.id=='c-liv'){if(!c.liv){c.p=passosCr(c).s.join('\n');c.liv=true;c.prep=null;c.prepEu=false}else{c.liv=false;if(!MODOS[c.mp])c.mp=sugere(c)}modos();pintaCr()}
- else if(s.g){c.g=s.g;c.gEu=true;coposCr();pintaCr();volta1(`[data-g="${s.g}"]`)}
+ else if(b.id=='c-tcopo')abreCopoCr();
+ else if(s.g){poeCopo(s.g);coposCr();volta1(`[data-g="${s.g}"]`)}
  else if(s.tom){c.tom=s.tom;coposCr();pintaCr();volta1(`[data-tom="${s.tom}"]`)}
  else if(b.id=='c-apaga'){if(s.certo){const id=c.id;ui.cr=null;salvou=true;mudar({['r-'+id]:null,['f-'+id]:null});location.hash='receitas'}else{s.certo=1;b.textContent='Toque de novo para apagar'}}});
 cf.addEventListener('input',e=>{const t=e.target,c=ui.cr,l=t.closest('[data-l]');if(l){const x=c.it[l.dataset.l];if(t.dataset.k=='q')x.q=Math.max(0,Math.min(2000,parseFloat(String(t.value).replace(',','.'))||0));else{const de=x.u;x.u=t.value;if(/^ml/.test(de)!=/^ml/.test(x.u)){x.q=/^ml/.test(x.u)?(/^ml$/.test(padrao(x.id).u)?padrao(x.id).q:30):1;l.querySelector('input').value=x.q}}ajusta();pintaCr()}

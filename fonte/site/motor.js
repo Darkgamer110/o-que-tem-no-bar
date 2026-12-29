@@ -4,7 +4,9 @@ let base=lido('bar-base',{}),pend=lido('bar-pend',{}),col=null,gravando=false;
 // as fotos ficam fora da cópia local da base, para não encher o navegador
 const guarda=()=>{const poe=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
  poe('bar-base',col?Object.fromEntries(Object.entries(base).filter(([k])=>!k.startsWith('q-'))):base);poe('bar-pend',pend)};
-const ui={lado:'b',catb:'Tipos',catc:'Tipos',modo:'prontas',alc:'',compra:null,busca:'',buscar:'',buscaf:'',buscag:'',pedido:'',ag:{r:[],l:[],k:0},cr:null};
+// quem saiu do site com um exemplo da versão antiga aberto ficou com itens marcados só para ver: desmarca só esses, uma vez
+{const ids=lido('bar-ex',null)?.ids;if(Array.isArray(ids)){for(const i of ids){delete base['i-'+i];pend['i-'+i]=null}guarda()}try{localStorage.removeItem('bar-ex')}catch{}}
+const ui={lado:'b',cat:'Bebidas',modo:'prontas',alc:'',compra:null,busca:'',buscar:'',buscaf:'',buscag:'',pedido:'',ag:{r:[],l:[],k:0},cr:null};
 const docs=()=>{const o={...base,...pend};for(const k in o)if(!o[k])delete o[k];return o};
 // D: todos os registros. HA: o que a pessoa tem, por item e por tipo. X: itens que ela cadastrou
 const SOMR=new Map;let D,HA,X,FT,TC,RS,RM,BU,pref={},aqui=new Set; // aqui: o que foi dito em “O que beber agora”

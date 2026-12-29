@@ -11,38 +11,38 @@
 <section id="inicio" class="bl" aria-label="Menu">
  <button data-ir="receitas"><b>Receitas</b><span id="n-r"></span><span class="arte"><span id="a-r"></span></span></button>
  <button data-ir="bebidas"><b>Meu bar</b><span id="n-m"></span><span class="arte"><span id="a-m"></span></span></button>
- <button data-ir="agora"><b>O que beber agora</b><span id="n-g"></span><span class="arte"><span id="a-g"></span></span></button>
+ <button data-ir="agora"><b>O que beber agora?</b><span id="n-g"></span><span class="arte"><span id="a-g"></span></span></button>
  <button data-ir="compras"><b>Quanto comprar</b><span id="n-c"></span><span class="arte"><span id="a-c"></span></span></button>
- <p class="rodape"><a id="novoapk" href="https://github.com/Darkgamer110/o-que-tem-no-bar/raw/main/app/o-que-tem-no-bar.apk" hidden>Tem versão nova do app: baixar</a><button id="letra" aria-pressed="false">Letra maior</button><button id="abredados">Outro aparelho</button><button id="abreinst">Instalar</button><button id="abreavisos">Avisos</button></p>
+ <p class="rodape"><a id="novoapk" href="https://github.com/Darkgamer110/o-que-tem-no-bar/raw/main/app/o-que-tem-no-bar.apk" hidden>Tem versão nova do app: baixar</a><button id="letra" aria-pressed="false">Letra maior</button><button id="abremais"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M10.300 2.500h3.400l.5 2.700 1.900.8 2.300-1.600 2.400 2.400-1.600 2.300.8 1.900 2.700.5v3.400l-2.700.5-.8 1.900 1.600 2.300-2.400 2.400-2.300-1.600-1.900.8-.5 2.700h-3.400l-.5-2.700-1.900-.8-2.300 1.600-2.400-2.400 1.600-2.300-.8-1.900-2.700-.5v-3.400l2.700-.5.8-1.900-1.600-2.300 2.400-2.400 2.300 1.600 1.900-.8Z" transform="translate(1.700 1.300) scale(.86)"/><circle cx="12" cy="12" r="3"/></svg><span>Mais opções</span></button><small id="versao"></small></p>
 </section>
 
 <section id="receitas" class="casca">
- <header class="cab"><button class="volta" id="rvolta" data-ir="inicio">← Menu</button><h1 id="titulo" role="status">Receitas</h1><input id="buscar" type="search" autocomplete="off" aria-label="Procurar receita" placeholder="Procurar: mojito, vodka morango..."></header>
- <div class="barrinha"><div class="tabs" id="modos"></div><div class="row" id="acoes"><button class="pill" id="filtra" aria-pressed="false">Filtrar</button><button class="pill" id="sorteio">Sortear</button><button class="pill" id="abreia" hidden>Inventar</button><button class="pill main" data-ir="criar">+ Criar receita</button></div></div>
+ <header class="cab"><button class="volta" id="rvolta" data-ir="inicio">← Menu</button><h1 id="titulo" role="status">Receitas</h1></header>
+ <div class="tabs" id="modos"></div>
+ <div class="barrinha"><label class="lupa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5.500 5.500"/></svg><input id="buscar" type="search" autocomplete="off" aria-label="Procurar receita" placeholder="Procurar: mojito, vodka morango..."></label><div class="row" id="acoes"><button class="pill" id="filtra" aria-pressed="false">Filtrar</button><button class="pill" id="sorteio">Sortear</button><button class="pill" id="abreia" hidden>Inventar</button><button class="pill main" data-ir="criar">+ Criar receita</button></div></div>
  <div class="chipsf" id="compra" hidden></div>
  <div class="rola" id="lista"></div>
 </section>
 
 <section id="bar" class="casca">
- <header class="cab"><button class="volta" data-ir="inicio">← Menu</button><h1>Meu bar</h1><input id="busca" type="search" autocomplete="off" aria-label="Procurar item ou marca" placeholder="Procurar marca ou item"><button class="pill main" id="novoitem">+ Adicionar</button></header>
- <div class="abas"><button data-ir="bebidas" id="aba-b"></button><button data-ir="complementos" id="aba-c"></button></div>
- <nav class="tabs" id="cats" aria-label="Tipos de item"></nav><div class="rola" id="itens"></div>
+ <header class="cab"><button class="volta" data-ir="inicio">← Menu</button><h1>Meu bar</h1><button class="pill main" id="novoitem">+ Adicionar</button></header>
+ <nav class="tabs" id="cats" aria-label="Tipos de item"></nav>
+ <label class="lupa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5.500 5.500"/></svg><input id="busca" type="search" autocomplete="off" aria-label="Procurar item ou marca" placeholder="Procurar bebida, fruta ou marca"></label><div class="rola" id="itens"></div>
  <button id="barra" class="barra" data-ir="receitas"><span id="conta" role="status"></span><span>Ver receitas →</span></button>
 </section>
 
 <section id="agora" class="casca" aria-labelledby="aq">
  <header class="cab"><button class="volta" data-avolta>← Voltar</button><button class="pill casa" data-ir="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8M5.500 9.500V21h13V9.500M10 21v-6h4v6"/></svg><span>Menu</span></button></header>
  <div id="trilha" aria-label="O que você já escolheu"></div>
- <div class="perg"><h1 id="aq" tabindex="-1"></h1><button class="pill" id="avarios" aria-pressed="false">Escolher vários</button><input id="buscag" type="search" autocomplete="off" enterkeyhint="go" aria-label="Procurar bebida, marca ou ingrediente"></div>
+ <div class="perg"><h1 id="aq" tabindex="-1"></h1><button class="pill" id="avarios" aria-pressed="false">Escolher vários</button><label class="lupa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5.500 5.500"/></svg><input id="buscag" type="search" autocomplete="off" enterkeyhint="go" aria-label="Procurar bebida, marca ou ingrediente"></label></div>
  <div class="rola" id="cartas"></div>
  <button id="anada" class="barra"><span></span><span aria-hidden="true">→</span></button>
 </section>
 
 <section id="compras" class="casca" data-lado="drinks">
- <header class="cab"><button class="volta" data-ir="inicio">← Menu</button><h1>Quanto comprar</h1><input id="buscaf" type="search" autocomplete="off" aria-label="Procurar drink" placeholder="Procurar: mojito, vodka morango..."></header>
- <div class="abas" id="f-abas"></div>
+ <header class="cab"><button class="volta" data-ir="inicio">← Menu</button><h1>Quanto comprar</h1></header>
  <div class="fc">
-  <div id="f-esq"><div class="tabs" id="f-cats" aria-label="Tipos de drink"></div><div class="rola" id="f-lista"></div></div>
+  <div id="f-esq"><div class="tabs" id="f-cats" aria-label="Tipos de drink"></div><label class="lupa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5.500 5.500"/></svg><input id="buscaf" type="search" autocomplete="off" aria-label="Procurar drink" placeholder="Procurar: mojito, vodka morango..."></label><div class="rola" id="f-lista"></div></div>
   <div id="f-dir" class="rola"><div class="conta"><div>Pessoas <button class="pill" data-f="n" data-v="-1" aria-label="Menos pessoas">−</button><b id="f-n"></b><button class="pill" data-f="n" data-v="1" aria-label="Mais pessoas">+</button></div>
    <div>Drinks por pessoa <button class="pill" data-f="por" data-v="-1" aria-label="Menos drinks">−</button><b id="f-por"></b><button class="pill" data-f="por" data-v="1" aria-label="Mais drinks">+</button></div></div>
    <div id="f-esc"></div><div id="f-soma"></div><p><button class="pill main" id="f-copia">Copiar lista de compras</button></p><p id="f-msg" class="note" role="status"></p></div>
@@ -64,9 +64,9 @@
  <header class="cab"><button class="volta" id="c-volta">← Receitas</button><h1 id="c-tit">Criar receita</h1><button class="pill" id="c-salva" hidden>Salvar</button></header>
  <nav class="tabs" id="c-nav" aria-label="Partes da criação"></nav>
  <div class="cr">
-  <div class="palcao"><div id="c-copo" aria-hidden="true"></div><div id="c-fala"><h2 id="c-qn"></h2><p id="c-nums"></p><p id="c-av" role="status"></p><div id="c-chips"></div></div></div>
+  <div class="palcao"><button type="button" id="c-tcopo" aria-haspopup="dialog"><span id="c-copo" aria-hidden="true"></span><span id="c-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h15l-4-5M20 15H5l4 5"/></svg><u>Trocar copo</u></span></button><div id="c-fala"><h2 id="c-qn"></h2><p id="c-nums"></p><p id="c-av" role="status"></p><div id="c-chips"></div></div></div>
   <form id="c-form">
-   <div data-p="1"><input id="c-busca" type="search" autocomplete="off" enterkeyhint="done" aria-label="Procurar ingrediente ou marca" placeholder="Procurar bebida, fruta ou marca"><div class="dentro" id="c-cats"></div><div id="c-est"></div></div>
+   <div data-p="1"><label class="lupa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5.500 5.500"/></svg><input id="c-busca" type="search" autocomplete="off" enterkeyhint="done" aria-label="Procurar ingrediente ou marca" placeholder="Procurar bebida, fruta ou marca"></label><div class="dentro" id="c-cats"></div><div id="c-est"></div></div>
    <div data-p="2" id="c-its"></div>
    <div data-p="3"><div><div id="c-prep" hidden></div><div id="c-modos" class="modos"></div><p id="c-maisp"><button class="pill" type="button" id="c-vm">Ver mais preparos</button><button class="pill" type="button" id="c-mais">+ Tem mais de um preparo</button></p></div><div id="c-pre"><h2 id="c-ptit"></h2><label id="c-plab"><textarea id="c-passos" rows="5" aria-label="Como faz, um passo por linha" placeholder="Um passo por linha"></textarea></label><div id="c-lista"></div><button class="pill" type="button" id="c-liv"></button></div></div>
    <div data-p="4"><label class="campo">Nome do drink<input id="c-nome" maxlength="50" autocomplete="off"></label>
@@ -99,8 +99,11 @@
  <label class="marca"><input id="k-sempre" type="checkbox"><span id="k-sempret"></span></label>
  <div class="fim row"><button class="pill main">Usar este copo</button><button class="pill" type="button" id="k-volta">Voltar ao da receita</button><button class="pill" type="button" data-fecha>Fechar</button></div></form></dialog>
 
+<dialog id="dcrc" aria-labelledby="dcrc-t"><form method="dialog"><h2 id="dcrc-t">Qual copo você quer usar?</h2><p class="note">No automático, o copo muda sozinho conforme a quantidade e o preparo. Se você escolher um, ele fica.</p><div id="crc-copos" class="copos"></div><div class="fim row"><button class="pill" type="button" data-fecha>Fechar</button></div></form></dialog>
+
 <dialog id="didade" aria-labelledby="did-t"><div><b class="sel18" aria-hidden="true">18+</b><h2 id="did-t"></h2><p id="did-p"></p><div class="row"><button class="pill main" type="button" id="did-sim">Sim, tenho</button><button class="pill" type="button" id="did-nao">Ainda não</button><button class="pill" type="button" id="did-volta" hidden>Toquei errado</button></div><p class="note">Beba com moderação. Se beber, não dirija.</p></div></dialog>
 
+<dialog id="dmais" aria-labelledby="dma"><form method="dialog"><header class="faixa"><div id="ma-luz" aria-hidden="true"></div><h2 id="dma">Mais opções</h2></header><div class="opcoes"><button type="button" id="abredados" class="verde"><svg viewBox="0 0 120 84" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 12h72v46H8Z" fill="#fff"/><path d="M2 58h84l-5 9H7Z" fill="currentColor"/><path d="M15 19h58v32H15Z" stroke-width="1.500"/><path d="M20 46 34 24M27 48 43 24M36 48l8-12" stroke-width="1.300" opacity=".6"/><rect x="78" y="24" width="32" height="54" rx="5" fill="#fff"/><path d="M78 33h32M78 68h32M91 73h6" stroke-width="2"/><path d="M50 32h20M64 26l7 6-7 6" stroke-width="3"/><path d="M85 40h18l-9 11v9M88 60h12" stroke-width="2.200"/><path d="M89 45h10" stroke-width="1.500"/></svg><span><b>Outro aparelho</b><small>Leve seu bar para o celular ou o computador</small></span></button><button type="button" id="abreinst" class="ambar"><svg viewBox="0 0 120 84" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M34 4h42q5 0 5 5v66q0 5-5 5H34q-5 0-5-5V9q0-5 5-5Z" fill="#fff"/><path d="M29 15h52M29 67h52M50 73.500h10" stroke-width="2"/><path d="M55 22v24M44 36l11 12 11-12" stroke-width="4.500"/><path d="M38 52v7h34v-7" stroke-width="3"/><path d="M92 30l7-7M94 42h10M92 54l7 7M18 30l-7-7M16 42H6M18 54l-7 7" stroke-width="2.400"/></svg><span><b>Instalar o app</b><small>Abre direto da tela do aparelho</small></span></button><button type="button" id="abreavisos" class="rosa"><svg viewBox="0 0 120 84" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M58 6 104 76H12Z" fill="#fff"/><path d="M58 19 90 69H26Z" stroke-width="1.500"/><path d="M55 34h6l-1.500 18h-3Z" fill="currentColor"/><circle cx="58" cy="60" r="3" fill="currentColor" stroke="none"/><path d="M32 66l5-8M39 67l9-15M46 67l5-9" stroke-width="1.300" opacity=".6"/><path d="M100 14v12M94 20h12" stroke-width="2.600"/></svg><span><b>Avisos</b><small>Bebida alcoólica, privacidade e ajuda</small></span></button><button type="button" id="v-porta" class="azul"><svg viewBox="0 0 120 84" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M30 80V12h60v68" fill="#fff"/><path d="M24 80h72M26 6h68v8H26Z" fill="currentColor"/><path d="M36 20h22v60H36ZM62 20h22v60H62Z"/><path d="M40 25h14v24H40ZM66 25h14v24H66ZM40 56h14v18H40ZM66 56h14v18H66Z" stroke-width="1.600"/><path d="M42 40l9-12M43 46l9-12M68 40l9-12M69 46l9-12" stroke-width="1.200" opacity=".6"/><path d="M56 48v8M64 48v8" stroke-width="3.400"/><path d="M108 24l3 7 7 3-7 3-3 7-3-7-7-3 7-3ZM13 40l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="currentColor" stroke="none"/></svg><span><b>Ver a entrada</b><small>A animação do bar, de novo</small></span></button></div><div class="row fecha"><button class="pill">Fechar</button><small id="versao2"></small></div></form></dialog>
 <dialog id="davisos" aria-labelledby="dav"><form method="dialog"><h2 id="dav">Avisos</h2>
  <div><h3>Bebida alcoólica</h3><p>Só para maiores de 18 anos. Beba com moderação e, se beber, não dirija. Grávidas não devem beber. Se você toma remédio, pergunte antes ao médico ou ao farmacêutico. A conta de doses é aproximada: 1 dose tem 14 g de álcool puro.</p></div>
  <div><h3>Se alguém passar mal</h3><p>Se a pessoa não acorda, respira mal ou não para de vomitar, deite-a de lado, não deixe sozinha e ligue 192 (SAMU).</p></div>
@@ -108,7 +111,7 @@
  <div><h3>Na cozinha</h3><p>Quem tem alergia deve conferir os ingredientes e os rótulos. Prefira clara pasteurizada à clara crua. Desligue o fogo antes de pôr a bebida.</p></div>
  <div><h3>Seus dados</h3><p id="v-dados"></p></div>
  <div><h3>Marcas</h3><p>As marcas citadas são dos seus donos. Este app não vende bebida e não tem ligação com elas.</p></div>
- <div class="row"><button class="pill main">Entendi</button><button class="pill" type="button" id="v-entrada">Ver a entrada de novo</button></div></form></dialog>
+ <div class="row"><button class="pill main">Entendi</button></div></form></dialog>
 
 <dialog id="ddados" aria-labelledby="dd"><form><h2 id="dd">Usar em outro aparelho</h2>
  <div id="d-manda"><p id="d-qrt"></p><div id="d-qr" role="img" aria-label="Código QR com o seu bar"></div><p class="note" id="d-onde"></p>

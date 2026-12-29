@@ -7,5 +7,5 @@ const achado=q=>caches.match(q);
 addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url);if(q.method!='GET'||u.origin!=location.origin||u.pathname.endsWith('.apk'))return;
  if(q.mode=='navigate'){const raiz=new URL('./',location).href;
   e.respondWith((async()=>{const rede=fetch(raiz,{cache:'no-cache'}).then(r=>guarda(raiz,r)),salvo=await achado(raiz);
-   if(!salvo)return rede;rede.catch(()=>{});return Promise.race([rede.then(r=>r.ok?r:salvo).catch(()=>salvo),new Promise(f=>setTimeout(f,2500,salvo))])})());return}
+   if(!salvo)return rede;rede.catch(()=>{});return Promise.race([rede.then(r=>r.ok?r:salvo).catch(()=>salvo),new Promise(f=>setTimeout(f,1200,salvo))])})());return}
  e.respondWith(achado(q).then(r=>r||fetch(q).then(r=>guarda(q,r))))});

@@ -36,7 +36,9 @@ public class Principal extends Activity {
         s.setAllowContentAccess(false);
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         s.setTextZoom(Math.min(115, s.getTextZoom()));
-        s.setUserAgentString(s.getUserAgentString() + " OQueTemNoBar/1");
+        s.setUserAgentString(s.getUserAgentString() + " OQueTemNoBar/2");
+        // com o app escondido, o celular pode tirar a força da página
+        web.setRendererPriorityPolicy(WebView.RENDERER_PRIORITY_IMPORTANT, true);
         web.setOverScrollMode(WebView.OVER_SCROLL_NEVER);
         web.setWebViewClient(new Cliente());
         web.setWebChromeClient(new WebChromeClient() {
