@@ -369,7 +369,7 @@ function vizinha(v,d){const id=ARR[v][0];if(v=='compras'&&ui.flado=='lista'&&est
   if(v!='receitas'&&!calmo.matches)for(const e of els)e.animate([{opacity:.2,transform:`translateX(${dx<0?70:-70}px)`},{opacity:1,transform:'none'}],{duration:240,easing:'cubic-bezier(.2,.8,.3,1)'})};
  for(const n of['touchend','touchcancel'])tela.addEventListener(n,solta,{passive:true})}
 // parado por 9 segundos, os desenhos descansam (poupa bateria e placa de vídeo); qualquer toque acorda. Na receita não: a pessoa está seguindo os passos
-let sono;const acorda=()=>{clearTimeout(sono);tela.classList.remove('descansa');sono=setTimeout(()=>tela.classList.add('descansa'),9000)};
+let sono;const acorda=()=>{clearTimeout(sono);tela.classList.remove('descansa');sono=setTimeout(()=>tela.classList.contains('oculta')||document.querySelector('#entrada')?acorda():tela.classList.add('descansa'),9000)};
 for(const e of['pointerdown','pointermove','keydown','scroll','hashchange'])addEventListener(e,acorda,{passive:true,capture:true});acorda();
 const hot=window.claude?.hot;hot?.snapshot?.(()=>ui);
 const inicio=d=>{Object.assign(ui,d||{});if(!Array.isArray(ui.ag?.r)||!Array.isArray(ui.ag.l))ui.ag={r:[],l:[],k:0};for(const i of['busca','buscar','buscaf','buscag','pedido'])$(i).value=ui[i]||''};
