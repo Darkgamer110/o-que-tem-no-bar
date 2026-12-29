@@ -2,7 +2,7 @@
 const BI=Object.fromEntries(Object.entries({gelo:'#eef4f8',agua:'#eef4f8',acucar:'#f8f6f0',sal:'#f8f8f8'}).map(([id,cor])=>[id,{id,n:id=='gelo'?'Gelo normal':BASE[id],p:'c',d:'j',cor}]));
 const BC={gelo:'Gelos',agua:'Tônica, água e gás',acucar:'Xaropes e doces',sal:'Salgados e molhos'};
 const TONS={Clara:'#efefe4',Dourada:'#d8b070','Média':'#a86a40',Escura:'#2a1410'};
-const UNI=['ml','un','colher de sopa','colher de chá','copo','lata','xícara','fatia','cubo','folha','ramo','gota','pitada','bola'];
+const UNI=['ml','un','g','colher de sopa','colher de chá','copo','lata','xícara','fatia','cubo','folha','ramo','gota','pitada','bola'];
 const MODOS={copo:['Montar no copo','Põe tudo e mexe'],shaker:['Coqueteleira','Bate com gelo e coa'],blender:['Liquidificador','Com fruta, leite ou sorvete'],soca:['Amassar no copo','Fruta ou folha com açúcar'],mix:['Mexer e coar','Só bebidas, bem geladas'],pan:['No fogão','Bebida quente']};
 const VS={furacao:'a taça',americano:'o copo',rocks:'o copo',high:'o copo',mart:'a taça',wine:'a taça',flute:'a taça',mug:'a caneca',shot:'o copinho',coupe:'a taça',cobre:'a caneca',copao:'o copão'};
 const con=s=>new Set(s.split(' '));
@@ -31,12 +31,19 @@ const deAmassar=t=>{const y=tipoDe(t.id);return MACIA.has(y)||FRUTA.has(y)&&y!='
 const SOLIDO=/^(un|fatia|folha|ramo|cubo|colher|pitada|x[íi]cara|bola)/,praAmassar=r=>{for(const f of[deAmassar,t=>FRUTA.has(t.y)||SUCO.has(t.y),t=>SOLIDO.test(t.u)&&!/^(sal|canela|bitter)$/.test(t.y)]){const l=r.filter(f);if(l.length)return l}return[]};
 const temGelo=l=>l.some(t=>!t.en&&/^gelo/.test(tipoDe(t.id)));
 // coqueteleira e mexido só funcionam com gelo: se a pessoa não pôs, ele entra sozinho
-const itensCr=c=>[...c.it,...(!c.liv&&/shaker|mix/.test(c.mp)&&c.it.some(t=>!t.en)&&!temGelo(c.it)?[{id:'gelo',q:1,u:'copo',en:false,auto:1}]:[])];
+const itensCr=c=>[...c.it,...(!c.liv&&(c.prep?c.prep.some(p=>/shaker|mix/.test(p.mp)&&p.ids.length):/shaker|mix/.test(c.mp))&&c.it.some(t=>!t.en)&&!temGelo(c.it)?[{id:'gelo',q:1,u:'copo',en:false,auto:1}]:[])];
 function separa(c){const T=itensCr(c).map((t,k)=>({...t,k,y:tipoDe(t.id)})),v=T.filter(t=>!t.en),gelo=v.filter(t=>/^gelo/.test(t.y)),gas=v.filter(t=>GASES.has(t.y)),topo=c.mp=='blender'?[]:v.filter(t=>TOPO.has(t.y)),fora=new Set([...gelo,...gas,...topo]);
  const r=v.filter(t=>!fora.has(t)).sort((a,b)=>(b.y!='bitter'&&teorCr(b)>0)-(a.y!='bitter'&&teorCr(a)>0)||(a.y=='acucar')-(b.y=='acucar'));return{T,gelo,gas,topo,r,enf:T.filter(t=>t.en)}}
 // o jeito escolhido só vale se houver o que bater, amassar ou esquentar
 const valeModo=(mp,{r})=>mp=='soca'?praAmassar(r).length>0:mp=='pan'?r.some(t=>teorCr(t)<=20&&!/^(acucar|sal|canela|cravo)$/.test(t.y)):mp=='copo'||r.length>0;
-function passosCr(c){const X=separa(c),{T,gelo,gas,topo,r,enf}=X,S=[],pk=T.map(()=>0),poe=(s,...l)=>{l.flat().forEach(t=>pk[t.k]=S.length);S.push(s)},o=VS[c.g],no='n'+o,nm=(l,j)=>lj(l.map(t=>parteP(t,j))),mp=valeModo(c.mp,X)?c.mp:'copo';
+// mais de um preparo: cada um escreve a sua parte, na ordem, só com o que a pessoa pôs nele
+function passosVarios(c){const T=itensCr(c),S=[],pk=T.map(()=>0),junta=(f,mp)=>{const ix=T.map((t,k)=>k).filter(k=>f(T[k]));if(!ix.length)return;const o=passosCr({...c,prep:null,seg:S.length>0,mp,it:ix.map(k=>T[k])}),z=S.length;ix.forEach((k,j)=>pk[k]=z+(o.pk[j]||0));S.push(...o.s)};
+ const borda=t=>t.en&&BORDA.has(tipoDe(t.id)),fora=t=>!t.en&&!t.auto&&!c.prep.some(p=>p.ids.includes(t.id));let gelo=T.some(t=>t.auto);junta(borda,'copo');
+ c.prep.forEach((p,i)=>junta(t=>t.auto?gelo&&/shaker|mix/.test(p.mp)&&p.ids.length&&!(gelo=false):!t.en&&p.ids.includes(t.id)||i==c.prep.length-1&&fora(t),p.mp));junta(t=>t.en&&!borda(t),'copo');return{s:S,pk}}
+// palpite do que vai em cada preparo; quem mexer com a mão manda
+const reparte=c=>{const P=c.prep,X=separa({...c,prep:null,mp:'copo'}),acha=f=>P.find(f),so=X.T.filter(t=>!t.en),ult=P[P.length-1],soca=acha(p=>p.mp=='soca'),pan=acha(p=>p.mp=='pan'),bate=acha(p=>/shaker|blender|mix/.test(p.mp)),copo=acha(p=>p.mp=='copo'),tem=new Set(P.flatMap(p=>p.ids));if(!c.prepEu)P.forEach(p=>p.ids=[]);
+ for(const t of so){if(c.prepEu&&tem.has(t.id))continue;const y=t.y,a=soca&&(deAmassar(t)||y=='acucar'||FRUTA.has(y))?soca:pan&&(ESPEC.has(y)||teorCr(t)<=20&&!GASES.has(y)&&!/^gelo/.test(y)&&!bate)?pan:/^gelo/.test(y)?bate||copo||ult:GASES.has(y)?copo||ult:bate||copo||(P.find(p=>p!=soca&&p!=pan)||ult);a.ids.push(t.id)}};
+function passosCr(c){if(c.prep)return passosVarios(c);const X=separa(c),{T,gelo,gas,topo,r,enf}=X,S=[],pk=T.map(()=>0),poe=(s,...l)=>{l.flat().forEach(t=>pk[t.k]=S.length);S.push(s)},o=VS[c.g],no='n'+o,nm=(l,j)=>lj(l.map(t=>parteP(t,j))).replace(/(pedaços de [^,]+?)(, | e )pedaços (?=de )/g,'$1$2'),mp=valeModo(c.mp,X)?c.mp:'copo';
  const borda=enf.filter(t=>BORDA.has(t.y)),fim=enf.filter(t=>!BORDA.has(t.y)),doce=r.filter(t=>t.y=='acucar'),pega=r.filter(deAmassar);
  const coar=()=>poe(/mart|coupe|flute/.test(c.g)?`Coe para ${o} gelada.`:`Coe para ${o}${c.g=='shot'?'':' com gelo'}.`),completa=()=>gas.length&&poe(`Complete com ${nm(gas)} e mexa de leve.`,gas);
  if(borda.length)poe(`Umedeça a borda d${o} e encoste no ${nm(borda)}.`,borda);
@@ -48,10 +55,10 @@ function passosCr(c){const X=separa(c),{T,gelo,gas,topo,r,enf}=X,S=[],pk=T.map((
   const s=coa?'coe para '+o:'sirva '+no;poe(gelo.length?`Espere esfriar e ${s} com ${nm(gelo)}.`:s[0].toUpperCase()+s.slice(1)+'.',gelo);completa()}
  else if(mp=='soca'){const a=[...new Set([...praAmassar(r),...doce])],b=r.filter(t=>!a.includes(t));poe(`Amasse ${nm(a,'corta')} ${no}.`,a);if(gelo.length)poe(`Encha ${o} de ${nm(gelo)}${b.length?', junte '+nm(b):''} e mexa.`,gelo,b);else if(b.length)poe(`Junte ${nm(b)} e mexa.`,b);completa()}
  else{const cheio=gelo.some(t=>t.u=='copo'&&t.q>=1||t.u!='copo'&&t.q>=4);if(gelo.length)poe(cheio?`Encha ${o} de ${nm(gelo)}.`:`Ponha ${nm(gelo)} ${no}.`,gelo);
-  if(r.length)poe((gelo.length?`Junte ${nm(r)}`:`Ponha ${nm(r)} ${no}`)+(c.g=='shot'||r.length<2&&(gas.length||!gelo.length)?'':' e mexa')+'.',r);if(gas.length)gelo.length||r.length?completa():poe(`Ponha ${nm(gas)} ${no}.`,gas)}
+  if(r.length)poe((gelo.length?`Junte ${nm(r)}`:`Ponha ${nm(r)} ${no}`)+(c.g=='shot'||r.length<2&&(gas.length||!gelo.length)?'':' e mexa')+'.',r);if(gas.length)gelo.length||r.length||c.seg?completa():poe(`Ponha ${nm(gas)} ${no}.`,gas)}
  if(topo.length)poe(`Ponha ${nm(topo)} por cima.`,topo);if(fim.length)poe(`Enfeite com ${nm(fim)}.`,fim);
  return{s:S,pk}}
-const notaCr=c=>{const X=separa(c);if(!X.T.length)return'';if(!valeModo(c.mp,X))return{soca:'Falta o que amassar. Toque no que você quer pôr:',pan:'Falta o que esquentar. Toque no que você quer pôr:'}[c.mp]||'Só bebida com gás não dá para bater. Toque no que você quer pôr:';
+const notaCr=c=>{if(c.prep){const k=c.prep.findIndex(p=>!p.ids.length);return k<0?'':`Falta escolher o que vai no preparo ${k+1}.`}const X=separa(c);if(!X.T.length)return'';if(!valeModo(c.mp,X))return{soca:'Falta o que amassar. Toque no que você quer pôr:',pan:'Falta o que esquentar. Toque no que você quer pôr:'}[c.mp]||'Só bebida com gás não dá para bater. Toque no que você quer pôr:';
  return X.gas.length&&/shaker|blender/.test(c.mp)?`O que tem gás entra só no fim, para não vazar.`:X.T.some(t=>t.auto)?'O gelo entrou sozinho, porque este preparo precisa dele.':''};
 // palpite de preparo e de copo pelos ingredientes; vale até a pessoa escolher
 const sugere=c=>{const{gelo,gas,r}=separa({...c,mp:'copo',liv:true}),h=s=>r.some(t=>s.has(t.y)),alc=r.filter(t=>teorCr(t)&&t.y!='bitter'),outros=r.filter(t=>!teorCr(t)&&t.y!='acucar');
@@ -62,16 +69,16 @@ const corCr=c=>{if(TONS[c.tom])return[TONS[c.tom],TONS[c.tom]];let p=0,m=[0,0,0]
  if(!p)return['#eceae0','#f8f7f2'];const hx=f=>'#'+m.map(x=>Math.min(255,Math.round(f(x/p))).toString(16).padStart(2,'0')).join('');return[hx(x=>x),hx(x=>x+(255-x)*.45)]};
 
 // ---------- estado ----------
-const crNovo=()=>({id:null,n:'',g:'high',gEu:false,tom:'auto',it:[],mp:'copo',mpEu:false,liv:false,p:'',d:''});
+const crNovo=()=>({prep:null,prepEu:false,pa:0,id:null,n:'',g:'high',gEu:false,tom:'auto',it:[],mp:'copo',mpEu:false,liv:false,p:'',d:''});
 const achaIt=n=>{const x=norm(n);return[...Object.values(X),...Object.values(I)].find(i=>norm(i.n)==x)||(k=>k&&BI[k])(Object.keys(BASE).find(k=>norm(BASE[k])==x))};
 const brutoCr=c=>({g:c.g,s:[],it:itensCr(c).map(t=>{const i=inf(t.id),nu=t.id in BASE||i&&!i.tipo&&!i.meu;return{...(nu?{}:{n:infCr(t).n.slice(0,40)}),a:[i&&i.tipo&&!i.meu?i.tipo:t.id],q:Math.max(.25,+t.q||1),u:t.u,op:!!t.en,en:!!t.en}})});
 const nomeAuto=c=>{const l=c.it.filter(t=>!t.en&&!(t.id in BASE)).sort((a,b)=>(teorCr(b)>0)-(teorCr(a)>0)).map(nomeP),s=l.length?l[0]+(l.length>1?' com '+lj(l.slice(1,3)):''):'Meu drink';return(s[0].toUpperCase()+s.slice(1)).slice(0,50)};
 const linhasP=c=>c.p.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,10);
-const montaCr=()=>{const c=ui.cr,a=c.liv?{s:linhasP(c)}:passosCr(c);return{...brutoCr(c),id:c.id||'minha-'+Date.now(),minha:true,n:(c.n.trim()||nomeAuto(c)).slice(0,50),c:corCr(c),...a,d:c.d.trim(),mp:c.mp,tom:c.tom,...(c.liv?{liv:true}:{})}};
+const montaCr=()=>{const c=ui.cr,a=c.liv?{s:linhasP(c)}:passosCr(c);return{...brutoCr(c),id:c.id||'minha-'+Date.now(),minha:true,n:(c.n.trim()||nomeAuto(c)).slice(0,50),c:corCr(c),...a,d:c.d.trim(),mp:c.mp,tom:c.tom,...(c.prep&&!c.liv?{prep:c.prep.map(p=>({mp:p.mp,k:p.ids.map(i=>c.it.findIndex(t=>t.id==i)).filter(k=>k>=0)}))}:{}),...(c.liv?{liv:true}:{})}};
 let salvou=false;
-function editar(r){salvou=false;ui.crb='';ui.crc='top';ui.cr=r?{id:r.id,n:r.n,g:COPO[r.g]?r.g:'high',gEu:true,tom:r.tom=='auto'||TONS[r.tom]?r.tom:Object.keys(TONS).find(k=>TONS[k]==r.c[0])||'auto',mp:MODOS[r.mp]?r.mp:metodo(r),mpEu:true,liv:!!r.liv||!r.mp,p:r.s.join('\n'),d:r.d||'',
-  it:r.it.map(t=>{const a=t.a[0],i=t.n&&achaIt(t.n);return{id:i&&(i.id==a||i.tipo==a)?i.id:a,n:t.n||'',q:t.q,u:t.u,en:!!t.en}})}:crNovo();if(location.hash=='#criar')criar(1);else location.hash='criar'}
-const ajusta=()=>{const c=ui.cr;if(!c.liv&&!c.mpEu)c.mp=sugere(c);if(!c.gEu)c.g=copoAuto(c)};
+function editar(r){salvou=false;ui.crb='';ui.crc='tipos';ui.cr=r?{id:r.id,n:r.n,g:COPO[r.g]?r.g:'high',gEu:true,tom:r.tom=='auto'||TONS[r.tom]?r.tom:Object.keys(TONS).find(k=>TONS[k]==r.c[0])||'auto',mp:MODOS[r.mp]?r.mp:metodo(r),mpEu:true,liv:!!r.liv||!r.mp,p:r.s.join('\n'),d:r.d||'',
+  it:r.it.map(t=>{const a=t.a[0],i=t.n&&achaIt(t.n);return{id:i&&(i.id==a||i.tipo==a)?i.id:a,n:t.n||'',q:t.q,u:t.u,en:!!t.en}})}:crNovo();if(r&&Array.isArray(r.prep)&&r.prep.length>1&&!r.liv){ui.cr.prep=r.prep.filter(p=>MODOS[p.mp]).map(p=>({mp:p.mp,ids:p.k.map(k=>ui.cr.it[k]?.id).filter(Boolean)}));ui.cr.prepEu=true;ui.cr.pa=0}if(location.hash=='#criar')criar(1);else location.hash='criar'}
+const ajusta=()=>{const c=ui.cr;if(c.prep){c.prep.forEach(p=>p.ids=p.ids.filter(naRec));reparte(c)}else if(!c.liv&&!c.mpEu)c.mp=sugere(c);if(!c.gEu)c.g=copoAuto(c)};
 
 // ---------- procurar ingrediente: aceita nome, marca, apelido e erro de digitação ----------
 // rótulos que a pessoa procura pelo nome da casa que faz
@@ -90,10 +97,10 @@ const EC=['Ingredientes','Medidas','Preparo','Copo e nome'];
 const naRec=id=>ui.cr.it.some(t=>t.id==id);
 function criar(n){ui.cr??=crNovo();const c=ui.cr;if(!c.it.length)n=1;c.et=n;$('criar').dataset.et=n;ajusta();$('c-tit').textContent=c.id?'Mudar receita':'Criar receita';$('c-volta').textContent=n>1?'← '+EC[n-2]:'← Receitas';$('c-salva').hidden=!c.id||n==4;$('c-msg').textContent='';
  $('c-nav').innerHTML=EC.map((x,i)=>`<button type="button" data-et="${i+1}" aria-pressed="${i+1==n}"${c.it.length||!i?'':' disabled'}><b>${i+1}</b><span>${x}</span></button>`).join('');$('c-nav').querySelector('[aria-pressed=true]').scrollIntoView({block:'nearest',inline:'center'});
- $('c-seg').textContent=n<4?'Continuar':'Salvar receita';if(n==1){ui.crc??='top';$('c-busca').value=ui.crb||'';ui.crl=null;estante(true)}if(n==2)quantos();if(n==3)modos();if(n==4)final();$('c-form').querySelector(`[data-p="${n}"]`).scrollTop=0;pintaCr()}
-function estante(novo){const c=ui.cr,q=(ui.crb||'').trim(),el=$('c-est');if(ui.crc=='comb'&&!c.it.length)ui.crc='top';
- const abas=[['top','Mais usados'],...(c.it.length?[['comb','Combina']]:[]),...(meus().length?[['tenho','Meu bar']]:[]),...(ui.crc=='sab'?[['sab','Sabores de gelo']]:[]),...[...Object.keys(CATS.b),...Object.keys(CATS.c)].map(k=>[k,k])],ch=$('c-cats'),sx=ch.scrollLeft;
- ch.innerHTML=abas.map(([k,n])=>`<button type="button" data-cc="${esc(k)}" aria-pressed="${!q&&k==ui.crc}">${esc(n)}</button>`).join('');ch.scrollLeft=sx;
+ $('c-seg').textContent=n<4?'Continuar':'Salvar receita';if(n==1){ui.crc??='tipos';$('c-busca').value=ui.crb||'';ui.crl=null;estante(true)}if(n==2)quantos();if(n==3)modos();if(n==4)final();$('c-form').querySelector(`[data-p="${n}"]`).scrollTop=0;pintaCr()}
+function estante(novo){const c=ui.cr,q=(ui.crb||'').trim(),el=$('c-est');if(ui.crc=='comb'&&!c.it.length)ui.crc='tipos';const tipos=!q&&ui.crc=='tipos';
+ const TIT={top:'Mais usados',comb:'Combina com o seu drink',tenho:'Do meu bar',sab:'Sabores de gelo'};$('c-cats').innerHTML=q?'':tipos?[...(meus().length?[['tenho',`Meu bar (${meus().length})`]]:[]),['top','Mais usados'],...(c.it.length?[['comb','Combina']]:[])].map(([k,n])=>`<button type="button" class="pill" data-cc="${k}">${n}</button>`).join(''):`<button type="button" class="volta" data-cc="tipos">← Todos os tipos</button><h2>${esc(TIT[ui.crc]||ui.crc)}</h2>`;
+ if(tipos){if(!novo&&el.dataset.t)return;const x=el.scrollTop;el.dataset.t=1;ui.crl=null;el.innerHTML=menuTipos('b')+menuTipos('c');vigia(el);el.scrollTop=novo?0:x;return}delete el.dataset.t;
  const l=q?procura(q):novo||!ui.crl?(ui.crc=='top'?maisUsados():ui.crc=='comb'?combina(c):ui.crc=='tenho'?meus():ui.crc=='sab'?[...sabores_(''),I.gelo_sab]:daCat(ui.crc)):null;if(!q&&l)ui.crl=l.map(i=>i.id);
  // digitando, o que já estava na tela fica parado e só o que é novo entra animado
  const antes=new Set(q?[...el.querySelectorAll('[data-ci]')].map(b=>b.dataset.ci):[]),cartao=(i,k)=>`<button type="button" data-ci="${esc(i.id)}"${antes.has(i.id)?' class="ja"':''} style="--k:${q?0:Math.min(k,14)}" aria-pressed="${naRec(i.id)}">${q&&k<12?`<i class="ar" data-a="${esc(i.id)}">${arteVer(i)}</i>`:slot(i.id)}<span>${esc(i.n)}</span></button>`;
@@ -107,11 +114,18 @@ function quantos(){const c=ui.cr,l=itensCr(c);$('c-its').innerHTML=l.map((t,k)=>
   <select data-k="u" aria-label="Medida de ${esc(infCr(t).n)}">${medidas(t).map(u=>`<option value="${esc(u)}"${u==t.u?' selected':''}>${esc(u=='un'?'unidade':u)}</option>`).join('')}</select></div></div>`).join('')+'<p class="note">Marque Enfeite no que é só para ficar bonito. Ele não conta para dizer se dá para fazer.</p>';vigia($('c-its'))}
 // o que oferecer quando o preparo escolhido ainda não tem com o que ser feito
 const FALTA={soca:['limao','hortela','morango','gengibre'],pan:['agua','leite','cafe','tinto'],shaker:['limao','s_laranja','grenadine','leite']};
-const listaP=c=>{const r=montaCr(),u=utensilios(r),nota=c.liv?'':notaCr(c),poe=c.liv||valeModo(c.mp,separa(c))?[]:FALTA[c.mp]||FALTA.shaker;return(u.length?`<p class="usa">${ICU[u.find(x=>ICU[x.n])?.n]||ICU.outro}<b>Precisa de ${esc(lj(u.map(x=>x.n)))}</b></p>`:'')+(nota?`<p class="${poe.length?'aviso':'note'}">${esc(nota)}</p>`:'')+(poe.length?`<div class="poe">${poe.map(id=>`<button type="button" data-poe="${id}">${slot(id)}<span>${esc((inf(id)||BI[id]).n)}</span></button>`).join('')}</div>`:'')+(c.liv?'':`<ol>${r.s.map((s,k)=>`<li style="--k:${k}">${esc(s)}</li>`).join('')}</ol>`)};
+const listaP=c=>{const r=montaCr(),u=utensilios(r),nota=c.liv?'':notaCr(c),poe=c.liv||c.prep||valeModo(c.mp,separa(c))?[]:FALTA[c.mp]||FALTA.shaker;return(u.length?`<p class="usa">${ICU[u.find(x=>ICU[x.n])?.n]||ICU.outro}<b>Precisa de ${esc(lj(u.map(x=>x.n)))}</b></p>`:'')+(nota?`<p class="${poe.length?'aviso':'note'}">${esc(nota)}</p>`:'')+(poe.length?`<div class="poe">${poe.map(id=>`<button type="button" data-poe="${id}">${slot(id)}<span>${esc((inf(id)||BI[id]).n)}</span></button>`).join('')}</div>`:'')+(c.liv?'':`<ol>${r.s.map((s,k)=>`<li style="--k:${k}">${esc(s)}</li>`).join('')}</ol>`)};
 const FRASE={gelo:['Pôr gelo','monta',c=>`Encha ${VS[c.g]} de gelo.`],soca:['Amassar','soca',c=>`Amasse a fruta n${VS[c.g]}.`],shaker:['Bater com gelo','shaker',()=>'Bata tudo com gelo na coqueteleira.'],blender:['Liquidificador','blender',()=>'Bata tudo no liquidificador.'],mix:['Mexer com gelo','mix',()=>'Mexa tudo com bastante gelo por 20 segundos.'],coa:['Coar','coa',c=>`Coe para ${VS[c.g]}.`],pan:['Esquentar','pan',()=>'Esquente em fogo baixo, sem ferver.']};
 function modos(){const c=ui.cr,s=sugere(c);$('c-liv').textContent=c.liv?'Deixar o site escrever':'Escrever do meu jeito';$('c-plab').hidden=!c.liv;$('c-passos').value=c.p;
- $('c-modos').className=c.liv?'modos frases':'modos';$('c-modos').innerHTML=c.liv?Object.entries(FRASE).map(([k,[n,v]])=>`<button type="button" data-fr="${k}">${vaso(v)}<b>${n}</b></button>`).join(''):Object.entries(MODOS).map(([k,[n,d]])=>`<button type="button" data-mp="${k}" aria-pressed="${k==c.mp}">${vaso(k=='copo'?'monta':k)}<b>${n}</b><small${k==s?' class="sug"':''}>${k==s?'Sugerido':d}</small></button>`).join('');
+ $('c-modos').className=c.liv?'modos frases':c.prep?'modos curtos':'modos';$('c-modos').innerHTML=c.liv?Object.entries(FRASE).map(([k,[n,v]])=>`<button type="button" data-fr="${k}">${vaso(v)}<b>${n}</b></button>`).join(''):Object.entries(MODOS).map(([k,[n,d]])=>`<button type="button" data-mp="${k}" aria-pressed="${k==(c.prep?c.prep[c.pa].mp:c.mp)}">${vaso(k=='copo'?'monta':k)}<b>${n}</b><small${k==s&&!c.prep?' class="sug"':''}>${k==s&&!c.prep?'Sugerido':d}</small></button>`).join('');
+ $('c-mais').hidden=c.liv||!!c.prep||c.it.filter(t=>!t.en).length<2;$('c-prep').hidden=!c.prep||c.liv;if(c.prep&&!c.liv)preps();
  $('c-ptit').textContent=c.liv?'Toque no que você faz, ou escreva':'O passo a passo fica assim';$('c-lista').innerHTML=listaP(c);vigia($('c-lista'))}
+// os preparos em ordem, e embaixo os ingredientes: preto é o que vai no preparo aberto
+function preps(){const c=ui.cr,P=c.prep,p=P[c.pa],onde=id=>P.map((x,i)=>x.ids.includes(id)?i+1:0).filter(Boolean),l=c.it.filter(t=>!t.en);
+ $('c-prep').innerHTML=`<h2>Seus preparos, na ordem</h2><div class="fila">${P.map((x,i)=>`<button type="button" data-pa="${i}" aria-pressed="${i==c.pa}"><b>${i+1}</b><span>${MODOS[x.mp][0]}<small>${x.ids.length?esc(lj(x.ids.map(id=>nomeP(c.it.find(t=>t.id==id))))):'Nada escolhido ainda'}</small></span></button>`).join('')}${P.length<4?'<button type="button" class="mais" data-pmais>+ Outro preparo</button>':''}</div>
+ <h2>O que vai no preparo ${c.pa+1}?</h2><p class="note">Toque nos ingredientes. O que ficar preto entra em “${MODOS[p.mp][0]}”.</p><div class="grade vai">${l.map(t=>{const o=onde(t.id),x=o.includes(c.pa+1);return`<button type="button" class="ja" data-vai="${esc(t.id)}" aria-pressed="${x}">${slot(t.id)}<span>${esc(infCr(t).n)}</span><small>${x?'Vai neste':o.length?'Está no '+o.join(' e '):'Sem preparo'}</small></button>`}).join('')}</div><p class="row"><button type="button" class="pill" data-ptira>Tirar o preparo ${c.pa+1}</button></p><h2>Como é o preparo ${c.pa+1}?</h2>`;vigia($('c-prep'))}
+function novoPrep(){const c=ui.cr;if(!c.prep)c.prep=[{mp:c.mp,ids:c.it.filter(t=>!t.en).map(t=>t.id)}];const ja=c.prep.map(p=>p.mp),mp=c.it.some(deAmassar)&&!ja.includes('soca')&&!ja.includes('blender')?'soca':['shaker','copo','blender','mix','pan','soca'].find(m=>!ja.includes(m));
+ if(mp=='soca'&&!c.prepEu){c.prep.unshift({mp,ids:[]});aoSocar(c);c.pa=0}else{c.prep.push({mp,ids:[]});c.pa=c.prep.length-1}c.mpEu=true;ajusta();modos();pintaCr();bate(mp)}
 function final(){const c=ui.cr,r=montaCr();$('c-nome').value=c.n;$('c-nome').placeholder=nomeAuto(c);$('c-dica').value=c.d;$('c-apaga').hidden=!c.id;delete $('c-apaga').dataset.certo;$('c-apaga').textContent='Apagar esta receita';coposCr(r)}
 function coposCr(r=montaCr()){const c=ui.cr,v=volume(r);$('c-copos').innerHTML=Object.keys(COPO).map(g=>`<button type="button" data-g="${g}" aria-pressed="${g==c.g}"><i class="mini">${drink({...r,g})}</i>${COPO[g]}<small>${v>ML[g]*1.05?'Não cabe':ML[g]+' ml'}</small></button>`).join('');
  $('c-tons').innerHTML=['auto',...Object.keys(TONS)].map(t=>`<button type="button" data-tom="${t}" aria-pressed="${t==c.tom}"><i class="mini">${drink({...r,c:corCr({...c,tom:t})})}</i>${t=='auto'?'Natural':t}</button>`).join('')}
@@ -139,7 +153,7 @@ const arruma=c=>{const l=linhasP(c).map(s=>s.replace(/\b(coc?que?teleira|coquete
 const lidoLiv=()=>{const c=ui.cr;c.mp=metodo({s:linhasP(c)});$('c-lista').innerHTML=listaP(c)};
 // limão em ml de suco vira limão inteiro, porque é ele que vai ser amassado
 const aoSocar=c=>c.it.forEach(t=>{if(!t.en&&SUCO.has(tipoDe(t.id))&&/^ml/.test(t.u)){t.q=Math.max(.5,Math.round(t.q/30*2)/2);t.u='un'}});
-function bate(){const p=$('c-copo'),m=ui.cr.mp=='copo'?'monta':ui.cr.mp;clearTimeout(batendo);p.querySelector('.vs')?.remove();if(!VASO[m]||calmo.matches)return;p.insertAdjacentHTML('beforeend',vaso(m));void p.offsetWidth;p.classList.add('vaso');batendo=setTimeout(()=>p.classList.remove('vaso'),1700)}
+function bate(q=ui.cr.mp){const p=$('c-copo'),m=q=='copo'?'monta':q;clearTimeout(batendo);p.querySelector('.vs')?.remove();if(!VASO[m]||calmo.matches)return;p.insertAdjacentHTML('beforeend',vaso(m));void p.offsetWidth;p.classList.add('vaso');batendo=setTimeout(()=>p.classList.remove('vaso'),1700)}
 function salvaCr(){const c=ui.cr;if(!c.it.some(t=>!t.en)){$('c-av').textContent='Ponha pelo menos um ingrediente que não seja enfeite.';location.hash=c.it.length?'criar-2':'criar';return}if(c.liv)c.p=arruma(c);const r=montaCr();if(!r.s.length){c.liv=false;Object.assign(r,passosCr(c));delete r.liv}
  // ingrediente que o site não conhece entra também em Meu bar, para poder ser marcado
  const ops={['r-'+r.id]:{k:'r',r}};for(const t of r.it){const id=t.a[0];if(!inf(id)&&!(id in BASE))ops['i-'+id]={k:'i',n:t.n,p:'c',tipo:null,t:Date.now()}}
@@ -150,9 +164,9 @@ const veioItem=id=>{ui.crb=$('c-busca').value='';ui.crl=null;if(!naRec(id))poeCr
 const usaTexto=()=>{const n=(ui.crb||'').trim().slice(0,40);if(!n)return;const i=achaIt(n);ui.crb=$('c-busca').value='';ui.crl=null;const id=i?i.id:'x-'+slug(n);if(!naRec(id))poeCr(id,null,n);estante(true)};
 const cf=$('c-form');cf.addEventListener('submit',e=>e.preventDefault());
 $('criar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=ui.cr,s=b.dataset,volta1=q=>$('criar').querySelector(q)?.focus({preventScroll:true});
- if(s.ci=='gelo_sab'&&ui.crc!='sab'&&!naRec('gelo_sab')){ui.crc='sab';ui.crb=$('c-busca').value='';ui.crl=null;estante(true);$('c-cats').querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'center'})}
+ if(s.ci=='gelo_sab'&&ui.crc!='sab'&&!naRec('gelo_sab')){ui.crc='sab';ui.crb=$('c-busca').value='';ui.crl=null;estante(true)}
  else if(s.ci){const q=ui.crb,novo=!naRec(s.ci);poeCr(s.ci,b.querySelector('.ar'));if(q&&novo){ui.crb=$('c-busca').value='';estante(true)}}
- else if(s.cc){ui.crc=s.cc;ui.crb=$('c-busca').value='';estante(true);volta1(`[data-cc="${CSS.escape(s.cc)}"]`)}
+ else if(s.cc||s.tipo){s.cc||=s.tipo;ui.crc=s.cc;ui.crb=$('c-busca').value='';estante(true);$('c-cats').querySelector('button')?.focus({preventScroll:true})}
  else if(s.usa!=null)usaTexto();
  else if(s.diz!=null){item(null,ui.crb.trim());ed.cr=true}
  else if(s.tira)tiraCr(s.tira);
@@ -162,9 +176,14 @@ $('criar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
  else if(b.id=='c-volta')c.et>1?vaiCr(c.et-1):location.hash='receitas';
  else if(s.q||s.enf!=null){const k=b.closest('[data-l]').dataset.l,t=c.it[k];if(s.q)t.q=passoQ(+t.q||0,t.u,+s.q);else t.en=!t.en;ajusta();if(s.q)b.parentNode.querySelector('input').value=+t.q.toFixed(2);else{b.setAttribute('aria-pressed',t.en);if(!!$('c-its').querySelector('.auto')!=itensCr(c).some(x=>x.auto)){quantos();volta1(`[data-l="${k}"] [data-enf]`)}}pintaCr()}
  else if(s.poe){if(!naRec(s.poe))c.it.push({id:s.poe,n:infCr({id:s.poe}).n,...padrao(s.poe),en:false});if(c.mp=='soca')aoSocar(c);ajusta();modos();voa(b.querySelector('.ar'),s.poe);pintaCr();setTimeout(bate,500)}
+ else if(s.pmais!=null||b.id=='c-mais'){novoPrep();$('criar').querySelector('[data-p="3"]').scrollTop=0}
+ else if(s.pa){c.pa=+s.pa;modos();bate(c.prep[c.pa].mp)}
+ else if(s.vai){const P=c.prep,p=P[c.pa],x=p.ids.includes(s.vai);c.prepEu=true;if(x){p.ids=p.ids.filter(i=>i!=s.vai);const v=P[c.pa?c.pa-1:1];if(!P.some(q=>q.ids.includes(s.vai)))v.ids.push(s.vai)}else{if(!/^gelo/.test(tipoDe(s.vai)))P.forEach(q=>q.ids=q.ids.filter(i=>i!=s.vai));p.ids.push(s.vai)}modos();pintaCr();volta1(`[data-vai="${CSS.escape(s.vai)}"]`)}
+ else if(s.ptira!=null){c.prep.splice(c.pa,1);c.pa=0;if(c.prep.length<2){c.mp=c.prep[0].mp;c.prep=null;c.prepEu=false}ajusta();modos();pintaCr()}
+ else if(s.mp&&c.prep){c.prep[c.pa].mp=s.mp;if(s.mp=='soca')aoSocar(c);ajusta();modos();pintaCr();bate(s.mp)}
  else if(s.mp){c.mp=s.mp;c.mpEu=true;if(s.mp=='soca')aoSocar(c);ajusta();modos();pintaCr();bate();volta1(`[data-mp="${s.mp}"]`)}
  else if(s.fr){c.p=(c.p.trim()?c.p.trim()+'\n':'')+FRASE[s.fr][2](c);$('c-passos').value=c.p;$('c-passos').scrollTop=1e5;lidoLiv();pintaCr();bate()}
- else if(b.id=='c-liv'){if(!c.liv){c.p=passosCr(c).s.join('\n');c.liv=true}else{c.liv=false;if(!MODOS[c.mp])c.mp=sugere(c)}modos();pintaCr()}
+ else if(b.id=='c-liv'){if(!c.liv){c.p=passosCr(c).s.join('\n');c.liv=true;c.prep=null;c.prepEu=false}else{c.liv=false;if(!MODOS[c.mp])c.mp=sugere(c)}modos();pintaCr()}
  else if(s.g){c.g=s.g;c.gEu=true;coposCr();pintaCr();volta1(`[data-g="${s.g}"]`)}
  else if(s.tom){c.tom=s.tom;coposCr();pintaCr();volta1(`[data-tom="${s.tom}"]`)}
  else if(b.id=='c-apaga'){if(s.certo){const id=c.id;ui.cr=null;salvou=true;mudar({['r-'+id]:null,['f-'+id]:null});location.hash='receitas'}else{s.certo=1;b.textContent='Toque de novo para apagar'}}});

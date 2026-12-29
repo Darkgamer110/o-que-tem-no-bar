@@ -16,3 +16,10 @@
 - Parecidos: `PARE` (em `motor.js`) diz o que serve no lugar de cada item, do mais parecido para o menos. `trocas(r)` alimenta a aba “Dá com troca”, a ficha e a lista de compras. Nunca põe álcool onde não tinha. Item novo pede uma linha em `PARE`.
 - Busca: `procuraR` (receitas) e `procura` (itens) aceitam várias palavras e erro de digitação. Apelidos ficam em `APELIDO`; rótulo que se procura pelo nome da casa, em `OUTRO`.
 - Gelo, água, açúcar e sal (`BASE`) já vêm marcados e só gravam registro quando a pessoa desmarca.
+- Achar item: o caminho é sempre `menuTipos` (quadros com desenho por categoria, `CAPA` diz o desenho) e depois os itens. Não volte às abas compridas de categoria. Filtros de receita ficam em `#dfiltro`.
+- Mais de um preparo: `ui.cr.prep=[{mp,ids}]`. `reparte` dá o palpite, a pessoa corrige tocando, e `passosVarios` escreve cada parte com o mesmo `passosCr`. Na receita salva vira `r.prep`.
+- Item sem desenho certo: `BASED`/`DBASE` em `desenhos.js` são os formatos de base (campo `fmt` do item). `chuta(nome)` adivinha o tipo.
+- Outro aparelho: `linkDe` faz `#levar=...` e `qr.js` desenha o código. Tudo vai depois do #, que não chega ao servidor. Quem recebe confirma em `#dtraz`.
+- “O que beber agora”: cada resposta é `{p,id,mais}`; `idsAg` dá todos os escolhidos.
+- Letra maior: `bar-letra` no aparelho e `html[data-letra=g]`.
+- Piadinhas nas receitas: só entram depois que o dono aprovar a lista.

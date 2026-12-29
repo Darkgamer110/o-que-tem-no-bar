@@ -15,7 +15,7 @@ if(!dados.includes('R.forEach(marcaEnfeite);'))throw Error('marcaEnfeite');
 const novo=dados.replace('R.forEach(marcaEnfeite);','');
 const c2=vm.createContext({document:{getElementById(){}}});vm.runInContext(novo+';var _R=R',c2);
 if(JSON.stringify(c._R)!=JSON.stringify(c2._R)){const a=c._R,b=c2._R;for(let x=0;x<a.length;x++)if(JSON.stringify(a[x])!=JSON.stringify(b[x])){console.log(JSON.stringify(a[x]),'\n',JSON.stringify(b[x]));break}throw Error('dados diferentes')}
-const js=transformSync('(()=>{'+[novo,...['desenhos.js','motor.js','criar.js','telas.js'].map(le)].join('\n')+'})()',{minify:true,target:'es2021',charset:'utf8'}).code,css=transformSync(le('estilo.css'),{loader:'css',minify:true,charset:'utf8',target:['chrome111','safari16.4','firefox121']}).code;
+const js=transformSync('(()=>{'+[novo,...['desenhos.js','motor.js','criar.js','qr.js','telas.js'].map(le)].join('\n')+'})()',{minify:true,target:'es2021',charset:'utf8'}).code,css=transformSync(le('estilo.css'),{loader:'css',minify:true,charset:'utf8',target:['chrome111','safari16.4','firefox121']}).code;
 let h=le('index.html').replace('<link rel="stylesheet" href="estilo.css">',()=>'<style>'+css+'</style>').replace(/<script src="[^"]+"><\/script>\s*/g,'').replace('</head>','<script src="app.js" defer></script>\n</head>');
 fs.mkdirSync(D,{recursive:true});fs.writeFileSync(new URL('index.html',D),h);fs.writeFileSync(new URL('app.js',D),js);
 console.log('enfeites marcados',n,'app',js.length,'html',h.length);
