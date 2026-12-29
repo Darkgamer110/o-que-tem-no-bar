@@ -1,5 +1,5 @@
 // Guarda o site no aparelho para abrir sem internet. Com internet, a página principal vem sempre da versão mais nova.
-const V='bar-6d1055ca1f',ARQ=['./','app.js?v=6d1055ca1f','archivo.woff2','manifest.webmanifest','icone-192.png'];
+const V='bar-f158399712',ARQ=['./','app.js?v=f158399712','archivo.woff2','manifest.webmanifest','icone-192.png'];
 addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(ARQ.map(u=>new Request(u,{cache:'reload'})))).then(()=>skipWaiting())));
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('bar-')&&k!=V).map(k=>caches.delete(k)))).then(()=>clients.claim())));
 const guarda=async(q,r)=>{if(r.ok){const c=await caches.open(V);await c.put(q,r.clone())}return r};
