@@ -231,3 +231,4 @@ body.parado *{animation-play-state:paused!important}
 #avarios,.casa svg{flex:none}
 @media(max-width:26rem){#dacoes:has(.casa) [data-nafesta]{display:none}}
 @media(max-width:23rem),(max-height:26rem){html[data-letra=g]{font-size:17.500px}html[data-letra=g] #inicio>button:not(:first-child) b{font-size:16px;letter-spacing:-.055em}html[data-letra=g] #n-m{letter-spacing:-.03em}}
+.piada{border-top:1px dashed var(--soft);margin-top:.6em;padding-top:.5em;font-weight:600;font-size:max(1em,14px);line-height:1.3}.n3 .piada{padding-top:.2em;margin-top:.2em;font-size:13px}
