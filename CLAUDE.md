@@ -17,9 +17,14 @@
 - Busca: `procuraR` (receitas) e `procura` (itens) aceitam várias palavras e erro de digitação. Apelidos ficam em `APELIDO`; rótulo que se procura pelo nome da casa, em `OUTRO`.
 - Gelo, água, açúcar e sal (`BASE`) já vêm marcados e só gravam registro quando a pessoa desmarca.
 - Achar item: o caminho é sempre `menuTipos` (quadros com desenho por categoria, `CAPA` diz o desenho) e depois os itens. Não volte às abas compridas de categoria. Filtros de receita ficam em `#dfiltro`.
+- Modos de preparo (`MODOS`, em `criar.js`): 12; os de `MAISM` ficam atrás de “Ver mais preparos”. `despeja` = bater sem coar (“Despeje tudo no copo, com o gelo.”), `seco` = bater sem gelo e depois com gelo (clara), `camada`, `joga` (de um copo para outro), `infusa` (pote com tampa na geladeira) e `jarra`. Modo novo pede: texto em `passosCr`, desenho em `VASO` ou `GESTO`, leitura em `metodo`/`gestoDe`, ícone em `ICP` e utensílio em `UTEN`.
 - Mais de um preparo: `ui.cr.prep=[{mp,ids}]`. `reparte` dá o palpite, a pessoa corrige tocando, e `passosVarios` escreve cada parte com o mesmo `passosCr`. Na receita salva vira `r.prep`.
 - Item sem desenho certo: `BASED`/`DBASE` em `desenhos.js` são os formatos de base (campo `fmt` do item). `chuta(nome)` adivinha o tipo.
 - Outro aparelho: `linkDe` faz `#b=itens.favoritas.resto` (3 letras por item, tiradas do id; por isso o id não pode mudar) e `qr.js` desenha o código. Tudo vai depois do #, que não chega ao servidor. Quem recebe confirma em `#dtraz`.
 - “O que beber agora”: cada resposta é `{p,id,mais}`; `idsAg` dá todos os escolhidos.
 - Letra maior: `bar-letra` no aparelho e `html[data-letra=g]`.
-- Piadinhas (`piadas.js`): o dono aprovou as 55 em 29/12/2026. Frase nova, mostre a ele antes. São humor com aviso e não substituem o aviso sério do energético.
+- Piadinhas (`piadas.js`): 138, todas aprovadas pelo dono em 29/12/2026. Frase nova, mostre a ele antes. São humor com aviso e não substituem o aviso sério do energético.
+- Entrada animada (`entrada.js`): rua, porta, balcão, preto e menu. Toca TODA vez que o site abre, com um toque para pular; o dono pediu assim. "Ver a entrada de novo" fica em Avisos. Dura 3,9 s. Tudo em preto e branco com hachura (`ha`) e veio (`veio`); as únicas cores são os drinks e a luz âmbar das luminárias sobre eles (`LUZ`). Só mexe em transform e opacity. Nos testes, clique em `#entrada` antes de seguir.
+- Cor: todo desenho de drink, em qualquer tela, sai em tom pastel (`drink(r)` e `pastel()` em `desenhos.js`). O dono pediu para o site inteiro. A cor vem das duas cores da receita. Garrafas, ingredientes e o resto do app seguem em preto e branco.
+- Exemplos (`KITS`): marcam itens só enquanto a pessoa está em `#receitas-ex`; “← Voltar” (`saiKit`) desfaz e mostra a tela de antes. “Brasil” ali e a aba Brasil mostram `todas.filter(doBrasil)`.
+- Estrela vermelha = drink brasileiro (`doBrasil`, em `telas.js`): regra por ingrediente, mais as listas `BSIM` e `BNAO`. Estrela preta = famoso. O filtro Do Brasil usa a mesma regra.

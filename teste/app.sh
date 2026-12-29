@@ -2,7 +2,7 @@ mkdir -p saida; P=io.github.darkgamer110.bar; T(){ adb exec-out screencap -p > "
 tela(){ S=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1); W=${S%x*}; H=${S#*x}; }
 rede(){ adb shell svc wifi $1; adb shell svc data $1; }
 # a pergunta de idade aparece na primeira abertura: acha o botão pelo texto e toca nele
-idade(){ adb shell uiautomator dump /sdcard/u.xml > /dev/null 2>&1; set -- $(adb shell cat /sdcard/u.xml | tr '>' '\n' | grep 'Sim, tenho' | head -1 | grep -oE '[0-9]+,[0-9]+\]' | tr ',]' '  '); [ $# -ge 4 ] && adb shell input tap $((($1+$3)/2)) $((($2+$4)/2)) && sleep 2; return 0; }
+idade(){ adb shell uiautomator dump /sdcard/u.xml > /dev/null 2>&1; set -- $(adb shell cat /sdcard/u.xml | tr '>' '\n' | grep 'Sim, tenho' | head -1 | grep -oE '[0-9]+,[0-9]+\]' | tr ',]' '  '); [ $# -ge 4 ] && adb shell input tap $((($1+$3)/2)) $((($2+$4)/2)) && sleep 9; return 0; }
 adb wait-for-device; adb shell settings put global hide_error_dialogs 1; sleep 40; adb logcat -c; tela
 # 1) primeira abertura sem internet: usa a cópia de dentro do app
 rede disable; sleep 6; adb install -r app/o-que-tem-no-bar.apk > saida/instala.txt 2>&1

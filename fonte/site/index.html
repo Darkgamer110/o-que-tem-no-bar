@@ -17,7 +17,7 @@
 </section>
 
 <section id="receitas" class="casca">
- <header class="cab"><button class="volta" data-ir="inicio">← Menu</button><h1 id="titulo" role="status">Receitas</h1><input id="buscar" type="search" autocomplete="off" aria-label="Procurar receita" placeholder="Procurar: mojito, vodka morango..."></header>
+ <header class="cab"><button class="volta" id="rvolta" data-ir="inicio">← Menu</button><h1 id="titulo" role="status">Receitas</h1><input id="buscar" type="search" autocomplete="off" aria-label="Procurar receita" placeholder="Procurar: mojito, vodka morango..."></header>
  <div class="barrinha"><div class="tabs" id="modos"></div><div class="row" id="acoes"><button class="pill" id="filtra" aria-pressed="false">Filtrar</button><button class="pill" id="sorteio">Sortear</button><button class="pill" id="abreia" hidden>Inventar</button><button class="pill main" data-ir="criar">+ Criar receita</button></div></div>
  <div class="chipsf" id="compra" hidden></div>
  <div class="rola" id="lista"></div>
@@ -68,7 +68,7 @@
   <form id="c-form">
    <div data-p="1"><input id="c-busca" type="search" autocomplete="off" enterkeyhint="done" aria-label="Procurar ingrediente ou marca" placeholder="Procurar bebida, fruta ou marca"><div class="dentro" id="c-cats"></div><div id="c-est"></div></div>
    <div data-p="2" id="c-its"></div>
-   <div data-p="3"><div><div id="c-prep" hidden></div><div id="c-modos" class="modos"></div><p id="c-maisp"><button class="pill" type="button" id="c-mais">+ Tem mais de um preparo</button></p></div><div id="c-pre"><h2 id="c-ptit"></h2><label id="c-plab"><textarea id="c-passos" rows="5" aria-label="Como faz, um passo por linha" placeholder="Um passo por linha"></textarea></label><div id="c-lista"></div><button class="pill" type="button" id="c-liv"></button></div></div>
+   <div data-p="3"><div><div id="c-prep" hidden></div><div id="c-modos" class="modos"></div><p id="c-maisp"><button class="pill" type="button" id="c-vm">Ver mais preparos</button><button class="pill" type="button" id="c-mais">+ Tem mais de um preparo</button></p></div><div id="c-pre"><h2 id="c-ptit"></h2><label id="c-plab"><textarea id="c-passos" rows="5" aria-label="Como faz, um passo por linha" placeholder="Um passo por linha"></textarea></label><div id="c-lista"></div><button class="pill" type="button" id="c-liv"></button></div></div>
    <div data-p="4"><label class="campo">Nome do drink<input id="c-nome" maxlength="50" autocomplete="off"></label>
     <fieldset><legend>Copo</legend><div id="c-copos" class="copos"></div></fieldset>
     <fieldset><legend>Cor da bebida</legend><div class="copos" id="c-tons"></div></fieldset>
@@ -108,7 +108,7 @@
  <div><h3>Na cozinha</h3><p>Quem tem alergia deve conferir os ingredientes e os rótulos. Prefira clara pasteurizada à clara crua. Desligue o fogo antes de pôr a bebida.</p></div>
  <div><h3>Seus dados</h3><p id="v-dados"></p></div>
  <div><h3>Marcas</h3><p>As marcas citadas são dos seus donos. Este app não vende bebida e não tem ligação com elas.</p></div>
- <div class="row"><button class="pill main">Entendi</button></div></form></dialog>
+ <div class="row"><button class="pill main">Entendi</button><button class="pill" type="button" id="v-entrada">Ver a entrada de novo</button></div></form></dialog>
 
 <dialog id="ddados" aria-labelledby="dd"><form><h2 id="dd">Usar em outro aparelho</h2>
  <div id="d-manda"><p id="d-qrt"></p><div id="d-qr" role="img" aria-label="Código QR com o seu bar"></div><p class="note" id="d-onde"></p>
@@ -127,5 +127,6 @@
 <script src="criar.js"></script>
 <script src="qr.js"></script>
 <script src="piadas.js"></script>
+<script src="entrada.js"></script>
 <script src="telas.js"></script>
 </body></html>

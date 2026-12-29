@@ -232,3 +232,21 @@ body.parado *{animation-play-state:paused!important}
 @media(max-width:26rem){#dacoes:has(.casa) [data-nafesta]{display:none}}
 @media(max-width:23rem),(max-height:26rem){html[data-letra=g]{font-size:17.500px}html[data-letra=g] #inicio>button:not(:first-child) b{font-size:16px;letter-spacing:-.055em}html[data-letra=g] #n-m{letter-spacing:-.03em}}
 .piada{border-top:1px dashed var(--soft);margin-top:.6em;padding-top:.5em;font-weight:600;font-size:max(1em,14px);line-height:1.3}.n3 .piada{padding-top:.2em;margin-top:.2em;font-size:13px}
+/* entrada no bar: só transform e opacity */
+#entrada{position:fixed;inset:0;z-index:20;background:#000;color:#fff;--fundo:#000;overflow:hidden;cursor:pointer;transition:opacity .5s}#entrada.sai{opacity:0;pointer-events:none}
+.e-cena,#entrada .e-cena>svg,.e-preto{position:absolute;inset:0;width:100%;height:100%}#entrada .e-cena>svg{overflow:hidden;will-change:transform,opacity;backface-visibility:hidden}.e-preto{background:#000}#entrada text{font-family:Archivo,Arial,sans-serif}
+#entrada>button{position:absolute;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));min-height:2.6rem;padding:0 1rem;border:1.5px solid #fff;background:#000;font-weight:600}
+#entrada .viva,#entrada .viva *,#entrada .e-dentro svg *{animation:none!important}
+.e-fora{transform-origin:50% 64%}.e-dentro{transform-origin:50% 66%;transform:scale(.62)}.vai .e-preto{animation:e-preto 3.9s linear both}
+@keyframes e-preto{0%{opacity:1}9%,74%{opacity:0}92%,to{opacity:1}}
+.vai .e-fora{animation:e-fora 3.9s both}@keyframes e-fora{0%{transform:scale(1);animation-timing-function:ease-out}34%{transform:scale(1.1);animation-timing-function:cubic-bezier(.6,0,.75,.45)}60%{transform:scale(9);opacity:1}61%,to{transform:scale(9);opacity:0}}
+.vai .e-dentro{animation:e-dentro 3.9s both}@keyframes e-dentro{0%,30%{transform:scale(.62);animation-timing-function:cubic-bezier(.4,0,.5,1)}62%{transform:scale(1);animation-timing-function:cubic-bezier(.5,0,.8,.5)}94%,to{transform:scale(2.6)}}
+.e-porta{transform-box:view-box}.e-porta.esq{transform-origin:710px 640px}.e-porta.dir{transform-origin:890px 640px}.vai .e-porta{animation:e-porta 3.9s both}@keyframes e-porta{0%,26%{transform:none;animation-timing-function:cubic-bezier(.5,0,.3,1)}44%,to{transform:scaleX(.1)}}
+.e-neon{animation:e-neon 2.6s linear infinite}@keyframes e-neon{0%,7%,11%,48%,52%,to{opacity:1}9%,50%{opacity:.25}}.e-lamp{animation:e-lamp .54s steps(2) infinite}@keyframes e-lamp{50%{opacity:.25}}.e-placa{transform-origin:800px 114px;animation:e-bal 2.4s ease-in-out infinite alternate}@keyframes e-bal{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}.vai .e-acende{animation:e-acende 3.9s both}@keyframes e-acende{0%,30%{opacity:0}33%{opacity:.8}35%{opacity:.2}40%,to{opacity:1}}
+#inicio.chega>*{animation:chega .55s cubic-bezier(.2,.8,.3,1) both}#inicio.chega>:nth-child(2){animation-delay:.14s}#inicio.chega>:nth-child(3){animation-delay:.24s}#inicio.chega>:nth-child(4){animation-delay:.34s}#inicio.chega>:nth-child(5){animation-delay:.45s}@keyframes chega{from{opacity:0;transform:translateY(2.4rem) scale(.96)}}
+.e-seco :is(.can,.liq,.dec,.gelos){display:none}
+.brasil{color:#e5323c}
+.ests{white-space:nowrap;display:inline!important}
+#c-maisp{display:grid;gap:.5rem}.e-verte{transform-box:fill-box;transform-origin:90% 90%;animation:e-verte 1.6s ease-in-out infinite alternate}@keyframes e-verte{from{transform:rotate(-7deg)}to{transform:rotate(5deg)}}
+.pill .fama{vertical-align:baseline}
+@media(max-width:350px){.modos b{font-size:.86em;letter-spacing:-.035em}}
