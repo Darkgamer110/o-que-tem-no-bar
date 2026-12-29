@@ -21,7 +21,7 @@ const ICT='<svg class="tci" viewBox="0 0 24 24" fill="none" stroke="currentColor
 // ---------- números do menu e da barra ----------
 const okAlc=r=>!ui.alc||(ui.alc=='com')==!!comAlc(r);
 function contas(){const l=todasR().filter(r=>!r.ia&&okAlc(r)),np=l.filter(r=>!falta(r).length).length,nt=l.filter(trocas).length,nb=meus('b').length,nc=meus('c').length,nd=plano().ids.filter(acha).length,t=np?np+(np>1?' receitas prontas':' receita pronta'):'Nenhuma receita pronta ainda';
- $('conta').textContent=t;$('n-r').textContent=nb+nc?t+(nt?` e ${nt} com troca`:''):`${l.length} receitas para ver`;$('n-m').textContent=nb+nc?`${nb+nc} ${nb+nc==1?'item marcado':'itens marcados'}`:'Marque o que você tem';
+ $('conta').textContent=nb+nc?t:'Toque no que você tem';$('n-r').textContent=nb+nc?t+(nt?` e ${nt} com troca`:''):`${l.length} receitas para ver`;$('n-m').textContent=nb+nc?`${nb+nc} ${nb+nc==1?'item marcado':'itens marcados'}`:'Marque o que você tem';
  $('n-g').textContent='Uma ideia na hora';$('n-c').textContent=nd?`${nd} ${nd==1?'drink':'drinks'} na lista`:'Lista para a turma'}
 
 // ---------- menu de tipos: o primeiro passo para achar qualquer item ----------
@@ -44,7 +44,7 @@ function grupo(p,cat){let h='',solto='';for(const id of CATS[p][cat].filter(i=>!
 // uma fileira só: Bebidas, Complementos e Já tenho. Dentro de um tipo, ela vira “← Bebidas”
 const ABAB={Bebidas:'b',Complementos:'c',Tenho:''};
 function painel(){const m=meus(),b=norm(ui.busca),ch=$('cats'),el=$('itens');let cat=ui.cat;if(!(cat in ABAB)&&!CATS.b[cat]&&!CATS.c[cat])cat=ui.cat='Bebidas';const p=CATS.c[cat]||cat=='Complementos'?'c':'b',den=!b&&!(cat in ABAB),nome=p=='b'?'Bebidas':'Complementos';ui.lado=p;
- const sx=ch.scrollLeft,sy=ch.scrollTop;ch.className=den?'dentro':'tabs';ch.innerHTML=den?`<button class="volta" data-cat="${nome}">← ${nome}</button><h2>${cat}</h2>`:[['Bebidas',`Bebidas (${meus('b').length})`],['Complementos',`Complementos (${meus('c').length})`],['Tenho',`Já tenho (${m.length})`]].map(([c,n])=>`<button data-cat="${c}" aria-pressed="${!b&&c==cat}">${n}</button>`).join('');ch.scrollLeft=sx;ch.scrollTop=sy;
+ const sx=ch.scrollLeft,sy=ch.scrollTop;ch.className=den?'dentro':'tabs';ch.innerHTML=den?`<button class="volta" data-cat="${nome}">← ${nome}</button><h2>${cat}</h2>`:[['Bebidas','Bebidas'],['Complementos','Complementos'],['Tenho',`Já tenho${m.length?` (${m.length})`:''}`]].map(([c,n])=>`<button data-cat="${c}" aria-pressed="${!b&&c==cat}">${n}</button>`).join('');ch.scrollLeft=sx;ch.scrollTop=sy;
  let h;if(b){const tudo=procura(ui.busca,120);h='';for(const[x,n]of[['b','Bebidas'],['c','Complementos']]){const l=tudo.filter(i=>i.p==x);if(l.length)h+=`<h2>${n}</h2>${l.map(linha).join('')}`}
   if(!tudo.some(i=>norm(i.n)==b))h+=`<p>${tudo.length?'Não é nenhum destes? ':''}<button class="pill${tudo.length?'':' main'}" data-novo>+ Adicionar “${esc(ui.busca.trim())}”</button></p>`}
  else if(cat=='Tenho'){const fora=[...proprios('b'),...proprios('c')].filter(i=>!marcado(i.id));h=desfaz?'<p><button class="pill" data-desf>Desfazer</button></p>':'';for(const[x,n]of[['b','Bebidas'],['c','Complementos']]){const l=m.filter(i=>i.p==x);if(l.length)h+=`<h2>${n}</h2>${l.map(linha).join('')}`}
@@ -74,7 +74,7 @@ const aba=id=>{const b=$(id).querySelector('[aria-pressed=true]');return b&&{x:b
 const corre=(de,b)=>{if(calmo.matches||!de||!b||de.x==b.offsetLeft)return;const m=b.parentNode,i=document.createElement('i');i.className='risco';i.style.cssText=`left:${b.offsetLeft}px;width:${b.offsetWidth}px`;m.append(i);b.classList.add('semrisco');i.animate([{transform:`translateX(${de.x-b.offsetLeft}px) scaleX(${de.w/b.offsetWidth})`},{transform:'none'}],{duration:260,easing:'cubic-bezier(.3,.9,.3,1)'}).onfinish=()=>{i.remove();b.classList.remove('semrisco')}};
 function lista(){const todas=todasR(),n1=r=>falta(r).length,ok=okAlc,prontas=todas.filter(r=>!n1(r)&&!r.ia||r.ia),comT=todas.filter(r=>!r.ia&&trocas(r)),umas=todas.filter(r=>n1(r)==1),minhas=criadas();
  const vaziob=!meus().length,salvas=todas.filter(r=>fav(r)||r.minha),M={prontas:[vaziob?'Para começar':'Dá para fazer',prontas],falta1:['Falta 1 item',umas],brasil:['<i class="fama brasil" aria-hidden="true">★</i> Brasil',todas.filter(doBrasil)],famosas:['★ Famosas',todas.filter(r=>FAMA.has(r.id))],...(salvas.length||ui.modo=='salvas'?{salvas:['Salvas',salvas]}:{}),todas:['Todas',todas]};if(!M[ui.modo])ui.modo='prontas';M_=M;
- const el=$('modos'),sx=el.scrollLeft;el.innerHTML=Object.keys(M).filter(k=>/prontas|salvas|famosas|todas/.test(k)||k=='brasil'&&!vaziob||k==ui.modo).map(k=>`<button data-modo="${k}" aria-pressed="${k==ui.modo}">${M[k][0]}${vaziob&&k=='prontas'?'':` (${M[k][1].filter(ok).length})`}</button>`).join('');el.scrollLeft=sx;const nf=!!ui.alc+!!ui.porb;$('filtra').textContent=nf?`Filtrar (${nf})`:'Filtrar';$('filtra').setAttribute('aria-pressed',nf>0);
+ const el=$('modos'),sx=el.scrollLeft;el.innerHTML=Object.keys(M).filter(k=>/prontas|salvas|famosas|todas/.test(k)||k=='brasil'&&!vaziob||k==ui.modo).map(k=>`<button data-modo="${k}" aria-pressed="${k==ui.modo}">${M[k][0]}${vaziob&&k=='prontas'?'':`${vaziob?'<span class="ct">':''} (${M[k][1].filter(ok).length})${vaziob?'</span>':''}`}</button>`).join('');el.scrollLeft=sx;const nf=!!ui.alc+!!ui.porb;$('filtra').textContent=nf?`Filtrar (${nf})`:'Filtrar';$('filtra').setAttribute('aria-pressed',nf>0);
  const np=prontas.filter(ok).length;$('sorteio').hidden=!np||ui.modo!='prontas';
  const q=norm(ui.buscar);let l=(ui.modo=='prontas'&&q?[...prontas,...comT]:M[ui.modo][1]).filter(ok),fora=0;if(ui.porb)l=l.filter(PORB[ui.porb]);if(q){l=procuraR(ui.buscar,l);if(!l.length&&ui.modo!='todas')fora=procuraR(ui.buscar,todas.filter(ok)).length}
  const n={};umas.filter(ok).forEach(r=>falta(r)[0].a.forEach(i=>i in BASE||(n[i]=(n[i]||0)+1)));const top=Object.entries(n).sort((a,b)=>b[1]-a[1]).slice(0,8),c=$('compra'),cx=c.scrollLeft;
@@ -82,11 +82,12 @@ function lista(){const todas=todasR(),n1=r=>falta(r).length,ok=okAlc,prontas=tod
  if(ui.compra&&ui.modo=='falta1')l=l.filter(r=>falta(r)[0].a.includes(ui.compra));
  const tenho=new Map(l.map(r=>[r,r.it.filter(t=>!t.a?.some(i=>i in BASE)&&t.a?.some(tem)).length]));
  const fm=r=>-(FO.get(r.id)??999),vazioBar=!meus().length;if(/todas|famosas|brasil/.test(ui.modo)){const g=r=>trocas(r)?.5:n1(r);l=[...l].sort((a,b)=>(vazioBar?0:g(a)-g(b))||fm(b)-fm(a))}if(ui.modo=='prontas')l.sort((a,b)=>tenho.get(b)-tenho.get(a)||fm(b)-fm(a));if(ui.modo=='falta1')l.sort((a,b)=>(trocas(a)?.length||0)-(trocas(b)?.length||0)||fm(b)-fm(a));
- if(q)l=procuraR(ui.buscar,l);
+ // procurando: o que não está nesta aba aparece logo embaixo, sem precisar trocar de aba
+ if(q){l=procuraR(ui.buscar,l);if(ui.modo!='todas'){const ja=new Set(l),x=procuraR(ui.buscar,todas.filter(ok)).filter(r=>!ja.has(r)&&(!ui.porb||PORB[ui.porb](r)));if(x.length)l=[...l,`<h2 class="tit">${ja.size?'Em outras abas':'Em todas as receitas'}: ${x.length}</h2>`,...x]}}
  // embaixo das prontas, as que dão certo com uma troca; se ainda for pouco, as que pedem só 1 item
  if(ui.modo=='prontas'&&l.length&&!q){const ord=x=>x.filter(ok).sort((a,b)=>trocas(a)?.length-trocas(b)?.length||fm(b)-fm(a)),tr=ord(comT),n1=l.length+tr.length<9?ord(umas.filter(r=>!trocas(r))).slice(0,12):[];l=[...l,...(tr.length?[`<h2 class="tit">Dá certo com uma troca</h2>`,...tr]:[]),...(n1.length?['<h2 class="tit">Falta só 1 item</h2>',...n1]:[])]}
  const vz=!l.length&&!q&&!meus().length,cartao=r=>{if(typeof r=='string')return r;const f=falta(r),tc=trocas(r);return`<button data-r="${esc(r.id)}">${mini(r.id)}<h3>${esc(r.n)}${est(r)}</h3><em class="${f.length?tc?'tc':'':'ok'}">${tc?`${ICT}Use ${esc(tc.map(([t,x])=>x.n+' no lugar de '+nomeMin(t)).join(' e '))}`:f.length?(f.length==1?'Falta '+esc(nomeMin(f[0])):'Faltam '+f.length+' itens'):'Pronta'}</em><small>${resumo(r)}</small></button>`},
- nada0=l.length?'':`<div class="vazio"><p>${q?`Nada com “${esc(ui.buscar.trim())}” nesta aba.`:ui.modo=='salvas'?'Abra uma receita e toque em Favoritar para guardar aqui. As que você cria também ficam aqui.':vz?'Marque em Meu bar o que você tem e as receitas aparecem aqui. Enquanto isso, veja algumas ideias:':'Nenhuma receita fecha só com o que está marcado. Marque mais coisas em Meu bar.'}</p>${vz?temas():''}<div class="row">${fora?`<button class="pill main" data-modo="todas">Ver ${fora} em Todas</button>`:q?'':'<button class="pill main" data-ir="bebidas">Abrir Meu bar</button>'}</div></div>`;
+ nada0=l.length?'':vz&&!q&&ui.modo=='prontas'?`<div class="comeco"><div class="marca"><p>Marque o que você tem e veja o que dá para fazer.</p><button class="pill" data-ir="bebidas">Meu bar</button></div><h2>Ou comece por uma ideia</h2>${temas()}</div>`:`<div class="vazio"><p>${q?`Nada com “${esc(ui.buscar.trim())}” nesta aba.`:ui.modo=='salvas'?'Abra uma receita e toque em Favoritar para guardar aqui. As que você cria também ficam aqui.':'Nenhuma receita fecha só com o que está marcado. Marque mais coisas em Meu bar.'}</p><div class="row">${fora?`<button class="pill main" data-modo="todas">Ver ${fora} em Todas</button>`:q?'':'<button class="pill main" data-ir="bebidas">Abrir Meu bar</button>'}</div></div>`;
  const L=$('lista');let nada=nada0;if(vz&&ui.modo=='prontas'){l=todas.filter(r=>FAMA.has(r.id)&&ok(r)).sort((a,b)=>fm(b)-fm(a));const T=TEMAS[ui.tema];if(T)l=todas.filter(r=>T(r)&&ok(r)).sort((a,b)=>fm(b)-fm(a));nada+=`<h2 class="tit">${T?`${ui.tema}: ${l.length} drinks`:'As mais famosas'}</h2>`}
  else if(!l.length&&!q&&ui.modo=='prontas'&&(comT.some(ok)||umas.some(ok))){const tr=comT.some(ok);l=(tr?comT:umas).filter(ok).sort((a,b)=>fm(b)-fm(a));nada=`<h2 class="tit">${tr?'Nada pronto ainda, mas estas dão certo com uma troca:':'Nada pronto ainda. Nestas falta só 1 item:'}</h2>`}
  const sig=nada+ui.modo+l.map(r=>r.id?r.id+falta(r).length+(r.minha?JSON.stringify(r):''):r).join()+Object.keys(HA);if(L.sig==sig)return;L.sig=sig;
@@ -151,9 +152,11 @@ function para(){clearInterval(toca);toca=null;$('play').textContent='Ver o prepa
 function tocar(){if(toca)return para();$('ficha').dataset.aba='prep';marcaAba();let k=0;$('palco').className='zero';$('palco').style.setProperty('--n',0);cena(0);toca=setInterval(()=>{if(++k>=etp.length){para();return cena(-2)}cena(k)},2900);$('play').textContent='Parar'}
 const marcaAba=()=>{const a=$('ficha').dataset.aba;$('dabas').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.aba==a||a=='prep'&&b.dataset.aba=='ing'&&getComputedStyle($('dabas').children[1]).display=='none'));cabe()};
 // encolhe a letra aos poucos até tudo caber sem rolar
-function cabe(){const f=$('ficha');f.classList.remove('justa');const i=f.querySelector('.info');if(i.scrollHeight>i.clientHeight+1)f.classList.add('justa');
+let cabeEm='';
+function cabe(){const f=$('ficha');cabeEm=f.clientWidth+'x'+f.clientHeight;f.classList.remove('justa');const i=f.querySelector('.info');if(i.scrollHeight>i.clientHeight+1)f.classList.add('justa');
  for(const p of f.querySelectorAll('.pane')){if(!p.clientHeight)continue;const passa=()=>p.scrollHeight>p.clientHeight+1;let z=innerHeight<540?1:1.24;const poe=()=>p.style.setProperty('--z',z);p.classList.remove('n1','n2','n3');poe();
-  while(passa()&&z>.84){z=+(z-.04).toFixed(2);poe()}for(const n of['n1','n2','n3'])if(passa())p.classList.add(n);while(passa()&&z>.74){z=+(z-.04).toFixed(2);poe()}}}
+  // procura pela metade o maior tamanho que cabe (4 medidas em vez de 10)
+  if(passa()){const z0=z;let a=1,b=Math.ceil((z0-.84)/.04-1e-6);const v=k=>{z=+(z0-.04*k).toFixed(2);poe()};while(a<b){const m=a+b>>1;v(m);if(passa())a=m+1;else b=m}v(a)}for(const n of['n1','n2','n3'])if(passa())p.classList.add(n);while(passa()&&z>.74){z=+(z-.04).toFixed(2);poe()}}}
 const ICC=ic('<path d="M5 4h14l-2 17H7ZM6 10h12"/>');
 let pia={};
 function ficha(){const r=aberta,p=porc,f=faltaA(r),fluxo=volta.startsWith('agora'),N=numeros(r),sbr=sabores(r),en=comAlc(r)&&r.it.some(t=>t.a?.includes('energetico')||/energ/i.test(t.n||'')),G=COPO[r.g]?r.g:'high',q=t=>qtd(t,p),F=plano(),eu=!!D['r-'+r.id];
@@ -278,7 +281,7 @@ $('didade').addEventListener('cancel',e=>e.preventDefault());$('didade').addEven
 $('abreavisos').addEventListener('click',()=>{$('v-dados').textContent=(noClaude?'O que você marca e cria fica salvo na sua conta do Claude.':'O que você marca e cria fica salvo só neste aparelho.')+' Não tem cadastro, propaganda nem rastreio.'+(noClaude?'':' O site fica no GitHub, que pode registrar os acessos, como toda hospedagem.');$('davisos').showModal();$('davisos').scrollTop=0});
 // número do APK mais novo. Quem abre o site por um app mais antigo vê o aviso com o link
 // VERSAO é a do site. O app tem a dele: APK_ATUAL 2 = app 1.1 (monta.sh confere com o manifesto)
-const VERSAO='1.3',VDATA='29/12/2026',APK_ATUAL=2;
+const VERSAO='1.4',VDATA='29/12/2026',APK_ATUAL=2;
 const meuApk=+(/OQueTemNoBar\/(\d+)/.exec(navigator.userAgent)||[])[1]||0;
 $('versao').textContent='v'+VERSAO;$('versao2').textContent=`Versão ${VERSAO} do site, de ${VDATA}`+(meuApk?`. App 1.${meuApk-1}`:'');
 if(meuApk&&meuApk<APK_ATUAL)$('novoapk').hidden=false;
@@ -351,7 +354,7 @@ const pinta={inicio(){$('a-r').innerHTML=ar('mart',['#e8607a','#f6a8b8'],'limao'
   $('a-m').innerHTML=BAR();$('a-g').innerHTML=artes.whisky()+artes.lata()+monta(arteDe(I.limao))+ar('high',['#f08a30','#ffd090'],'gelo','limao','gas');$('a-c').innerHTML=artes.sacola()+artes.bloco()}};
 const arteMenu=v=>{const f=pinta[v];if(f){delete pinta[v];requestAnimationFrame(()=>setTimeout(f))}};
 addEventListener('hashchange',rota);
-new ResizeObserver(()=>{if(vista()=='prato')marcaAba()}).observe($('ficha'));document.fonts?.ready.then(()=>vista()=='prato'&&marcaAba());
+new ResizeObserver(()=>{if(vista()=='prato'&&cabeEm!=$('ficha').clientWidth+'x'+$('ficha').clientHeight)marcaAba()}).observe($('ficha'));document.fonts?.ready.then(()=>vista()=='prato'&&marcaAba());
 document.addEventListener('visibilitychange',()=>document.body.classList.toggle('parado',document.hidden));
 // ---------- arrastar com o dedo para o lado troca de aba ----------
 // tela: [a fileira de abas, o que acompanha o dedo]. Dentro de um tipo, arrastar para a direita volta

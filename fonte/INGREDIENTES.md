@@ -20,17 +20,17 @@ Escreva o nome da esquerda em `fonte/site/dados.js`. Este arquivo é feito sozin
 
 **Conhaque:** `conhaque` Conhaque e brandy
 
-**Saquê e soju:** `sake` Saquê, `soju` Soju, `shochu` Shochu, `umeshu` Vinho de ameixa (umeshu), `makg` Makgeolli
+**Saquê e soju:** `sake` Saquê, `soju` Soju, `shochu` Shochu, `umeshu` Vinho de ameixa (umeshu), `baijiu` Baijiu, `makg` Makgeolli
 
-**Licores:** `laranjal` Licor de laranja, `cafe_l` Licor de café, `irlandes` Licor cremoso, `amaretto` Amaretto, `l43` Licor 43, `jager` Licor de ervas, `cacau_l` Licor de cacau, `blue` Curaçau azul, `pessegol` Licor de pêssego, `menta_l` Licor de menta, `cassis` Licor de cassis, `amora_l` Licor de amora, `limoncello` Limoncello, `flor_s` Licor de flor de sabugueiro, `maras` Licor maraschino, `avela_l` Licor de avelã, `drambuie` Licor de whisky e mel, `galliano` Licor de anis e baunilha, `absinto` Absinto, `chartreuse` Chartreuse, `benedictine` Licor Bénédictine, `melao_l` Licor de melão, `damasco_l` Licor de damasco, `cereja_l` Licor de cereja, `fram_l` Licor de framboesa, `mor_l` Licor de morango, `maca_l` Licor de maçã verde, `marac_l` Licor de maracujá, `lichia_l` Licor de lichia, `choc_l` Licor de chocolate, `geng_l` Licor de gengibre, `violeta` Licor de violeta, `beirao` Licor Beirão, `ginja` Ginja, `licovo` Licor de ovos (advocaat), `pimdram` Licor de pimenta-da-jamaica, `falernum` Falernum
+**Licores:** `laranjal` Licor de laranja, `cafe_l` Licor de café, `irlandes` Licor cremoso, `amaretto` Amaretto, `l43` Licor 43, `jager` Licor de ervas, `cacau_l` Licor de cacau, `blue` Curaçau azul, `pessegol` Licor de pêssego, `menta_l` Licor de menta, `cassis` Licor de cassis, `amora_l` Licor de amora, `limoncello` Limoncello, `flor_s` Licor de flor de sabugueiro, `maras` Licor maraschino, `avela_l` Licor de avelã, `drambuie` Licor de whisky e mel, `galliano` Licor de anis e baunilha, `absinto` Absinto, `chartreuse` Chartreuse, `benedictine` Licor Bénédictine, `melao_l` Licor de melão, `damasco_l` Licor de damasco, `cereja_l` Licor de cereja, `fram_l` Licor de framboesa, `mor_l` Licor de morango, `maca_l` Licor de maçã verde, `marac_l` Licor de maracujá, `lichia_l` Licor de lichia, `choc_l` Licor de chocolate, `geng_l` Licor de gengibre, `violeta` Licor de violeta, `becher` Becherovka, `kirsch` Kirsch (aguardente de cereja), `slivo` Aguardente de ameixa, `beirao` Licor Beirão, `ginja` Ginja, `licovo` Licor de ovos (advocaat), `pimdram` Licor de pimenta-da-jamaica, `falernum` Falernum
 
 **Vermutes e amargos:** `aperol` Aperol, `campari` Campari, `fiero` Aperitivo de laranja, `cynar` Cynar, `fernet` Fernet, `rosso` Vermute tinto, `bianco` Vermute branco doce, `seco` Vermute seco, `lillet` Aperitivo de vinho branco, `bitter` Bitter aromático
 
 **Do mundo:** `amaro` Amaro italiano, `sambuca` Sambuca, `grappa` Grappa, `pastis` Pastis e licor de anis, `arak` Arak e ouzo, `calvados` Calvados, `aquavit` Aquavit, `pimms` Pimm's, `southern` Licor de whiskey com pêssego, `genc` Licor de genciana
 
-**Vinho e espumante:** `tinto` Vinho tinto, `branco` Vinho branco, `rose` Vinho rosé, `espumante` Espumante, `sidra` Sidra, `porto` Vinho do Porto, `xerez` Xerez, `espsem` Espumante sem álcool
+**Vinho e espumante:** `tinto` Vinho tinto, `branco` Vinho branco, `rose` Vinho rosé, `espumante` Espumante, `sidra` Sidra, `porto` Vinho do Porto, `xerez` Xerez, `madeira` Vinho Madeira, `espsem` Espumante sem álcool
 
-**Cerveja:** `cerveja` Cerveja, `cervpreta` Cerveja preta, `cervtrigo` Cerveja de trigo, `cervipa` Cerveja IPA, `cervsem` Cerveja sem álcool
+**Cerveja:** `cerveja` Cerveja, `cervpreta` Cerveja preta, `cervtrigo` Cerveja de trigo, `cervipa` Cerveja IPA, `cervsem` Cerveja sem álcool, `kvass` Kvass
 
 **Ice e prontas:** `ice` Bebida ice, `pronto` Coquetel pronto de sabor
 
