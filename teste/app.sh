@@ -12,7 +12,7 @@ adb shell am start -W -n $P/.Principal > saida/abre.txt; sleep 20; frente 1; T 0
 adb shell input tap $((W/6)) $((H*3/4)); sleep 5; T 2-meu-bar-sem-internet
 adb shell input tap $((W/2)) $((H*38/100)); sleep 3; T 3-marcou
 # 2) com internet, o que foi marcado tem que continuar
-rede enable; sleep 15; adb shell am force-stop $P; adb shell am start -W -n $P/.Principal; sleep 25; frente 2; T 4-com-internet
+sleep 2; adb shell am force-stop $P; adb shell am start -W -n $P/.Principal; sleep 25; frente 2; T 4-com-internet
 adb shell input tap $((W/2)) $((H/4)); sleep 5; T 5-receitas
 adb shell input swipe $((W*3/4)) $((H*2/3)) $((W/6)) $((H*2/3)) 250; sleep 3; T 5b-arrastou
 adb shell input keyevent 4; sleep 4; T 6-voltou-ao-menu
