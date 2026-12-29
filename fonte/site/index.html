@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>O que tem no bar</title>
-<meta name="claude:search" content="Site em português para descobrir quais bebidas dá para fazer com o que há em casa. Menu em preto e branco com drinks desenhados em estilo de gravura e três blocos: receitas, meu bar e festa. A pessoa marca bebidas e complementos por marca, vê as receitas prontas com preparo animado, responde uma pergunta por tela em “O que beber agora” até a receita aparecer, troca o copo e as medidas se ajustam, cadastra itens e receitas próprias e soma as compras de uma festa. As mais famosas têm uma estrela. Também: app de drinks, coquetéis, bar em casa.">
+<meta name="claude:search" content="Site em português para descobrir quais bebidas dá para fazer com o que há em casa. Menu em preto e branco com drinks desenhados em estilo de gravura e quatro blocos: receitas, meu bar, o que beber agora e quanto comprar. A pessoa marca bebidas e complementos por marca, vê as receitas prontas com preparo animado, responde uma pergunta por tela em “O que beber agora” até a receita aparecer, troca o copo e as medidas se ajustam, cadastra itens e receitas próprias e soma as compras para a turma. As mais famosas têm uma estrela. Também: app de drinks, coquetéis, bar em casa.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="estilo.css">
@@ -11,12 +11,13 @@
 <section id="inicio" class="bl" aria-label="Menu">
  <button data-ir="receitas"><b>Receitas</b><span id="n-r"></span><span class="arte"><span id="a-r"></span></span></button>
  <button data-ir="bebidas"><b>Meu bar</b><span id="n-m"></span><span class="arte"><span id="a-m"></span></span></button>
- <button data-ir="festa"><b>Festa</b><span id="n-f"></span><span class="arte"><span id="a-f"></span></span></button>
- <p class="rodape"><a id="novoapk" href="https://github.com/Darkgamer110/o-que-tem-no-bar/raw/main/app/o-que-tem-no-bar.apk" hidden>Tem versão nova do app: baixar</a><button id="abredados">Levar meus dados</button></p>
+ <button data-ir="agora"><b>O que beber agora</b><span id="n-g"></span><span class="arte"><span id="a-g"></span></span></button>
+ <button data-ir="compras"><b>Quanto comprar</b><span id="n-c"></span><span class="arte"><span id="a-c"></span></span></button>
+ <p class="rodape"><a id="novoapk" href="https://github.com/Darkgamer110/o-que-tem-no-bar/raw/main/app/o-que-tem-no-bar.apk" hidden>Tem versão nova do app: baixar</a><button id="abredados">Levar meus dados</button><button id="abreavisos">Avisos</button></p>
 </section>
 
 <section id="receitas" class="casca">
- <header class="cab"><button class="volta" data-ir="inicio">← Menu</button><h1 id="titulo" role="status">Receitas</h1><input id="buscar" type="search" autocomplete="off" aria-label="Procurar receita" placeholder="Procurar receita ou ingrediente"></header>
+ <header class="cab"><button class="volta" data-ir="inicio">← Menu</button><h1 id="titulo" role="status">Receitas</h1><input id="buscar" type="search" autocomplete="off" aria-label="Procurar receita" placeholder="Procurar: mojito, vodka morango..."></header>
  <div class="barrinha"><div class="tabs" id="modos"></div><div class="row" id="acoes"><button class="pill" id="comalc" aria-pressed="false">Com álcool</button><button class="pill" id="semalc" aria-pressed="false">Sem álcool</button><button class="pill" id="sorteio">Sortear</button><button class="pill" id="abreia" hidden>Inventar</button><button class="pill main" data-ir="criar">+ Criar receita</button></div></div>
  <div class="tabs" id="compra" hidden></div>
  <div class="rola" id="lista"></div>
@@ -29,14 +30,6 @@
  <button id="barra" class="barra" data-ir="receitas"><span id="conta" role="status"></span><span>Ver receitas →</span></button>
 </section>
 
-<section id="festa" class="casca">
- <header class="cab"><button class="volta" data-ir="inicio">← Menu</button><h1>Festa</h1></header>
- <div class="bl">
-  <button data-ir="agora"><b>O que beber agora</b><span>Diga o que você tem, uma coisa por vez, e a receita aparece no fim</span><span class="arte"><span id="a-g"></span></span></button>
-  <button data-ir="compras"><b>Quanto comprar</b><span>Escolha os drinks e veja a quantidade para todo mundo</span><span class="arte"><span id="a-c"></span></span></button>
- </div>
-</section>
-
 <section id="agora" class="casca" aria-labelledby="aq">
  <header class="cab"><button class="volta" data-avolta>← Voltar</button><div id="trilha"></div></header>
  <div class="perg"><h1 id="aq" tabindex="-1"></h1><input id="buscag" type="search" autocomplete="off" enterkeyhint="go" aria-label="Procurar bebida, marca ou ingrediente"></div>
@@ -44,14 +37,16 @@
  <button id="anada" class="barra"><span></span><span aria-hidden="true">→</span></button>
 </section>
 
-<section id="compras" class="casca">
- <header class="cab"><button class="volta" data-ir="festa">← Festa</button><h1>Quanto comprar</h1></header>
- <div class="rola">
-  <div class="conta"><div>Pessoas <button class="pill" data-f="n" data-v="-1" aria-label="Menos pessoas">−</button><b id="f-n"></b><button class="pill" data-f="n" data-v="1" aria-label="Mais pessoas">+</button></div>
-  <div>Drinks por pessoa <button class="pill" data-f="por" data-v="-1" aria-label="Menos drinks">−</button><b id="f-por"></b><button class="pill" data-f="por" data-v="1" aria-label="Mais drinks">+</button></div></div>
-  <div class="fcol"><div><h2>Drinks da festa</h2><input id="buscaf" type="search" autocomplete="off" aria-label="Procurar drink para a festa" placeholder="Procurar entre todas as receitas"><div id="f-lista"></div></div>
-  <div><h2>O que você precisa</h2><div id="f-soma"></div><p><button class="pill main" id="f-copia">Copiar lista de compras</button></p><p id="f-msg" class="note" role="status"></p></div></div>
+<section id="compras" class="casca" data-lado="drinks">
+ <header class="cab"><button class="volta" data-ir="inicio">← Menu</button><h1>Quanto comprar</h1><input id="buscaf" type="search" autocomplete="off" aria-label="Procurar drink" placeholder="Procurar: mojito, vodka morango..."></header>
+ <div class="abas" id="f-abas"></div>
+ <div class="fc">
+  <div id="f-esq"><div class="tabs" id="f-cats" aria-label="Tipos de drink"></div><div class="rola" id="f-lista"></div></div>
+  <div id="f-dir" class="rola"><div class="conta"><div>Pessoas <button class="pill" data-f="n" data-v="-1" aria-label="Menos pessoas">−</button><b id="f-n"></b><button class="pill" data-f="n" data-v="1" aria-label="Mais pessoas">+</button></div>
+   <div>Drinks por pessoa <button class="pill" data-f="por" data-v="-1" aria-label="Menos drinks">−</button><b id="f-por"></b><button class="pill" data-f="por" data-v="1" aria-label="Mais drinks">+</button></div></div>
+   <div id="f-esc"></div><div id="f-soma"></div><p><button class="pill main" id="f-copia">Copiar lista de compras</button></p><p id="f-msg" class="note" role="status"></p></div>
  </div>
+ <button class="barra" id="f-vai"><span id="f-res" role="status"></span><span id="f-vait"></span></button>
 </section>
 
 <section id="prato" class="casca" aria-labelledby="dnome">
@@ -64,22 +59,23 @@
  </div>
 </section>
 
-<section id="criar" class="casca">
- <header class="cab"><button class="volta" data-ir="receitas">← Receitas</button><h1 id="c-tit">Criar receita</h1><button class="pill main" id="c-salva">Salvar</button></header>
- <form class="rola cria" id="c-form">
-  <div>
-   <label class="campo">Nome do drink<input id="c-nome" maxlength="50" autocomplete="off" placeholder="Especial da casa"></label>
-   <fieldset><legend>Ingredientes</legend><div id="c-its"></div><button class="pill" type="button" id="c-mais">+ Ingrediente</button><p class="note">Marque “enfeite” no que é só para ficar bonito. Enfeite não conta para dizer se dá para fazer.</p></fieldset>
-   <label class="campo">Como faz, um passo por linha<textarea id="c-passos" rows="5" placeholder="Encha o copo de gelo.&#10;Junte a bebida.&#10;Complete com o refrigerante."></textarea></label>
-   <label class="campo">Dica (se quiser)<input id="c-dica" maxlength="160" autocomplete="off"></label>
-  </div>
-  <div>
-   <fieldset><legend>Copo</legend><div id="c-copos" class="copos"></div></fieldset>
-   <fieldset><legend>Cor da bebida</legend><div class="row" id="c-tons"></div></fieldset>
-   <div id="c-previa" aria-hidden="true"></div><p id="c-msg" role="status"></p>
-   <button class="pill" type="button" id="c-apaga" hidden>Apagar esta receita</button>
-  </div>
- </form>
+<section id="criar" class="casca" data-et="1">
+ <header class="cab"><button class="volta" id="c-volta">← Receitas</button><h1 id="c-tit">Criar receita</h1><button class="pill" id="c-salva" hidden>Salvar</button></header>
+ <nav class="tabs" id="c-nav" aria-label="Partes da criação"></nav>
+ <div class="cr">
+  <div class="palcao"><div id="c-copo" aria-hidden="true"></div><div id="c-fala"><h2 id="c-qn"></h2><p id="c-nums"></p><p id="c-av" role="status"></p><div id="c-chips"></div></div></div>
+  <form id="c-form">
+   <div data-p="1"><input id="c-busca" type="search" autocomplete="off" enterkeyhint="done" aria-label="Procurar ingrediente ou marca" placeholder="Procurar bebida, fruta ou marca"><div class="tabs" id="c-cats"></div><div id="c-est"></div></div>
+   <div data-p="2" id="c-its"></div>
+   <div data-p="3"><div id="c-modos" class="modos"></div><div id="c-pre"><h2 id="c-ptit"></h2><label id="c-plab"><textarea id="c-passos" rows="5" aria-label="Como faz, um passo por linha" placeholder="Um passo por linha"></textarea></label><div id="c-lista"></div><button class="pill" type="button" id="c-liv"></button></div></div>
+   <div data-p="4"><label class="campo">Nome do drink<input id="c-nome" maxlength="50" autocomplete="off"></label>
+    <fieldset><legend>Copo</legend><div id="c-copos" class="copos"></div></fieldset>
+    <fieldset><legend>Cor da bebida</legend><div class="copos" id="c-tons"></div></fieldset>
+    <label class="campo">Dica (se quiser)<input id="c-dica" maxlength="160" autocomplete="off"></label><p id="c-msg" role="status"></p>
+    <button class="pill" type="button" id="c-apaga" hidden>Apagar esta receita</button></div>
+  </form>
+ </div>
+ <div class="barra"><span id="c-res" role="status"></span><button class="pill" id="c-seg">Continuar</button></div>
 </section>
 </main>
 
@@ -101,6 +97,17 @@
  <label class="marca"><input id="k-sempre" type="checkbox"><span id="k-sempret"></span></label>
  <div class="fim"><p id="k-previa" role="status"></p><div class="row"><button class="pill main">Usar este copo</button><button class="pill" type="button" id="k-volta">Voltar ao da receita</button><button class="pill" type="button" data-fecha>Fechar</button></div></div></form></dialog>
 
+<dialog id="didade" aria-labelledby="did-t"><div><b class="sel18" aria-hidden="true">18+</b><h2 id="did-t"></h2><p id="did-p"></p><div class="row"><button class="pill main" type="button" id="did-sim">Sim, tenho</button><button class="pill" type="button" id="did-nao">Ainda não</button><button class="pill" type="button" id="did-volta" hidden>Toquei errado</button></div><p class="note">Beba com moderação. Se beber, não dirija.</p></div></dialog>
+
+<dialog id="davisos" aria-labelledby="dav"><form method="dialog"><h2 id="dav">Avisos</h2>
+ <div><h3>Bebida alcoólica</h3><p>Só para maiores de 18 anos. Beba com moderação e, se beber, não dirija. Grávidas não devem beber. Se você toma remédio, pergunte antes ao médico ou ao farmacêutico. A conta de doses é aproximada: 1 dose tem 14 g de álcool puro.</p></div>
+ <div><h3>Se alguém passar mal</h3><p>Se a pessoa não acorda, respira mal ou não para de vomitar, deite-a de lado, não deixe sozinha e ligue 192 (SAMU).</p></div>
+ <div><h3>Energético com álcool</h3><p>A cafeína disfarça a embriaguez. Vá devagar, beba água e não repita várias vezes.</p></div>
+ <div><h3>Na cozinha</h3><p>Quem tem alergia deve conferir os ingredientes e os rótulos. Prefira clara pasteurizada à clara crua. Desligue o fogo antes de pôr a bebida.</p></div>
+ <div><h3>Seus dados</h3><p id="v-dados"></p></div>
+ <div><h3>Marcas</h3><p>As marcas citadas são dos seus donos. Este app não vende bebida e não tem ligação com elas.</p></div>
+ <div class="row"><button class="pill main">Entendi</button></div></form></dialog>
+
 <dialog id="ddados" aria-labelledby="dd"><form><h2 id="dd">Levar meus dados</h2>
  <div id="d-app" hidden><div class="row"><a class="pill main" id="d-apk" href="app/o-que-tem-no-bar.apk" download hidden>Baixar o app para Android</a><button class="pill main" type="button" id="d-inst" hidden>Instalar neste aparelho</button></div><p class="note" id="d-como"></p></div>
  <p id="d-onde"></p>
@@ -108,11 +115,11 @@
  <label class="campo">Código de outro aparelho<textarea id="d-cod" rows="3" autocomplete="off" spellcheck="false" placeholder="Cole aqui o código que começa com BAR1"></textarea></label>
  <p id="d-msg" role="status"></p>
  <div class="row"><button class="pill main" id="d-traz">Trazer para cá</button><button class="pill" type="button" data-fecha>Fechar</button></div></form></dialog>
-<datalist id="dl"></datalist>
 
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <script src="dados.js"></script>
 <script src="desenhos.js"></script>
 <script src="motor.js"></script>
+<script src="criar.js"></script>
 <script src="telas.js"></script>
 </body></html>

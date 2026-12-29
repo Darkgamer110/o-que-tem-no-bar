@@ -4,104 +4,139 @@ const norm=s=>{s=String(s).toLowerCase().trim();return/[^\x00-\x7f]/.test(s)?s.n
 const slug=s=>norm(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 // "# Categoria"; depois: id | nome do tipo | cor | desenho | teor | marcas "Nome#cor do rótulo". Quem não tem marcas aparece só pelo nome.
 const BEB=`# Whisky
-whisky|Whisky|#b8641f|q|40|Red Label#d3202c,Black Label#1c1c22,Double Black#3a3a42,Gold Label#e0b040,Jack Daniel's#17171a,Jim Beam#f3ead2,Ballantine's#e6d9a8,Chivas Regal#b9a36a,Old Parr#8a4b22,Buchanan's#2f5a3a,White Horse#f7f7f2,Jameson#2f7a4a,Passport#3c8a4a,Teacher's#e8a72c,Grant's#c9d3dd,Natu Nobilis#b03a2a,Bell's#e9dfc0,Maker's Mark#c02222,Bulleit#f08a2c,Wild Turkey#d9b26a,Glenfiddich#3f6b4f,Macallan#efe6d0,Blue Label,Green Label,Johnnie Walker Blonde,Gentleman Jack,Old Eight,Old Star,Drury's,Wall Street,Dewar's,J&B,Cutty Sark,The Famous Grouse,Monkey Shoulder,The Glenlivet,Royal Salute,Woodford Reserve,Four Roses,Union,Lamas
-whiskymel|Whisky com mel ou sabor|#d98a1f|q|35|Jack Daniel's Honey#f2b632,Jack Daniel's Fire#d8321e,Jack Daniel's Apple#5aa83a,Jim Beam Honey#f4c95a,Ballantine's Brasil#7cc142,Fireball#e2401f,Old Star Mel,Old Star Maçã Verde,Passport Honey
+whisky|Whisky|#b8641f|q|40|Red Label#d3202c,Black Label#1c1c22,Double Black#3a3a42,Gold Label#e0b040,Jack Daniel's#17171a,Jim Beam#f3ead2,Ballantine's#e6d9a8,Chivas Regal#b9a36a,Old Parr#8a4b22,Buchanan's#2f5a3a,White Horse#f7f7f2,Jameson#2f7a4a,Passport#3c8a4a,Teacher's#e8a72c,Grant's#c9d3dd,Natu Nobilis#b03a2a,Bell's#e9dfc0,Maker's Mark#c02222,Bulleit#f08a2c,Wild Turkey#d9b26a,Glenfiddich#3f6b4f,Macallan#efe6d0,Blue Label,Green Label,Johnnie Walker Blonde,Gentleman Jack,Old Eight,Old Star,Drury's,Wall Street,Dewar's,J&B,Cutty Sark,The Famous Grouse,Monkey Shoulder,The Glenlivet,Royal Salute,Woodford Reserve,Four Roses,Union,Lamas,Old Cesar 88,Blend Seven,Canadian Club,Crown Royal,Tullamore Dew,Bushmills,Suntory Toki,Laphroaig,Talisker,Lagavulin,The Singleton,Aberfeldy,Black & White,VAT 69,Mansion House
+whiskymel|Whisky com mel ou sabor|#d98a1f|q|35|Jack Daniel's Honey#f2b632,Jack Daniel's Fire#d8321e,Jack Daniel's Apple#5aa83a,Jim Beam Honey#f4c95a,Ballantine's Brasil#7cc142,Fireball#e2401f,Old Star Mel,Old Star Maçã Verde,Passport Honey,Ballantine's Passion,Jim Beam Apple,Jim Beam Peach,Jack Daniel's Blackberry
 # Vodka
-vodka|Vodka|#bfe0ee|b|40|Smirnoff#d3202c,Absolut#2f62c8,Orloff#c8382c,Skyy#1f58c8,Grey Goose#8fb4d8,Cîroc#3a62c0,Ketel One#1f2a44,Belvedere#e7eef5,Stolichnaya#d8262c,Natasha#e05a7a,Balalaika#c02a3a,Askov#e8472c,Kovak#3a4a9a,Eristoff#22222a,Tito's,Wyborowa,Finlandia,Crystal Head,Intencion Vodka,Leonoff,Roskoff,Raiska,Slova,Absolut Vanilia,Absolut Citron,Absolut Mango
+vodka|Vodka|#bfe0ee|b|40|Smirnoff#d3202c,Absolut#2f62c8,Orloff#c8382c,Skyy#1f58c8,Grey Goose#8fb4d8,Cîroc#3a62c0,Ketel One#1f2a44,Belvedere#e7eef5,Stolichnaya#d8262c,Natasha#e05a7a,Balalaika#c02a3a,Askov#e8472c,Kovak#3a4a9a,Eristoff#22222a,Tito's,Wyborowa,Finlandia,Crystal Head,Intencion Vodka,Leonoff,Roskoff,Raiska,Slova,Absolut Vanilia,Absolut Citron,Absolut Mango,Barkov,Skarloff,Perestroika,Kriskof,Pastoff,Bols Vodka,Smirnoff Black,Cristal Vodka,Nemiroff,Zubrowka,Three Olives,Elyx
 # Gin
-gin|Gin|#8fd0c4|q|42|Tanqueray#d3202c,Tanqueray Sevilla#ff8a2a,Bombay Sapphire#2a7ad0,Beefeater#d8262c,Beefeater Pink#f48aa8,Gordon's#f2d22c,Gordon's Pink#f58aac,Hendrick's#26262c,Seagers#2f9a6a,Rock's#3a6ad0,Eternity#7a4ab0,Theros#c9a04a,Intencion#e85a8a,Bulldog#1c1c22,Amázzoni,BEG,Arapuru,O'Gin,HYPE,Apogee,YVY,Virga,Bosford,Bosford Rose,Larios,Roku,The Botanist,Monkey 47,Nordés
-steinhager|Steinhäger|#e6ecec|b|38|
+gin|Gin|#8fd0c4|q|42|Tanqueray#d3202c,Tanqueray Sevilla#ff8a2a,Bombay Sapphire#2a7ad0,Beefeater#d8262c,Beefeater Pink#f48aa8,Gordon's#f2d22c,Gordon's Pink#f58aac,Hendrick's#26262c,Seagers#2f9a6a,Rock's#3a6ad0,Eternity#7a4ab0,Theros#c9a04a,Intencion#e85a8a,Bulldog#1c1c22,Amázzoni,BEG,Arapuru,O'Gin,HYPE,Apogee,YVY,Virga,Bosford,Bosford Rose,Larios,Roku,The Botanist,Monkey 47,Nordés,Plymouth,Gintudo,Becosa,Ondina,Star of Bombay,Seagram's,Malfy,Aviation Gin,Queen Royale,Gin Mare,Bombay Bramble
+steinhager|Steinhäger|#e6ecec|b|38|Becosa Steinhäger,Schlichte,Kosten,Schuss
+genebra|Genebra|#ece8d0|q|38|Zora Genebra,Bols Genever
+ginsem|Gin sem álcool|#d8ece6|q|0|Tanqueray 0.0,Gordon's 0.0
 # Cachaça
-cachaca|Cachaça|#e9d28a|b|40|51#d3202c,Velho Barreiro#c89a3a,Ypióca#f0c838,Pitú#d8302a,Sagatiba#2f7ad0,Salinas#b8802a,Seleta#c22a2a,Leblon#3a8a5a,Caninha 61#2a5ab0,São Francisco#d8a23a,Corote#4ab0e0,Weber Haus,Espírito de Minas,Saliníssima,Nega Fulô,Santo Grau,Princesa Isabel,Yaguara,Cabaré,Meu Garoto (jambu),Germana,Boazinha,Vale Verde,Claudionor,Magnífica,Companheira,Bylaardt,Anísio Santiago,Serra Limpa,Matuta,Coqueiro
+cachaca|Cachaça|#e9d28a|b|40|51#d3202c,Velho Barreiro#c89a3a,Ypióca#f0c838,Pitú#d8302a,Sagatiba#2f7ad0,Salinas#b8802a,Seleta#c22a2a,Leblon#3a8a5a,Caninha 61#2a5ab0,São Francisco#d8a23a,Corote#4ab0e0,Weber Haus,Espírito de Minas,Saliníssima,Nega Fulô,Santo Grau,Princesa Isabel,Yaguara,Cabaré,Meu Garoto (jambu),Germana,Boazinha,Vale Verde,Claudionor,Magnífica,Companheira,Bylaardt,Anísio Santiago,Serra Limpa,Matuta,Coqueiro,Sapupara,Jamel,Tatuzinho,Oncinha,Praianinha,Pedra 90,Caninha 29,Três Fazendas,Castelhana,Cana Boa,São Jorge,Terra Brazilis,Merlet,Marumby,Janaína,Havana de Salinas,Vila Velha,Chora Rita,51 Reserva,Pirassununga,Da Quinta,Gouveia Brasil,Maria Izabel,Engenho São Luiz,Avuá,Novo Fogo
+# Do Brasil
+cach_sab|Cachaça com mel ou sabor|#d8a040|b|25|Busca Vida,Xiboquinha,Baianinha,Santa Dose,51 Assinatura Jambu
+tiquira|Tiquira|#ece6f4|b|40|Guaaja
+fogop|Licor Fogo Paulista|#c8782a|q|35|
+raizes|Raízes amargas|#5a3418|q|38|Brasilberg,Paratudo,Boonekamp,Raiz Amarga
+catuaba|Catuaba|#8b1f3f|b|14|Catuaba Selvagem#e8b030
+jurubeba|Vinho de jurubeba|#5a1a20|b|15|Jurubeba Leão do Norte
+jurupinga|Vinho licoroso|#e0b860|b|16|Jurupinga
+jabu_l|Licor de jabuticaba|#3a1230|b|18|
+jenip_l|Licor de jenipapo|#8a5a2a|b|18|
+pequi_l|Licor de pequi|#e8c030|b|20|
+docel_l|Licor de doce de leite|#c08a58|q|16|Stock Gold Doce de Leite,Gran Arthurium Doce de Leite
+banana_l|Licor de banana|#f0d870|b|17|Bananazinha,Bols Banana
+chopv|Chope de vinho|#7a1a3a|b|5|
+hidromel|Hidromel|#e8b840|b|12|
 # Rum
-rum|Rum branco|#dfe9ee|b|38|Bacardi Carta Blanca#1c1c22,Montilla Carta Cristal#9ac4dc,Havana Club 3 Años#e8d8a0,Bacardi Superior,Havana Club Blanco
-rumouro|Rum ouro|#c9822f|q|38|Bacardi Carta Oro#e8b23a,Montilla Carta Ouro#d8a02a,Havana Club 7 Años#8a2a22,Captain Morgan#c22a2a,Bacardi Reserva Ocho,Appleton Estate
-rumescuro|Rum escuro|#5a2a12|q|40|Kraken,Zacapa,Myers's,Goslings,Diplomático
+rum|Rum branco|#dfe9ee|b|38|Bacardi Carta Blanca#1c1c22,Montilla Carta Cristal#9ac4dc,Havana Club 3 Años#e8d8a0,Bacardi Superior,Havana Club Blanco,Rum Intencion,Porto Santo,Flor de Caña Blanco,Plantation 3 Stars,Ron Barceló Blanco
+rumouro|Rum ouro|#c9822f|q|38|Bacardi Carta Oro#e8b23a,Montilla Carta Ouro#d8a02a,Havana Club 7 Años#8a2a22,Captain Morgan#c22a2a,Bacardi Reserva Ocho,Appleton Estate,Mount Gay,Flor de Caña,Ron Barceló,Cacique,Brugal,Sailor Jerry,Bacardi Spiced
+rumescuro|Rum escuro|#5a2a12|q|40|Kraken,Zacapa,Myers's,Goslings,Diplomático,Angostura Rum,Bumbu,Matusalem,Havana Club Selección
 coco_l|Rum de coco|#f4f1ea|b|21|Malibu#e2632c
 # Tequila
-tequila|Tequila|#e6c04f|q|38|Jose Cuervo Ouro#e8b030,Jose Cuervo Prata#c8d4dc,Sauza#d8302a,1800#8a6a3a,Patrón#4aa05a,Don Julio#efe6d0,El Jimador#c8382c,Olmeca,Espolòn,Herradura,Casamigos,Camino Real
-mezcal|Mezcal|#ece4cc|q|42|
-pisco|Pisco|#eef0e0|b|40|
+tequila|Tequila|#e6c04f|q|38|Jose Cuervo Ouro#e8b030,Jose Cuervo Prata#c8d4dc,Sauza#d8302a,1800#8a6a3a,Patrón#4aa05a,Don Julio#efe6d0,El Jimador#c8382c,Olmeca,Espolòn,Herradura,Casamigos,Camino Real,Cazadores,El Charro,Tezón,Milagro,Clase Azul,Corralejo
+mezcal|Mezcal|#ece4cc|q|42|400 Conejos,Montelobos,Del Maguey
+pisco|Pisco|#eef0e0|b|40|Capel,Alto del Carmen,BarSol
 # Conhaque
-conhaque|Conhaque e brandy|#94431a|q|38|Dreher#d3202c,Domecq#c89a3a,Presidente#e0b040,São João da Barra#2f7a4a,Hennessy#efe0c0,Rémy Martin#3a5a3a,Macieira#c8382c,Palhinha,Martell,Courvoisier,Osborne
+conhaque|Conhaque e brandy|#94431a|q|38|Dreher#d3202c,Domecq#c89a3a,Presidente#e0b040,São João da Barra#2f7a4a,Hennessy#efe0c0,Rémy Martin#3a5a3a,Macieira#c8382c,Palhinha,Martell,Courvoisier,Osborne,Commel,Chanceler,Democrata,Fundador,Carlos I,Camus,St-Rémy,Torres
 # Saquê e soju
-sake|Saquê|#d6e6da|b|15|Jun Daiti#d3202c,Azuma Kirin#3a6ad0,Thikará#22222a,Hakushika#e8d8a0
-soju|Soju|#7cc48a|b|14|Jinro#3a9a5a,Chum Churum#5ab0d0,Good Day#f48aa8
+sake|Saquê|#d6e6da|b|15|Jun Daiti#d3202c,Azuma Kirin#3a6ad0,Thikará#22222a,Hakushika#e8d8a0,Gekkeikan,Sho Chiku Bai,Fuji,Ozeki,Thikará Gold,Daiginjo Hakutsuru
+soju|Soju|#7cc48a|b|14|Jinro#3a9a5a,Chum Churum#5ab0d0,Good Day#f48aa8,Chamisul,Saero
+shochu|Shochu|#eef2ec|b|25|iichiko
+umeshu|Vinho de ameixa (umeshu)|#e0b870|q|12|Choya
 # Licores
-laranjal|Licor de laranja|#f2a33a|q|38|Cointreau#e8622a,Grand Marnier#c22a2a,Triple Sec Stock#f0a83a
-cafe_l|Licor de café|#4a2413|b|20|Kahlúa#e8b030,Tia Maria#c8382c
-irlandes|Licor cremoso|#b98d68|q|17|Baileys#5a7a3a,Amarula#e8a72c,Ballena#e85a8a,Sheridan's
+laranjal|Licor de laranja|#f2a33a|q|38|Cointreau#e8622a,Grand Marnier#c22a2a,Triple Sec Stock#f0a83a,Bols Triple Sec,Curaçau Laranja Stock,Combier
+cafe_l|Licor de café|#4a2413|b|20|Kahlúa#e8b030,Tia Maria#c8382c,Stock Café,Bols Coffee,Mr Black
+irlandes|Licor cremoso|#b98d68|q|17|Baileys#5a7a3a,Amarula#e8a72c,Ballena#e85a8a,Sheridan's,Carolans,Mozart Chocolate,Stock Gold,Licor 43 Chocolate
 amaretto|Amaretto|#a4521b|q|28|Disaronno#e8d0a0,Amaretto Dell'Orso#8a2a22
 l43|Licor 43|#f2c230|q|31|
 jager|Licor de ervas|#2f5a35|q|35|Jägermeister#e8822a
-cacau_l|Licor de cacau|#5a2f1a|b|20|Bols Cacao
+cacau_l|Licor de cacau|#5a2f1a|b|20|Bols Cacao,Stock Cacau
 blue|Curaçau azul|#1f7fe0|b|24|Curaçau Stock#f2f2f2,Bols Blue#2a5ac8
-pessegol|Licor de pêssego|#f7b06a|b|20|Bols Peach,Stock Pêssego
-menta_l|Licor de menta|#23a565|b|24|Bols Menta,Stock Menta
+pessegol|Licor de pêssego|#f7b06a|b|20|Bols Peach,Stock Pêssego,Peachtree
+menta_l|Licor de menta|#23a565|b|24|Bols Menta,Stock Menta,Palhinha Menta
 cassis|Licor de cassis|#5e1440|b|15|Bols Cassis
 amora_l|Licor de amora|#4a1238|b|18|
 limoncello|Limoncello|#f4e04a|b|27|Villa Massa
 flor_s|Licor de flor de sabugueiro|#eef0c0|q|20|St-Germain
 maras|Licor maraschino|#f2f0ea|b|32|Luxardo Maraschino
-avela_l|Licor de avelã|#a8703a|b|20|Frangelico
+avela_l|Licor de avelã|#a8703a|b|20|Frangelico,Nocello
 drambuie|Licor de whisky e mel|#c8862a|q|40|Drambuie
 galliano|Licor de anis e baunilha|#f0d020|b|42|Galliano
-absinto|Absinto|#9cc070|b|60|
+absinto|Absinto|#9cc070|b|60|Père Kermann's,Absinto Lautrec
 chartreuse|Chartreuse|#a8c048|b|55|
 benedictine|Licor Bénédictine|#c88830|b|40|
 melao_l|Licor de melão|#8ad840|b|20|Midori#4ab030
 damasco_l|Licor de damasco|#e8983c|b|24|
 cereja_l|Licor de cereja|#8a1428|b|24|Cherry Heering
+fram_l|Licor de framboesa|#7a1238|b|16.5|Chambord,Bols Raspberry
+mor_l|Licor de morango|#e03850|b|18|Fragoli,Stock Morango
+maca_l|Licor de maçã verde|#8cd040|b|18|Stock Maçã Verde,Bols Sour Apple
+violeta|Licor de violeta|#8a6ac8|b|20|
 # Vermutes e amargos
 aperol|Aperol|#ff7a1f|b|11|
 campari|Campari|#d0142c|b|25|
+fiero|Aperitivo de laranja|#f0502a|b|15|Martini Fiero,Select,Aperitivo 1953
 cynar|Cynar|#7a3a1a|b|16|
 fernet|Fernet|#3a2a1a|b|39|Fernet-Branca#2a5a9a
-rosso|Vermute tinto|#7c1a26|b|15|Martini Rosso#d3202c,Cinzano Rosso#2a4aa0,Contini Tinto#c8a03a
+rosso|Vermute tinto|#7c1a26|b|15|Martini Rosso#d3202c,Cinzano Rosso#2a4aa0,Contini Tinto#c8a03a,Carpano Classico,Punt e Mes,Martini Riserva,Gancia Rosso
 bianco|Vermute branco doce|#ece6b8|b|15|Martini Bianco#3a8ac0,Cinzano Bianco#d3202c,Contini Branco#e0c860
 seco|Vermute seco|#d9dfa8|b|18|Martini Extra Dry#4a9a5a,Noilly Prat#e8d8a0
 lillet|Aperitivo de vinho branco|#efe6b0|b|17|Lillet Blanc
 bitter|Bitter aromático|#6d3216|b|44|Angostura#f2c838
-catuaba|Catuaba|#8b1f3f|b|14|Catuaba Selvagem#e8b030
-jurubeba|Vinho de jurubeba|#5a1a20|b|15|Jurubeba Leão do Norte
-jurupinga|Vinho licoroso|#e0b860|b|16|Jurupinga
+# Do mundo
+amaro|Amaro italiano|#5a2a14|q|29|Averna,Montenegro,Ramazzotti,Amaro Nonino
+sambuca|Sambuca|#f2f2ee|b|38|Molinari
+grappa|Grappa|#eef0e6|b|40|Grappa Nonino,Grappa Nardini
+pastis|Pastis e licor de anis|#e8e0a0|b|45|Ricard,Pernod,Anis del Mono
+arak|Arak e ouzo|#f0f2ee|b|45|Ksarak,Ouzo 12
+calvados|Calvados|#d8a050|q|40|Boulard,Père Magloire
+aquavit|Aquavit|#f0eccc|b|42|Linie,Aalborg
+pimms|Pimm's|#a83a20|q|25|
+southern|Licor de whiskey com pêssego|#c87830|q|35|Southern Comfort
+genc|Licor de genciana|#e8d838|q|20|Suze
 # Vinho e espumante
-tinto|Vinho tinto|#6d1030|b|13|Pérgola#c8a03a,Quinta do Morgado#d3202c,Sangue de Boi#e8d8a0,Chapinha#c22a5a,Casillero del Diablo#1c1c22,Concha y Toro Reservado#efe6d0,Santa Helena#c89a3a,Country Wine,Santa Carolina,Gato Negro,Miolo Seleção,Aurora,Periquita,Cantina da Serra
-branco|Vinho branco|#e5dc8c|b|12|Liebfraumilch#3a6ad0,Pérgola Branco#e8d8a0,Casillero Branco#1c1c22,Casal Garcia,Santa Carolina Branco,Aurora Branco
+tinto|Vinho tinto|#6d1030|b|13|Pérgola#c8a03a,Quinta do Morgado#d3202c,Sangue de Boi#e8d8a0,Chapinha#c22a5a,Casillero del Diablo#1c1c22,Concha y Toro Reservado#efe6d0,Santa Helena#c89a3a,Country Wine,Santa Carolina,Gato Negro,Miolo Seleção,Aurora,Periquita,Cantina da Serra,Almadén,Miolo Reserva,Salton Classic,Mioranza,Campo Largo,Canção,Galiotto,Dom Bosco,Marcus James
+branco|Vinho branco|#e5dc8c|b|12|Liebfraumilch#3a6ad0,Pérgola Branco#e8d8a0,Casillero Branco#1c1c22,Casal Garcia,Santa Carolina Branco,Aurora Branco,Almadén Branco,Miolo Branco,Galiotto Branco
 rose|Vinho rosé|#f4a0a0|b|12|
-espumante|Espumante|#efd98a|b|11.5|Chandon#c89a3a,Salton#2a5a4a,Aurora Moscatel#e8b8a0,Freixenet#1c1c22,Veuve Clicquot#f0a020,Garibaldi,Miolo Cuvée,Casa Valduga,Rio Sol,Peterlongo,Moët & Chandon,Mumm
+espumante|Espumante|#efd98a|b|11.5|Chandon#c89a3a,Salton#2a5a4a,Aurora Moscatel#e8b8a0,Freixenet#1c1c22,Veuve Clicquot#f0a020,Garibaldi,Miolo Cuvée,Casa Valduga,Rio Sol,Peterlongo,Moët & Chandon,Mumm,Georges Aubert,Terranova,Cordon Negro,Zonin Prosecco,Lambrusco
 sidra|Sidra|#e8c860|b|5|Sidra Cereser#3a8a4a
 porto|Vinho do Porto|#6a1428|b|19.5|
 xerez|Xerez|#e0b860|b|15|Tio Pepe#c8a040
 espsem|Espumante sem álcool|#efe0a0|b|0|
 # Cerveja
-cerveja|Cerveja|#f0b429|b|5|Heineken#2f8a3a,Skol#f2c22c,Brahma#d3202c,Antarctica#2a5ac0,Original#e8d088,Budweiser#d8262c,Corona#efe0a0,Stella Artois#c22a2a,Amstel#d83a2a,Spaten#3a7a4a,Itaipava#e84a2a,Eisenbahn#1c1c22,Devassa#e8822a,Sol,Estrella Galicia,Bohemia,Império,Petra,Tiger,Beck's,Blue Moon,Michelob Ultra,Kaiser,Crystal,Skol Puro Malte,Brahma Duplo Malte
-cervpreta|Cerveja preta|#2a140c|b|5|Guinness,Caracu,Malzbier Brahma,Xingu
-cervsem|Cerveja sem álcool|#f0c04a|b|0|Heineken 0.0,Brahma 0.0,Budweiser Zero,Corona Cero
+cerveja|Cerveja|#f0b429|b|5|Heineken#2f8a3a,Skol#f2c22c,Brahma#d3202c,Antarctica#2a5ac0,Original#e8d088,Budweiser#d8262c,Corona#efe0a0,Stella Artois#c22a2a,Amstel#d83a2a,Spaten#3a7a4a,Itaipava#e84a2a,Eisenbahn#1c1c22,Devassa#e8822a,Sol,Estrella Galicia,Bohemia,Império,Petra,Tiger,Beck's,Blue Moon,Michelob Ultra,Kaiser,Crystal,Skol Puro Malte,Brahma Duplo Malte,Coronita,Heineken Silver,Lokal,Glacial,Nova Schin,Cabaré Cerveja,Baden Baden,Patagonia,Colorado,Peroni,Praya,Therezópolis,Serramalte,Polar,Nortenha,Cerpa,Tijuca
+cervpreta|Cerveja preta|#2a140c|b|5|Guinness,Caracu,Malzbier Brahma,Xingu,Baden Baden Stout,Murphy's,Malzbier Therezópolis
+cervtrigo|Cerveja de trigo|#f0d080|b|5|Hoegaarden,Paulaner,Erdinger,Franziskaner,Eisenbahn Weizenbier
+cervipa|Cerveja IPA|#d88a30|b|6|Colorado Indica,Lagunitas,Goose Island IPA,Eisenbahn IPA
+cervsem|Cerveja sem álcool|#f0c04a|b|0|Heineken 0.0,Brahma 0.0,Budweiser Zero,Corona Cero,Estrella Galicia 0.0,Itaipava 0.0,Skol Zero
 # Ice e prontas
-ice|Bebida ice|#dfeef2|b|5|Smirnoff Ice#d3202c,51 Ice#3a9ad0,Cabaré Ice#c22a5a,Skol Beats Senses#2a5ad0,Skol Beats GT#4ac0a0,Xeque Mate#e8b030,Mike's,Askov Ice,Beats Red Mix
+ice|Bebida ice|#dfeef2|b|5|Smirnoff Ice#d3202c,51 Ice#3a9ad0,Cabaré Ice#c22a5a,Skol Beats Senses#2a5ad0,Skol Beats GT#4ac0a0,Xeque Mate#e8b030,Mike's,Askov Ice,Beats Red Mix,Isla Hard Seltzer,Balada Ice,Balalaika Ice,Contini Ice,Syn Ice,Leonoff Ice,Mike's Hard Lemonade,Beats Tropical,Beats Green Mix,Askov Mix
 pronto|Coquetel pronto de sabor|#f0a0c0|b|13|Corote Tutti-frutti,Corote Morango,Corote Blueberry,Corote Menta,Corote Limão`;
 const COM=`# Energéticos
-energetico|Energético|#3d7bf0|e|0|Red Bull#2a4ab8,Red Bull sem açúcar#7ab8e0,Red Bull Tropical#f2c22c,Red Bull Melancia#e83a4a,Red Bull Coco e Açaí#f0f0ee,Monster#2a2a30,Monster Mango Loco#3aa0d8,Monster Ultra#eceff2,Monster Melancia#e84a5a,Baly Tradicional#2a62d0,Baly Melancia#e8384a,Baly Maçã Verde#7cc142,Baly Tropical#f2a22c,Baly Coco e Açaí#8a4ab0,Baly Morango e Pêssego#f58a8a,TNT#d3202c,Fusion#e8622a,Vibe#4ab04a,Extra Power#f2d22c,Red Bull Zero,Red Bull Pitaya,Red Bull Maçã,Red Bull Amora,Red Bull Pomelo,Red Bull Nectarina,Red Bull Melão,Red Bull Cereja e Baunilha,Monster Pacific Punch,Monster Ultra Violet,Monster Absolutely Zero,Baly Amora e Hortelã,Baly Bergamota,Baly Chá-mate com Limão,Baly Zero,TNT Tropical,TNT Pêssego,TNT Focus Berry,Flying Horse,Flying Horse Manga,Burn
+energetico|Energético|#3d7bf0|e|0|Red Bull#2a4ab8,Red Bull sem açúcar#7ab8e0,Red Bull Tropical#f2c22c,Red Bull Melancia#e83a4a,Red Bull Coco e Açaí#f0f0ee,Monster#2a2a30,Monster Mango Loco#3aa0d8,Monster Ultra#eceff2,Monster Melancia#e84a5a,Baly Tradicional#2a62d0,Baly Melancia#e8384a,Baly Maçã Verde#7cc142,Baly Tropical#f2a22c,Baly Coco e Açaí#8a4ab0,Baly Morango e Pêssego#f58a8a,TNT#d3202c,Fusion#e8622a,Vibe#4ab04a,Extra Power#f2d22c,Red Bull Zero,Red Bull Pitaya,Red Bull Maçã,Red Bull Amora,Red Bull Pomelo,Red Bull Nectarina,Red Bull Melão,Red Bull Cereja e Baunilha,Monster Pacific Punch,Monster Ultra Violet,Monster Absolutely Zero,Baly Amora e Hortelã,Baly Bergamota,Baly Chá-mate com Limão,Baly Zero,TNT Tropical,TNT Pêssego,TNT Focus Berry,Flying Horse,Flying Horse Manga,Burn,Celsius,Monster Khaos
 # Refrigerantes
-cola|Refrigerante de cola|#5a1a16|l|0|Coca-Cola#d3202c,Coca-Cola Zero#22222a,Pepsi#2a4ac0,Pepsi Black#1c1c22,Pepsi Twist
-guarana|Guaraná|#2f9e58|l|0|Guaraná Antarctica#2f9e48,Kuat#4ab04a,Guaraná Dolly#7cc142,Guaraná Zero,Guaraná Jesus
-soda|Refrigerante de limão|#9ad04a|l|0|Sprite#3aa04a,Soda Antarctica#a8d84a,H2OH! Limão#c8e87a,7UP,Fys Limão
-fanta|Refrigerante de laranja|#ff8f1f|l|0|Fanta Laranja#ff8a1f,Sukita#f8a02a,Fanta Laranja Zero
-fantauva|Refrigerante de uva|#7a3a9a|l|0|Fanta Uva#7a3a9a,Sukita Uva#9a4ab0
+cola|Refrigerante de cola|#5a1a16|l|0|Coca-Cola#d3202c,Coca-Cola Zero#22222a,Pepsi#2a4ac0,Pepsi Black#1c1c22,Pepsi Twist,IT! Cola,Ice Cola,Coca-Cola Café
+guarana|Guaraná|#2f9e58|l|0|Guaraná Antarctica#2f9e48,Kuat#4ab04a,Guaraná Dolly#7cc142,Guaraná Zero,Guaraná Jesus,Fanta Guaraná,Guaraná Fruki,Guaraná Mineiro,Baré,Cotuba,Mate Couro,Mineirinho,Guaraná Taí,Goianinho,Guaraná Pureza,Marajá,Dydyo,Guaraná Zero Dolly
+soda|Refrigerante de limão|#9ad04a|l|0|Sprite#3aa04a,Soda Antarctica#a8d84a,H2OH! Limão#c8e87a,7UP,Fys Limão,H2OH! Limoneto,Sprite Zero,Soda Limonada
+fanta|Refrigerante de laranja|#ff8f1f|l|0|Fanta Laranja#ff8a1f,Sukita#f8a02a,Fanta Laranja Zero,Crush,Fanta Maracujá
+fantauva|Refrigerante de uva|#7a3a9a|l|0|Fanta Uva#7a3a9a,Sukita Uva#9a4ab0,Grapette
 citrus|Refrigerante cítrico|#f2d24a|l|0|Schweppes Citrus#f2d24a
-tubaina|Tubaína|#c8622a|l|0|Itubaína#c8322a
+tubaina|Tubaína|#c8622a|l|0|Itubaína#c8322a,Turbaína Ferráspari,Tubaína Funada,Tubaína Conquista
 cajuina|Cajuína|#e0b050|l|0|Cajuína São Geraldo
+guaranat|Guaraná natural|#b87838|c|0|Guaraviton,Guaravita,Guaracamp
 # Tônica, água e gás
-tonica|Água tônica|#e3d54c|l|0|Schweppes Tônica#f2d83a,Antarctica Tônica#2a7ac0,Tônica zero#c8d4dc,Fever-Tree Tônica,Schweppes Tônica Zero
+tonica|Água tônica|#e3d54c|l|0|Schweppes Tônica#f2d83a,Antarctica Tônica#2a7ac0,Tônica zero#c8d4dc,Fever-Tree Tônica,Schweppes Tônica Zero,FYS Tônica,Schweppes Tônica Pink
 gingerale|Ginger ale|#d9a441|l|0|Schweppes Ginger Ale#b8862a
-gingerbeer|Ginger beer sem álcool|#d8b060|l|0|Fever-Tree Ginger Beer
+gingerbeer|Ginger beer sem álcool|#d8b060|l|0|Fever-Tree Ginger Beer,Gengibirra Cini,Schweppes Ginger Beer
 kombucha|Kombucha|#e0a050|b|0|
 gas|Água com gás|#a9d6ee|l|0|
 aguacoco|Água de coco|#cfe8d4|c|0|
 # Gelos
 gelo_coco|Gelo de coco|#f4f7f2|u|0|
-gelo_sab|Gelo saborizado|#f2a0b0|u|0|Gelo de maracujá#f6b52e,Gelo de melancia#f0566a,Gelo de morango#ea3a52,Gelo de maçã verde#8ccf4a,Gelo de limão#c6e070,Gelo de abacaxi#f7dc5a,Gelo de frutas vermelhas#a82a5a,Gelo de laranja,Gelo de uva,Gelo de pêssego,Gelo de pitaya
+gelo_sab|Gelo saborizado|#f2a0b0|u|0|Gelo de maracujá#f6b52e,Gelo de melancia#f0566a,Gelo de morango#ea3a52,Gelo de maçã verde#8ccf4a,Gelo de limão#c6e070,Gelo de abacaxi#f7dc5a,Gelo de frutas vermelhas#a82a5a,Gelo de laranja,Gelo de uva,Gelo de pêssego,Gelo de pitaya,Gelo de tangerina,Gelo de manga,Gelo de kiwi,Gelo de cereja,Gelo de blueberry,Gelo de framboesa,Gelo de açaí,Gelo de goiaba,Gelo de caju,Gelo de acerola,Gelo de limão com sal,Gelo de hortelã,Gelo de gengibre,Gelo de hibisco,Gelo de guaraná,Gelo de tutti-frutti,Gelo de café,Gelo tropical
 # Frutas
 limao|Limão|#7cc142|r|0|
 siciliano|Limão-siciliano|#f8dc3a|r|0|
@@ -146,6 +181,10 @@ tamarindo|Tamarindo|#8a5030|f|0|
 seriguela|Seriguela|#e07020|f|0|
 umbu|Umbu|#b8c860|f|0|
 limacravo|Limão-cravo|#f08a28|r|0|
+mangaba|Mangaba|#e8d060|f|0|
+bacuri|Bacuri|#e8c850|f|0|
+jambo|Jambo|#c8204a|f|0|
+physalis|Physalis|#f0a020|f|0|
 acai|Açaí|#4a1a50|j|0|
 pepino|Pepino|#5aa04a|r|0|
 # Sucos e chás
@@ -162,6 +201,9 @@ s_tangerina|Suco de tangerina|#ff8a28|c|0|
 s_toranja|Suco de toranja|#f48a78|c|0|
 s_manga|Suco de manga|#ffb838|c|0|
 s_goiaba|Suco de goiaba|#ee8080|c|0|
+s_acerola|Suco de acerola|#e84a30|c|0|
+s_graviola|Suco de graviola|#f4f2e4|c|0|
+caldo|Caldo de cana|#c0c058|c|0|
 s_po|Suco em pó|#ff9a4a|j|0|Tang#ff8a1f,Clight#4ab0e0,Mid#f2c22c
 gelatina|Gelatina em pó|#f04868|j|0|
 cha|Chá preto|#a5551f|j|0|
@@ -169,9 +211,11 @@ mate|Chá mate|#8a6a2a|c|0|Matte Leão#e8822a
 hibisco|Chá de hibisco|#b01a4a|j|0|
 cha_v|Chá verde|#b8c060|j|0|
 camomila|Chá de camomila|#e8d070|j|0|
+matcha|Matcha|#90b040|j|0|
+ervam|Erva-mate|#6a8a3a|j|0|
 cafe|Café pronto|#4b2716|j|0|
 # Xaropes e doces
-grenadine|Xarope de groselha|#d3173d|b|0|Groselha Milani#d3202c,Monin Grenadine#8a1a2a
+grenadine|Xarope de groselha|#d3173d|b|0|Groselha Milani#d3202c,Monin Grenadine#8a1a2a,Groselha Asteca
 x_maca|Xarope de maçã verde|#8ccf3a|b|0|
 x_morango|Xarope de morango|#e83a52|b|0|
 x_gengibre|Xarope de gengibre|#d9ac68|b|0|
@@ -183,21 +227,30 @@ x_capim|Xarope de capim-limão|#c8d870|b|0|
 x_baunilha|Xarope de baunilha|#e8d8a8|b|0|
 x_orgeat|Xarope de amêndoas (orgeat)|#efe4d0|b|0|
 x_caramelo|Xarope de caramelo|#b86a28|b|0|
+x_pessego|Xarope de pêssego|#f8a860|b|0|
+x_tanger|Xarope de tangerina|#ff8a28|b|0|
+x_canela|Xarope de canela|#a85a28|b|0|
+x_rosas|Xarope de rosas|#f07898|b|0|
+agave|Xarope de agave|#d8a040|b|0|
 baunilha|Extrato de baunilha|#4a2a18|b|0|
-condensado|Leite condensado|#f3e3bd|l|0|Moça#7ab8e0,Italac#d3202c
+condensado|Leite condensado|#f3e3bd|l|0|Moça#7ab8e0,Italac#d3202c,Piracanjuba,Itambé
 mel|Mel|#eaa31c|j|0|
 geleia|Geleia de morango|#c82840|j|0|
-chocolate|Chocolate em pó|#6b3a20|j|0|Nescau#e8b030,Toddy#8a4a22
+chocolate|Chocolate em pó|#6b3a20|j|0|Nescau#e8b030,Toddy#8a4a22,Ovomaltine,Chocolate em pó Dois Frades
 achoc|Achocolatado pronto|#7a4a30|c|0|Toddynho,Nescau Prontinho
 avela|Creme de avelã|#7a4422|j|0|Nutella#d3202c
 pacoca|Paçoca|#d8a45a|j|0|
 amendoim|Amendoim|#c89858|j|0|
 docel|Doce de leite|#b8703a|j|0|
+rapadura|Rapadura|#8a5024|j|0|
+goiabada|Goiabada|#a02828|j|0|
+tapioca|Bolinhas de tapioca|#2a1a14|j|0|
+espuma|Espuma de gengibre pronta|#f4ead0|l|0|
 cocoral|Coco ralado|#f4f2ec|j|0|
 cereja_c|Cereja em calda|#b0142a|j|0|
 halls|Bala de menta forte|#22222a|j|0|Halls preto#22222a
-bala|Bala de goma|#f06a9a|j|0|Fini#f06a9a
-bombom|Bombom|#6a3a24|j|0|Sonho de Valsa,Ouro Branco
+bala|Bala de goma|#f06a9a|j|0|Fini#f06a9a,7 Belo
+bombom|Bombom|#6a3a24|j|0|Sonho de Valsa,Ouro Branco,Serenata de Amor
 # Leites e cremes
 leite|Leite|#f5f2ec|c|0|
 ninho|Leite em pó|#f2dc7a|j|0|Leite Ninho#f2c83a
@@ -217,6 +270,9 @@ tomilho|Tomilho|#7a9a5a|h|0|
 capim|Capim-limão|#a8c04a|h|0|
 gengibre|Gengibre|#d9ac68|f|0|
 canela|Canela|#a65a2a|j|0|
+jambu|Flor de jambu|#e8c820|h|0|
+cumaru|Cumaru|#3a2418|j|0|
+graoc|Grãos de café|#3a2010|j|0|
 cravo|Cravo|#5a3420|j|0|
 anis|Anis-estrelado|#7a4a2a|j|0|
 zimbro|Zimbro|#3a3a6a|j|0|
@@ -232,6 +288,8 @@ guarana_po|Guaraná em pó|#9a5a2a|j|0|
 ingles|Molho inglês|#4a2114|b|0|
 pimenta|Molho de pimenta|#d8281c|b|0|Tabasco#d8281c
 azeitona|Azeitona|#8c9a3c|j|0|
+salmoura|Água da azeitona|#c8cc90|j|0|
+cebolinha|Cebolinha em conserva|#f0eee0|j|0|
 chili|Sal com pimenta e limão|#d84a2a|j|0|Tajín#d3202c`;
 const I={},CATS={b:{},c:{}};
 for(const[p,txt]of[['b',BEB],['c',COM]]){let cat;for(const l of txt.split('\n')){if(l[0]=='#'){cat=l.slice(2);CATS[p][cat]=[];continue}
@@ -239,7 +297,7 @@ for(const[p,txt]of[['b',BEB],['c',COM]]){let cat;for(const l of txt.split('\n'))
  if(m){t.gen=1;t.nt=n+', outra marca';if(id=='gelo_sab')t.nt='Gelo de outro sabor';for(const x of m.split(',')){const[mn,rot='999999']=x.split('#'),mid='m-'+slug(mn);I[mid]={id:mid,n:mn,nt:mn,tipo:id,cor:'elu'.includes(d)?'#'+rot:cor,rot:'#'+rot,d,a:+a,p,c:cat};CATS[p][cat].splice(-1,0,mid)}}}}
 const BASE={gelo:'Gelo',agua:'Água',acucar:'Açúcar',sal:'Sal'};
 // nome | copo | cores (baixo, cima) | ingredientes | passos | dica
-const Q={morango:'5 un',tangerina:'1 un',toranja:'0.5 un',melancia:'1 fatia',melao:'1 fatia',uva:'8 un',manga:'0.5 un',maca:'0.5 un',macav:'0.5 un',pera:'0.5 un',pessego:'1 un',goiaba:'0.5 un',acerola:'6 un',amora:'6 un',framboesa:'8 un',mirtilo:'15 un',cereja:'6 un',lichia:'5 un',jabuticaba:'10 un',pitaya:'0.5 un',graviola:'80 ml de polpa',caja:'80 ml de polpa',laranja:'0.5 un',abacaxi:'2 fatia',maracuja:'0.5 un',kiwi:'1 un',caju:'1 un',coco:'80 ml de polpa',banana:'1 un',ameixa:'1 un',figo:'1 un',roma:'3 colher de sopa',carambola:'0.5 un',pitanga:'10 un',cupuacu:'80 ml de polpa',tamarindo:'80 ml de polpa',seriguela:'80 ml de polpa',umbu:'80 ml de polpa',limacravo:'1 un'};
+const Q={morango:'5 un',tangerina:'1 un',toranja:'0.5 un',melancia:'1 fatia',melao:'1 fatia',uva:'8 un',manga:'0.5 un',maca:'0.5 un',macav:'0.5 un',pera:'0.5 un',pessego:'1 un',goiaba:'0.5 un',acerola:'6 un',amora:'6 un',framboesa:'8 un',mirtilo:'15 un',cereja:'6 un',lichia:'5 un',jabuticaba:'10 un',pitaya:'0.5 un',graviola:'80 ml de polpa',caja:'80 ml de polpa',laranja:'0.5 un',abacaxi:'2 fatia',maracuja:'0.5 un',kiwi:'1 un',caju:'1 un',coco:'80 ml de polpa',banana:'1 un',ameixa:'1 un',figo:'1 un',roma:'3 colher de sopa',carambola:'0.5 un',pitanga:'10 un',cupuacu:'80 ml de polpa',tamarindo:'80 ml de polpa',seriguela:'80 ml de polpa',umbu:'80 ml de polpa',limacravo:'1 un',mangaba:'5 un',bacuri:'80 ml de polpa',jambo:'1 un',physalis:'8 un'};
 // receitas montadas por fruta, para toda fruta da lista render alguma coisa
 const FR=Object.keys(Q).flatMap(f=>{const n=norm(I[f].n)==I[f].n?I[f].n:I[f].n[0].toLowerCase()+I[f].n.slice(1),c=I[f].cor,q=Q[f],l=[],cr=/polpa/.test(q)||f=='banana';
  if(!cr&&!'morango maracuja kiwi caju abacaxi laranja'.split(' ').includes(f))l.push(`Caipifruta de ${n}|rocks|${c},#fbe6d4|cachaca|vodka|sake=60 ml,${f}=${q},limao=0.5 un?,acucar=2 colher de chá,gelo=1 copo|Lave e pique a fruta, sem caroço.;Amasse de leve com o açúcar no copo.;Complete com gelo e a bebida e mexa.|`);
@@ -249,16 +307,165 @@ const FR=Object.keys(Q).flatMap(f=>{const n=norm(I[f].n)==I[f].n?I[f].n:I[f].n[0
  return l});
 // RECEITAS: cole a sua em uma linha nova logo abaixo desta
 const R=(`
+Tiquira com limão e mel|rocks|#e8c870,#f8ecc4|tiquira=50 ml,limao=20 ml de suco,mel=1 colher de sopa,gelo=1 copo|Bata tiquira, suco do limão e mel com gelo na coqueteleira.;Coe para um copo com gelo.|A tiquira é um destilado de mandioca, típico do Maranhão.
+Tiquira com guaraná|high|#e0a848,#f8e4b8|tiquira=50 ml,guarana=150 ml,limao=0.5 un,gelo=1 copo|Encha o copo de gelo.;Junte a tiquira e o suco do limão.;Complete com guaraná e mexa uma vez.|Com guaraná rosa, fica bem maranhense.
+Tiquira tônica|high|#eef0e0,#fbfcf4|tiquira=50 ml,tonica=150 ml,limao=1 fatia*,gelo=1 copo|Encha o copo de gelo e junte a tiquira.;Complete com água tônica e mexa uma vez.|
+Caipirinha de tiquira com caju|rocks|#f4a850,#fce0b0|tiquira=50 ml,caju=1 un,acucar=2 colher de chá,gelo=1 copo|Corte o caju em rodelas e amasse com o açúcar no copo.;Encha de gelo, junte a tiquira e mexa.|
+Caipirinha com jambu|rocks|#d8e08a,#f0f4c4|cachaca=50 ml,limao=1 un,jambu=1 un,acucar=2 colher de chá,gelo=1 copo|Corte o limão em pedaços e amasse com o açúcar e a flor de jambu no copo.;Encha de gelo, junte a cachaça e mexa.|O jambu deixa a boca formigando. Comece com pouco.
+Fitzgerald com jambu|rocks|#f4d888,#fcf0c8|gin=50 ml,siciliano|limao=25 ml de suco,acucar=2 colher de chá,bitter=2 gota,jambu=1 un,gelo=1 copo|Amasse de leve a flor de jambu na coqueteleira.;Junte gin, suco do limão, açúcar, Angostura e gelo e bata.;Coe para um copo com gelo.|
+Cupuaçu com jambu|rocks|#f4ecd0,#fcf8e8|cachaca=50 ml,cupuacu=60 ml de polpa,condensado=30 ml,jambu=1 un*,gelo=1 copo|Bata cachaça, polpa de cupuaçu, leite condensado e gelo no liquidificador.;Sirva no copo e enfeite com a flor de jambu.|
+Cachaça de mel com limonada|high|#ecc060,#fbeec0|cach_sab=50 ml,limao=30 ml de suco,acucar=1 colher de chá?,gas=120 ml,gelo=1 copo|Encha o copo de gelo.;Junte a cachaça com mel, o suco do limão e o açúcar e mexa.;Complete com água com gás.|
+Cachaça de mel com gengibre|high|#d8a040,#f4dca0|cach_sab=50 ml,gingerale|gingerbeer=120 ml,limao=1 fatia*,gelo=1 copo|Encha o copo de gelo e junte a cachaça com mel.;Complete com ginger ale e mexa uma vez.|
+Sour de cachaça com mel|rocks|#e8b850,#faecc0|cach_sab=60 ml,limao=25 ml de suco,ovo=15 ml?,gelo=1 copo|Bata a cachaça com mel, o suco do limão e a clara com gelo na coqueteleira.;Coe para um copo com gelo.|Já vem doce, então não precisa de açúcar.
+Shot de cachaça com mel e canela|shot|#c88830,#ecc478|cach_sab=40 ml,limao=10 ml de suco,canela=1 pitada|Ponha a cachaça com mel e o suco do limão no copinho.;Polvilhe a canela.|
+Licor paulista com limão|americano|#b87030,#e8b878|fogop=40 ml,limao=15 ml de suco,gelo=3 cubo|Ponha o licor e o suco do limão no copo com gelo.;Mexa por 10 segundos.|O Fogo Paulista é um licor de ervas, canela e mel.
+Licor paulista com laranja|high|#f09830,#fcd898|fogop=50 ml,s_laranja|laranja=100 ml,gas=50 ml,gelo=1 copo|Encha o copo de gelo.;Junte o licor e o suco de laranja e mexa.;Complete com água com gás.|
+Licor paulista com tônica|high|#d89850,#f4dcb0|fogop=40 ml,tonica=140 ml,laranja=1 fatia*,gelo=1 copo|Encha o copo de gelo e junte o licor.;Complete com água tônica e mexa uma vez.|
+Chocolate quente paulista|mug|#5a3018,#a87850|fogop=30 ml,leite=200 ml,chocolate=1 colher de sopa,acucar=1 colher de chá|Esquente o leite com o chocolate e o açúcar em fogo baixo, sem ferver.;Desligue o fogo e junte o licor.;Sirva na caneca.|
+Raízes com cola|high|#3a1a10,#a87048|raizes=40 ml,cola=150 ml,limao=1 fatia*,gelo=1 copo|Encha o copo de gelo e junte as raízes amargas.;Complete com o refrigerante e mexa uma vez.|
+Raízes com tônica e laranja|high|#8a5028,#e0b888|raizes=30 ml,tonica=140 ml,laranja=1 fatia*,gelo=1 copo|Encha o copo de gelo e junte as raízes amargas.;Complete com água tônica e mexa uma vez.|
+Cachaça com raízes amargas|americano|#6a3818,#b88858|cachaca=40 ml,raizes=15 ml,gelo=2 cubo|Ponha a cachaça e as raízes amargas no copo com gelo.;Mexa por 10 segundos.|Dose de boteco: é forte, tome devagar.
+Spritz de jabuticaba|wine|#6a2048,#d898b8|jabu_l=40 ml,espumante=90 ml,gas=30 ml,jabuticaba=3 un?,gelo=1 copo|Encha a taça de gelo e junte o licor.;Complete com espumante e água com gás e mexa uma vez.;Enfeite com as jabuticabas, se tiver.|
+Negroni de jabuticaba|rocks|#7a1430,#c85868|gin=30 ml,campari=30 ml,jabu_l=30 ml,laranja=1 fatia*,gelo=4 cubo|Ponha gin, Campari e licor no copo com gelo.;Mexa por 20 segundos.|
+Jabuticaba dupla|rocks|#4a1838,#b87098|cachaca=40 ml,jabu_l=20 ml,jabuticaba=8 un,acucar=1 colher de chá,gelo=1 copo|Amasse as jabuticabas com o açúcar no copo.;Encha de gelo, junte a cachaça e o licor e mexa.|
+Jenipapo com coco|rocks|#d8c0a0,#f4ead8|jenip_l=40 ml,leitecoco=40 ml,condensado=15 ml,gelo=1 copo|Bata o licor, o leite de coco, o leite condensado e o gelo no liquidificador.;Sirva no copo.|Licor de jenipapo é tradição nas festas juninas do Nordeste.
+Jenipapo com limão e gás|high|#a87848,#e8d0b0|jenip_l=50 ml,limao=15 ml de suco,gas=120 ml,gelo=1 copo|Encha o copo de gelo.;Junte o licor e o suco do limão.;Complete com água com gás e mexa uma vez.|
+Sour de pequi|rocks|#ecc838,#fbf0b0|pequi_l=30 ml,cachaca=30 ml,limao=25 ml de suco,acucar=1 colher de chá,gelo=1 copo|Bata o licor de pequi, a cachaça, o suco do limão e o açúcar com gelo na coqueteleira.;Coe para um copo com gelo.|
+Pequi com tônica|high|#f0dc70,#fcf6d0|pequi_l=40 ml,tonica=130 ml,limao=1 fatia*,gelo=1 copo|Encha o copo de gelo e junte o licor de pequi.;Complete com água tônica e mexa uma vez.|
+Espresso martini de doce de leite|coupe|#6a4020,#d8b088|vodka=40 ml,docel_l=30 ml,cafe=40 ml,graoc=3 un*,gelo=1 copo|Bata a vodka, o licor e o café com gelo na coqueteleira, com força, até espumar.;Coe para a taça gelada.;Enfeite com os grãos de café.|
+Café gelado com doce de leite e licor|high|#a87848,#ecd4b4|docel_l=50 ml,cafe=60 ml,leite=60 ml,gelo=1 copo|Encha o copo de gelo e junte o licor e o leite.;Despeje o café por cima, devagar.|
+Banoffee de beber|wine|#e0c088,#f8ecd0|docel_l=40 ml,banana=0.5 un,leite=60 ml,sorvete=1 bola,canela=1 pitada*,gelo=0.5 copo|Bata o licor, a banana, o leite, o sorvete e o gelo no liquidificador.;Sirva na taça e polvilhe a canela.|
+Daiquiri de banana|coupe|#f4e8a0,#fcf8dc|rum=45 ml,banana_l=20 ml,limao=20 ml de suco,acucar=1 colher de chá,gelo=1 copo|Bata rum, licor de banana, suco do limão e açúcar com gelo na coqueteleira.;Coe para a taça gelada.|
+Licor de banana com leite|rocks|#f0e4c0,#fbf6e4|banana_l=50 ml,leite=80 ml,canela=1 pitada*,gelo=1 copo|Encha o copo de gelo.;Junte o licor e o leite e mexa.;Polvilhe a canela.|
+Chope de vinho com limão|mug|#7a1838,#d08098|chopv=300 ml,limao=1 fatia*|Incline a caneca e despeje o chope de vinho bem gelado, devagar.;Enfeite com o limão.|
+Chope de vinho com morango|high|#a02040,#e898a8|chopv=200 ml,morango=3 un,acucar=1 colher de chá,gelo=1 copo|Amasse os morangos com o açúcar no copo.;Junte gelo e complete com o chope de vinho.|
+Hidromel com gengibre|rocks|#ecc058,#faeab8|hidromel=100 ml,limao=10 ml de suco,gengibre=2 fatia,gelo=1 copo|Amasse o gengibre no copo.;Junte gelo, hidromel e suco do limão e mexa.|Hidromel é um fermentado de mel.
+Spritz de hidromel|wine|#f0cc70,#fcf2cc|hidromel=100 ml,gas=60 ml,laranja=1 fatia*,gelo=1 copo|Encha a taça de gelo e junte o hidromel.;Complete com água com gás e mexa uma vez.|
+Collins de genebra|high|#f0ecc8,#fcfaec|genebra=50 ml,siciliano|limao=25 ml de suco,acucar=2 colher de chá,gas=80 ml,gelo=1 copo|Encha o copo de gelo.;Junte a genebra, o suco do limão e o açúcar e mexa.;Complete com água com gás.|A genebra é a avó holandesa do gin.
+Old fashioned de genebra|rocks|#e8cc90,#f8ecd0|genebra=60 ml,maras=5 ml?,acucar=1 colher de chá,bitter=2 gota,gelo=4 cubo|Misture o açúcar com a Angostura no copo.;Junte a genebra, o maraschino e o gelo.;Mexa por 20 segundos.|
+Gin tônica sem álcool|wine|#eef4ec,#fbfdfa|ginsem=50 ml,tonica=150 ml,siciliano|limao=1 fatia*,zimbro=4 un*,gelo=1 copo|Encha a taça de gelo e junte o gin sem álcool.;Complete com a tônica gelada e mexa uma vez.;Enfeite com o limão e o zimbro.|
+Manjericão com limão sem álcool|rocks|#c8dc90,#eef6d0|ginsem=50 ml,manjericao=8 folha,siciliano|limao=25 ml de suco,acucar=2 colher de chá,gelo=1 copo|Amasse o manjericão com o açúcar na coqueteleira.;Junte gin sem álcool, suco do limão e gelo e bata.;Coe para um copo com gelo.|
+Aperitivo de laranja com tônica|wine|#f06838,#fcc8a8|fiero=75 ml,tonica=75 ml,laranja=1 fatia*,gelo=1 copo|Encha a taça de gelo e junte o aperitivo.;Complete com água tônica e mexa uma vez.|Meio a meio, como se serve o Martini Fiero.
+Select spritz|wine|#e84830,#f8b098|fiero=60 ml,espumante=90 ml,gas=30 ml,azeitona=1 un*,gelo=1 copo|Encha a taça de gelo e junte o aperitivo.;Complete com espumante e água com gás.;Enfeite com a azeitona.|É o spritz de Veneza, com azeitona verde.
+Pimm's cup|high|#b85830,#f0c090|pimms=50 ml,soda|gingerale=150 ml,pepino=2 fatia,laranja=1 fatia*,morango=1 un,hortela=4 folha*,gelo=1 copo|Encha o copo de gelo e junte o Pimm's.;Ponha o pepino e o morango cortado.;Complete com o refrigerante e mexa de leve.;Enfeite com a laranja e a hortelã.|É a bebida oficial das tardes de verão inglesas.
+Pimm's com espumante|wine|#c86840,#f8d0a8|pimms=40 ml,espumante=110 ml,morango=2 un,gelo=0.5 copo|Ponha o gelo e o morango cortado na taça.;Junte o Pimm's e complete com o espumante.|
+Alabama slammer|high|#f07028,#fcc888|southern=25 ml,amaretto=25 ml,vodka|gin=25 ml,s_laranja|laranja=60 ml,grenadine=5 ml?,gelo=1 copo|Bata o licor de whiskey, o amaretto, a vodka, o suco de laranja e a groselha com gelo na coqueteleira.;Coe para o copo com gelo.|
+Scarlett O'Hara|coupe|#d83848,#f8a8a8|southern=45 ml,s_cranberry=45 ml,limao=15 ml de suco,gelo=1 copo|Bata o licor de whiskey, o suco de cranberry e o suco do limão com gelo na coqueteleira.;Coe para a taça gelada.|
+Whiskey de pêssego com chá|high|#c07830,#f0c890|southern=50 ml,cha=150 ml,siciliano|limao=10 ml de suco,gelo=1 copo|Faça o chá e deixe gelar.;Encha o copo de gelo e junte o licor e o suco do limão.;Complete com o chá e mexa.|
+Black Manhattan|coupe|#4a1c10,#a86040|whisky=60 ml,amaro=30 ml,bitter=2 gota,cereja_c=1 un*,gelo=1 copo|Mexa whisky, amaro e Angostura com bastante gelo por 20 segundos.;Coe para a taça gelada.|O amaro entra no lugar do vermute.
+Spritz de amaro|wine|#a85028,#ecb088|amaro=50 ml,espumante=80 ml,gas=30 ml,laranja=1 fatia*,gelo=1 copo|Encha a taça de gelo e junte o amaro.;Complete com espumante e água com gás e mexa uma vez.|
+Amaro com ginger ale|high|#a86838,#ecc898|amaro=50 ml,gingerale|gingerbeer=130 ml,limao=1 fatia*,gelo=1 copo|Encha o copo de gelo e junte o amaro.;Complete com ginger ale e mexa uma vez.|
+Sambuca com grãos de café|shot|#f4f4ee,#fdfdfa|sambuca=40 ml,graoc=3 un*|Ponha a sambuca no copinho.;Ponha os três grãos de café por cima.|Os italianos chamam de "com la mosca". Os grãos são para dar sorte.
+Sour de sambuca|rocks|#f0ecc8,#fcfae8|sambuca=45 ml,siciliano|limao=25 ml de suco,acucar=1 colher de chá,ovo=15 ml?,gelo=1 copo|Bata a sambuca, o suco do limão, o açúcar e a clara com gelo na coqueteleira.;Coe para um copo com gelo.|
+Café corretto|mug|#2a140a,#8a5838|cafe=1 xícara,grappa|sambuca=15 ml,acucar=1 colher de chá?|Faça o café na hora, bem forte, e ponha na caneca.;Junte a grappa ou a sambuca, adoce se quiser e mexa.|
+Pastis à francesa|high|#f0ecb8,#fcfae4|pastis=30 ml,agua=150 ml,gelo=3 cubo|Ponha o pastis no copo.;Complete com água bem gelada, devagar.;Ponha o gelo por último.|Fica leitoso quando a água entra. É assim mesmo.
+Pastis com groselha|high|#e88878,#f8ccc0|pastis=30 ml,grenadine=10 ml,agua=150 ml,gelo=3 cubo|Ponha o pastis e a groselha no copo.;Complete com água bem gelada e mexa.;Ponha o gelo por último.|Na França se chama Tomate, por causa da cor.
+Arak com hortelã|high|#f2f4ec,#fdfdfa|arak=40 ml,agua=80 ml,hortela=4 folha,gelo=4 cubo|Aperte a hortelã no copo.;Junte o arak e a água gelada.;Ponha o gelo por último.|Fica branco quando encontra a água.
+Arak com toranja|high|#f8a890,#fde0d4|arak=40 ml,s_toranja|toranja=120 ml,hortela=4 folha*,gelo=1 copo|Encha o copo de gelo e junte o arak.;Complete com o suco de toranja e mexa.;Enfeite com a hortelã.|
+Arak com limonada|high|#eef0c8,#fbfce8|arak=40 ml,limao=30 ml de suco,acucar=1 colher de sopa,agua=120 ml,hortela=5 folha,gelo=1 copo|Bata arak, suco do limão, açúcar, água, hortelã e gelo no liquidificador.;Sirva no copo.|
+Vento|rocks|#f0dc90,#fcf4d0|grappa=45 ml,siciliano|limao=20 ml de suco,mel=2 colher de chá,camomila=30 ml,ovo=10 ml?,gelo=1 copo|Faça um chá de camomila bem forte e deixe esfriar.;Bata grappa, suco do limão, mel, chá e clara com gelo na coqueteleira.;Coe para um copo com gelo.|
+Jack Rose|coupe|#e04850,#f8b0a8|calvados=50 ml,limao=20 ml de suco,grenadine=15 ml,gelo=1 copo|Bata calvados, suco do limão e groselha com gelo na coqueteleira.;Coe para a taça gelada.|Calvados é um destilado de maçã da França.
+Calvados com tônica|high|#ecd8a0,#fbf4dc|calvados=50 ml,tonica=140 ml,maca=2 fatia*,gelo=1 copo|Encha o copo de gelo e junte o calvados.;Complete com água tônica e mexa uma vez.;Enfeite com a maçã.|
+Mula nórdica|cobre|#ecdca8,#faf4dc|aquavit=45 ml,limao=15 ml de suco,gingerbeer|gingerale=120 ml,gelo=1 copo|Encha a caneca de gelo.;Junte o aquavit e o suco do limão.;Complete com ginger beer e mexa uma vez.|
+Trident|coupe|#9a4a20,#dca070|aquavit=30 ml,cynar=30 ml,xerez=30 ml,bitter=2 gota,gelo=1 copo|Mexa aquavit, Cynar, xerez e Angostura com bastante gelo por 20 segundos.;Coe para a taça gelada.|
+Highball de umeshu|high|#ecc880,#faf0d0|umeshu=60 ml,gas=120 ml,gelo=1 copo|Encha o copo de gelo e junte o vinho de ameixa.;Complete com água com gás e mexa uma vez.|
+Umeshu com chá verde|high|#c8b860,#ecE4b0|umeshu=60 ml,cha_v=120 ml,gelo=1 copo|Faça o chá verde e deixe gelar.;Encha o copo de gelo e junte o vinho de ameixa.;Complete com o chá e mexa.|
+Sour de umeshu|rocks|#e8b868,#f8e8c0|umeshu=60 ml,gin|shochu=20 ml,siciliano|limao=20 ml de suco,gelo=1 copo|Bata o vinho de ameixa, o gin e o suco do limão com gelo na coqueteleira.;Coe para um copo com gelo.|
+Chuhai de limão|high|#f0f0c0,#fcfce4|shochu=50 ml,siciliano|limao=25 ml de suco,acucar=1 colher de chá?,gas=120 ml,gelo=1 copo|Encha o copo de gelo.;Junte o shochu, o suco do limão e o açúcar e mexa.;Complete com água com gás.|É o drink de lata mais popular do Japão.
+Shochu com chá gelado|high|#a87038,#e4c090|shochu=50 ml,cha|cha_v=150 ml,gelo=1 copo|Faça o chá e deixe gelar.;Encha o copo de gelo e junte o shochu.;Complete com o chá e mexa.|
+Negroni branco|rocks|#f0e498,#fcf8dc|gin=30 ml,genc=30 ml,lillet|bianco=30 ml,siciliano=1 fatia*,gelo=4 cubo|Ponha gin, licor de genciana e o aperitivo de vinho no copo com gelo.;Mexa por 20 segundos.|
+Genciana com tônica|wine|#f0e060,#fcf8c8|genc=50 ml,tonica=130 ml,limao=1 fatia*,gelo=1 copo|Encha a taça de gelo e junte o licor de genciana.;Complete com água tônica e mexa uma vez.|É amargo e floral.
+Royal de framboesa|flute|#c02858,#f4a0b8|fram_l=15 ml,espumante=120 ml|Ponha o licor de framboesa na taça.;Complete com o espumante gelado, devagar.|
+Vodka com framboesa e limonada|high|#e04870,#f8b8c8|vodka=40 ml,fram_l=20 ml,limao=20 ml de suco,acucar=1 colher de chá,gas=100 ml,gelo=1 copo|Encha o copo de gelo.;Junte vodka, licor, suco do limão e açúcar e mexa.;Complete com água com gás.|
+Lua azul|coupe|#b8b0e0,#e8e4f8|gin=50 ml,violeta=15 ml,siciliano|limao=15 ml de suco,gelo=1 copo|Bata gin, licor de violeta e suco do limão com gelo na coqueteleira.;Coe para a taça gelada.|
+Gin fizz de violeta|high|#c8c0ec,#f0ecfc|gin=45 ml,violeta=15 ml,limao=20 ml de suco,acucar=1 colher de chá,gas=80 ml,gelo=1 copo|Bata gin, licor de violeta, suco do limão e açúcar com gelo na coqueteleira.;Coe para o copo com gelo.;Complete com água com gás.|
+Espumante com licor de morango|flute|#f05068,#fcb8c0|mor_l=20 ml,espumante=110 ml|Ponha o licor de morango na taça.;Complete com o espumante gelado, devagar.|
+Licor de morango com leite|rocks|#f8c0c8,#fdeaec|mor_l=50 ml,leite=80 ml,gelo=1 copo|Encha o copo de gelo.;Junte o licor e o leite e mexa.|
+Licor de maçã verde com soda|high|#a8d860,#e4f6c4|maca_l=50 ml,soda=150 ml,macav=2 fatia*,gelo=1 copo|Encha o copo de gelo e junte o licor.;Complete com o refrigerante de limão e mexa uma vez.;Enfeite com a maçã.|
+Copão de maçã verde com licor|copao|#90cc50,#daf2b8|vodka=40 ml,maca_l=30 ml,energetico=200 ml,gelo_sab=1 copo|Ponha o gelo saborizado no copão.;Junte a vodka e o licor.;Complete com o energético e mexa uma vez.|Com gelo de maçã verde, fica mais forte no sabor.
+Cerveja de trigo com limonada|mug|#f0d878,#fbf4cc|cervtrigo=200 ml,soda=150 ml,limao=1 fatia*|Ponha o refrigerante de limão gelado na caneca.;Complete com a cerveja de trigo, devagar.|Na Baviera, na Alemanha, se chama Russ.
+Cerveja de trigo com banana|mug|#f0dc90,#fbf4d8|cervtrigo=300 ml,banana=0.5 un,agua=60 ml|Bata a banana com a água no liquidificador.;Ponha na caneca e complete com a cerveja de trigo, devagar.|
+IPA com toranja|high|#f09048,#fcd4ac|cervipa=250 ml,s_toranja|toranja=80 ml|Ponha o suco de toranja gelado no copo.;Complete com a cerveja, devagar.|O amargor das duas combina.
+Gin com IPA|high|#e8b058,#faE4b0|gin=30 ml,limao=15 ml de suco,acucar=2 colher de chá,cervipa=180 ml,gelo=0.5 copo|Ponha gelo, gin, suco do limão e açúcar no copo e mexa.;Complete com a cerveja, devagar.|
+Cachaça com guaraná natural|high|#b87838,#ecc898|cachaca=50 ml,guaranat=180 ml,limao=1 fatia*,gelo=1 copo|Encha o copo de gelo e junte a cachaça.;Complete com o guaraná natural e mexa.|
+Guaraná natural com gengibre|high|#c08840,#f0d0a0|guaranat=200 ml,limao=15 ml de suco,gengibre=2 fatia,gelo=1 copo|Amasse o gengibre no copo.;Encha de gelo e junte o suco do limão.;Complete com o guaraná natural e mexa.|
+Acerola com laranja e mel|high|#e84028,#fca868|s_acerola|acerola=120 ml,s_laranja|laranja=80 ml,mel=1 colher de chá,gelo=1 copo|Bata os sucos de acerola e laranja, o mel e o gelo no liquidificador.;Sirva no copo.|
+Vodka com acerola|high|#e84838,#f8a898|vodka|cachaca=45 ml,s_acerola|acerola=150 ml,limao=10 ml de suco,gelo=1 copo|Encha o copo de gelo.;Junte a vodka e o suco do limão.;Complete com o suco de acerola e mexa.|
+Rum com graviola|high|#f6f4e8,#fdfcf6|rum=45 ml,s_graviola|graviola=130 ml,limao=10 ml de suco,gelo=1 copo|Bata rum, suco de graviola, suco do limão e gelo na coqueteleira.;Coe para o copo com gelo.|
+Graviola com hortelã|high|#eef2dc,#fafcf2|s_graviola|graviola=200 ml,hortela=6 folha,limao=10 ml de suco,acucar=1 colher de chá?,gelo=1 copo|Bata o suco de graviola, a hortelã, o suco do limão, o açúcar e o gelo no liquidificador.;Sirva no copo.|
+Caldo de cana com limão|high|#c8c860,#ecf0b8|caldo=250 ml,limao=20 ml de suco,gelo=1 copo|Encha o copo de gelo e junte o suco do limão.;Complete com o caldo de cana bem fresco e mexa.|
+Cachaça com caldo de cana|high|#c0c058,#e8ecb0|cachaca=50 ml,caldo=180 ml,limao=20 ml de suco,gelo=1 copo|Encha o copo de gelo.;Junte a cachaça e o suco do limão.;Complete com o caldo de cana e mexa.|O caldo já é doce, então não precisa de açúcar.
+Caldo de cana com abacaxi e hortelã|high|#d8d868,#f4f4c0|caldo=200 ml,abacaxi=2 fatia,hortela=5 folha,gelo=1 copo|Bata o caldo de cana, o abacaxi, a hortelã e o gelo no liquidificador.;Sirva no copo.|
+Matcha latte gelado|high|#a8c070,#f0f4dc|matcha=1 colher de chá,agua=40 ml,leite=180 ml,mel=1 colher de chá?,gelo=1 copo|Misture o matcha com a água morna até não ter bolinhas.;Encha o copo de gelo e junte o leite e o mel.;Despeje o matcha por cima, devagar.|
+Limonada de matcha|high|#98b850,#dcecac|matcha=1 colher de chá,limao=25 ml de suco,acucar=1 colher de sopa,agua=50 ml,gas=150 ml,gelo=1 copo|Misture o matcha com a água até não ter bolinhas.;Encha o copo de gelo e junte o suco do limão e o açúcar.;Complete com água com gás e despeje o matcha por cima.|
+Gin com matcha|rocks|#a8c460,#e4f0bc|gin=45 ml,matcha=1 colher de chá,limao=20 ml de suco,acucar=2 colher de chá,gelo=1 copo|Bata gin, matcha, suco do limão e açúcar com gelo na coqueteleira.;Coe para um copo com gelo.|
+Tereré com limão e hortelã|copao|#8aa048,#d0dca0|ervam=3 colher de sopa,agua=350 ml,limao=0.5 un,hortela=5 folha,gelo=1 copo|Ponha a erva-mate e a hortelã no copo ou na cuia.;Misture a água com o suco do limão e bastante gelo.;Despeje aos poucos sobre a erva e tome com a bomba.|É o mate gelado do Mato Grosso do Sul e do Paraguai.
+Tereré com abacaxi|copao|#a8a848,#e4e0a0|ervam=3 colher de sopa,s_abacaxi|abacaxi=150 ml,agua=200 ml,gelo=1 copo|Ponha a erva-mate no copo ou na cuia.;Misture a água com o suco de abacaxi e bastante gelo.;Despeje aos poucos sobre a erva e tome com a bomba.|
+Soda italiana de pêssego|high|#f8b070,#fde4c8|x_pessego=30 ml,gas=200 ml,gelo=1 copo|Encha o copo de gelo e ponha o xarope.;Complete com água com gás e mexa.|
+Whisky sour de pêssego|rocks|#e8a048,#f8dcac|whisky=50 ml,x_pessego=20 ml,siciliano|limao=25 ml de suco,gelo=1 copo|Bata whisky, xarope de pêssego e suco do limão com gelo na coqueteleira.;Coe para um copo com gelo.|
+Soda italiana de tangerina|high|#ff9838,#ffd8a8|x_tanger=30 ml,gas=200 ml,gelo=1 copo|Encha o copo de gelo e ponha o xarope.;Complete com água com gás e mexa.|
+Gin tônica de tangerina e alecrim|wine|#f8b870,#fdecd4|gin=50 ml,x_tanger=15 ml,tonica=150 ml,alecrim=1 ramo*,gelo=1 copo|Encha a taça de gelo.;Junte o gin e o xarope de tangerina.;Complete com a tônica e mexa uma vez.;Enfeite com o alecrim.|
+Old fashioned de canela|rocks|#a85820,#e0a870|whisky=60 ml,x_canela=10 ml,bitter=2 gota,laranja=1 fatia*,gelo=4 cubo|Ponha whisky, xarope de canela e Angostura no copo com gelo.;Mexa por 20 segundos.|
+Café gelado com canela|high|#8a5830,#e4c8a4|cafe=80 ml,x_canela=15 ml,leite=120 ml,gelo=1 copo|Encha o copo de gelo e ponha o xarope e o leite.;Despeje o café por cima, devagar.|
+Espumante com rosas|flute|#f8a8c0,#fde0e8|x_rosas=10 ml,gin=15 ml?,espumante=110 ml|Ponha o xarope de rosas e o gin na taça.;Complete com o espumante gelado, devagar.|
+Soda de rosas com limão|high|#f8b0c8,#fde6ee|x_rosas=20 ml,limao=20 ml de suco,gas=180 ml,gelo=1 copo|Encha o copo de gelo.;Junte o xarope de rosas e o suco do limão.;Complete com água com gás e mexa.|
+Tequila com hibisco e agave|rocks|#c02850,#f090a8|tequila=50 ml,hibisco=60 ml,agave|mel=15 ml,limao=20 ml de suco,gelo=1 copo|Faça um chá de hibisco forte e deixe gelar.;Bata tequila, chá, agave e suco do limão com gelo na coqueteleira.;Coe para um copo com gelo.|
+Mezcal com abacaxi e agave|rocks|#f0d060,#fbf0b8|mezcal=45 ml,s_abacaxi|abacaxi=60 ml,limao=20 ml de suco,agave|mel=10 ml,gelo=1 copo|Bata mezcal, suco de abacaxi, suco do limão e agave com gelo na coqueteleira.;Coe para um copo com gelo.|
+Moscow mule com espuma pronta|cobre|#f0e4b8,#fcf8e8|vodka=50 ml,limao=20 ml de suco,acucar=2 colher de chá,gas=100 ml,espuma=4 colher de sopa,gelo=1 copo|Encha a caneca de gelo.;Junte vodka, suco do limão e açúcar e mexa.;Complete com água com gás.;Cubra com a espuma de gengibre.|
+Mula de maracujá com espuma|cobre|#f0b838,#fce8a8|cachaca|vodka=50 ml,maracuja|s_maracuja=0.5 un,acucar=2 colher de chá,gas=80 ml,espuma=4 colher de sopa,gelo=1 copo|Encha a caneca de gelo.;Junte a cachaça, a polpa do maracujá e o açúcar e mexa.;Complete com água com gás.;Cubra com a espuma de gengibre.|
+Limonada com espuma de gengibre|cobre|#e8f0b8,#fbfde8|limao=30 ml de suco,acucar=1 colher de sopa,gas=180 ml,espuma=4 colher de sopa,gelo=1 copo|Encha a caneca de gelo.;Junte o suco do limão e o açúcar e mexa.;Complete com água com gás.;Cubra com a espuma de gengibre.|
+Chá com leite e bolinhas|copao|#b88858,#ecd4b4|cha=250 ml,leite|condensado=80 ml,acucar=1 colher de sopa,tapioca=4 colher de sopa,gelo=1 copo|Cozinhe as bolinhas de tapioca como manda o pacote e escorra.;Faça o chá bem forte e deixe esfriar.;Ponha as bolinhas no copo e junte gelo, leite, açúcar e o chá.;Mexa e tome com canudo grosso.|
+Chá verde com morango e bolinhas|copao|#f08898,#fcd4d8|cha_v=250 ml,x_morango|morango=40 ml,tapioca=4 colher de sopa,gelo=1 copo|Cozinhe as bolinhas de tapioca como manda o pacote e escorra.;Faça o chá e deixe esfriar.;Ponha as bolinhas no copo com o xarope de morango e o gelo.;Complete com o chá e mexa.|
+Romeu e Julieta de beber|coupe|#c84850,#f4d0c8|cachaca|vodka=40 ml,goiabada=2 colher de sopa,creme=40 ml,leite=40 ml,gelo=0.5 copo|Bata cachaça, goiabada, creme de leite, leite e gelo no liquidificador até ficar cremoso.;Sirva na taça.|
+Caipirinha de goiabada|rocks|#c03840,#f0a098|cachaca=50 ml,goiabada=1 fatia,limao=0.5 un,gelo=1 copo|Amasse a goiabada com o suco do limão no copo.;Encha de gelo, junte a cachaça e mexa.|
+Caipirinha com rapadura|rocks|#a86830,#e4bc88|cachaca=50 ml,limao=1 un,rapadura=1 colher de sopa,gelo=1 copo|Corte o limão em pedaços e amasse com a rapadura raspada no copo.;Encha de gelo, junte a cachaça e mexa.|
+Café com rapadura e cachaça|mug|#3a1c0c,#9a6840|cafe=150 ml,rapadura=1 colher de sopa,cachaca=20 ml|Faça o café na hora e ponha na caneca.;Junte a rapadura raspada e mexa até derreter.;Junte a cachaça.|
+Limonada com rapadura|high|#c89850,#f0dcac|limao=30 ml de suco,rapadura=2 colher de sopa,agua=250 ml,gelo=1 copo|Dissolva a rapadura raspada em um pouco de água morna.;Encha o copo de gelo e junte o suco do limão.;Complete com o resto da água e mexa.|
+Sour de cumaru|rocks|#e8c078,#faeccc|cachaca|whisky=50 ml,siciliano|limao=25 ml de suco,acucar=2 colher de chá,cumaru=1 pitada,ovo=15 ml?,gelo=1 copo|Bata cachaça, suco do limão, açúcar, cumaru ralado e clara com gelo na coqueteleira.;Coe para um copo com gelo.|O cumaru lembra baunilha. Use só uma pitada: em excesso faz mal.
+Old fashioned de cachaça|rocks|#c88838,#ecc888|cachaca=60 ml,acucar=1 colher de chá,bitter=2 gota,cumaru=1 pitada*,laranja=1 fatia*,gelo=4 cubo|Misture o açúcar com a Angostura no copo.;Junte a cachaça e o gelo.;Mexa por 20 segundos.;Enfeite com a laranja e rale um pouco de cumaru.|Fica melhor com cachaça envelhecida.
+Dirty martini de vodka|mart|#dce0b8,#f4f6e4|vodka=60 ml,seco=10 ml,salmoura=15 ml,azeitona=2 un*,gelo=1 copo|Mexa vodka, vermute e a água da azeitona com bastante gelo por 20 segundos.;Coe para a taça gelada.;Enfeite com as azeitonas.|
+Cerveja com azeitona|mug|#ecc848,#f8ecb0|cerveja=330 ml,salmoura=15 ml,limao=1 fatia*,azeitona=2 un*|Ponha a água da azeitona na caneca gelada.;Complete com a cerveja, devagar.;Enfeite com as azeitonas e o limão.|Nos Estados Unidos chamam de Dirty beer.
+Gibson|mart|#eef0e4,#fbfcf8|gin=60 ml,seco=10 ml,cebolinha=2 un*,gelo=1 copo|Mexa gin e vermute com bastante gelo por 20 segundos.;Coe para a taça gelada.;Enfeite com as cebolinhas.|É o Dry martini com cebolinha no lugar da azeitona.
+Batida de mangaba|high|#f4ecc8,#fdfaec|cachaca|vodka=50 ml,mangaba=6 un,condensado=40 ml,leite=50 ml?,gelo=1 copo|Tire a casca e o caroço das mangabas.;Bata tudo no liquidificador até ficar cremoso.;Sirva no copo.|
+Sour de bacuri|rocks|#f6f0d8,#fdfbf0|cachaca|vodka=50 ml,bacuri=60 ml de polpa,limao=15 ml de suco,acucar=2 colher de chá,gelo=1 copo|Bata cachaça, polpa de bacuri, suco do limão e açúcar com gelo na coqueteleira.;Coe para um copo com gelo.|
+Espumante com physalis|flute|#f4c048,#fcecb8|physalis=4 un,acucar=1 colher de chá,espumante=110 ml|Amasse a physalis com o açúcar no fundo da taça.;Complete com o espumante gelado, devagar.|
+Gin com jambo e limão|rocks|#e8607c,#fac4d0|gin=50 ml,jambo=1 un,limao=20 ml de suco,acucar=2 colher de chá,gelo=1 copo|Amasse o jambo com o açúcar no copo.;Encha de gelo, junte o gin e o suco do limão e mexa.|
+Gengibirra do Amapá|high|#c89040,#f0d4a0|cachaca=40 ml,gengibre=4 fatia,acucar=1 colher de sopa,cravo=2 un,agua=200 ml,gelo=1 copo|Ferva a água com o gengibre, o açúcar e o cravo por 10 minutos.;Coe e deixe esfriar.;Encha o copo de gelo, junte a cachaça e complete com o chá de gengibre.|É servida nas rodas de marabaixo e batuque.
+Caipirinha de tangerina com pimenta|rocks|#ff8a30,#ffd0a0|cachaca|vodka=50 ml,tangerina=1 un,pimentad=1 fatia,acucar=2 colher de chá,gelo=1 copo|Amasse os gomos de tangerina com a pimenta e o açúcar no copo.;Encha de gelo, junte a cachaça e mexa.|Tire as sementes da pimenta para arder menos.
+Negroni de cachaça|rocks|#a02418,#d86848|cachaca=30 ml,campari=30 ml,rosso=30 ml,laranja=1 fatia*,gelo=4 cubo|Ponha cachaça, Campari e vermute no copo com gelo.;Mexa por 20 segundos.|
+Açaí energético|copao|#4a1a50,#a878a8|acai=100 ml,energetico=200 ml,banana=0.5 un,gelo=1 copo|Bata o açaí, a banana, o gelo e metade do energético no liquidificador.;Ponha no copão e complete com o resto do energético.|
+Whisky, energético e gelo saborizado|copao|#c88838,#f0cc90|whisky=50 ml,energetico=200 ml,gelo_sab=1 copo|Ponha o gelo saborizado no copão.;Junte o whisky.;Complete com o energético e mexa uma vez.|Maracujá e maçã verde são os sabores que mais combinam.
+Cachaça, energético e gelo saborizado|copao|#d8c068,#f4ecbc|cachaca|cach_sab=50 ml,energetico=200 ml,gelo_sab=1 copo|Ponha o gelo saborizado no copão.;Junte a cachaça.;Complete com o energético e mexa uma vez.|
+Rum com cola e gelo saborizado|copao|#5a2814,#b88058|rum|rumouro=50 ml,cola=200 ml,gelo_sab=1 copo|Ponha o gelo saborizado no copão.;Junte o rum.;Complete com o refrigerante e mexa uma vez.|Com gelo de limão, vira uma Cuba libre.
+Grand Margarita|rocks|#f0c870,#fcf0cc|tequila=50 ml,laranjal=30 ml,limao=25 ml de suco,sal=1 pitada*,gelo=1 copo|Bata tequila, licor de laranja e suco do limão com gelo na coqueteleira.;Coe para um copo com gelo.|Leva mais licor de laranja que a Margarita comum.
+Pegu Club|coupe|#f0b060,#fce0b4|gin=60 ml,laranjal=20 ml,limao=15 ml de suco,bitter=2 gota,gelo=1 copo|Bata gin, licor de laranja, suco do limão e Angostura com gelo na coqueteleira.;Coe para a taça gelada.|
+Kingston negroni|rocks|#701c10,#b85838|rumescuro|rumouro=30 ml,campari=30 ml,rosso=30 ml,laranja=1 fatia*,gelo=4 cubo|Ponha rum, Campari e vermute no copo com gelo.;Mexa por 20 segundos.|
+Enzoni|rocks|#d03848,#f49890|gin=30 ml,campari=30 ml,siciliano|limao=20 ml de suco,uva=5 un,acucar=2 colher de chá,gelo=1 copo|Amasse as uvas na coqueteleira.;Junte gin, Campari, suco do limão, açúcar e gelo e bata.;Coe para um copo com gelo.|
+Sherry cobbler|wine|#e0b060,#f8e4b4|xerez=90 ml,laranja=2 fatia,acucar=2 colher de chá,gelo=1 copo|Amasse a laranja com o açúcar na coqueteleira.;Junte o xerez e gelo e bata.;Coe para a taça com gelo.|
+Cantarito|americano|#f89040,#fcd8a0|tequila=50 ml,s_laranja|laranja=30 ml,s_toranja|toranja=30 ml,limao=15 ml de suco,citrus|soda=60 ml,sal=1 pitada,gelo=0.5 copo|Umedeça a borda do copo e encoste no sal.;Ponha o gelo, a tequila e os sucos de laranja, toranja e limão e mexa.;Complete com o refrigerante.|No México é servido em um potinho de barro.
+Terremoto|copao|#f0d088,#fbf0cc|branco=200 ml,sorvete=2 bola,grenadine|fernet=10 ml|Ponha o vinho branco gelado no copão.;Junte o sorvete.;Despeje a groselha por cima.|É do Chile. O original usa sorvete de abacaxi.
+Lynchburg lemonade|high|#e8c058,#faecb8|whisky=40 ml,laranjal=20 ml,siciliano|limao=25 ml de suco,soda=120 ml,gelo=1 copo|Encha o copo de gelo.;Junte whisky, licor de laranja e suco do limão e mexa.;Complete com o refrigerante de limão.|
+Queen's park swizzle|high|#b8a848,#ecE8b0|rumouro|rumescuro=60 ml,limao=25 ml de suco,acucar=2 colher de chá,hortela=8 folha,bitter=3 gota,gelo=1 copo|Aperte a hortelã com o açúcar no copo.;Junte o rum, o suco do limão e bastante gelo picado e mexa até o copo suar.;Pingue a Angostura por cima.|É de Trinidad.
+Bushwacker|furacao|#a87850,#ecd8bc|rumescuro|rumouro=30 ml,cafe_l=30 ml,cacau_l=30 ml,leitecoco=40 ml,leite=40 ml,gelo=1 copo|Bata rum, licor de café, licor de cacau, leite de coco, leite e gelo no liquidificador.;Sirva na taça.|
+Snakebite|mug|#e0b048,#f6e0a4|cerveja=180 ml,sidra=180 ml,cassis|grenadine=10 ml?|Ponha a sidra gelada na caneca, com o licor se quiser.;Complete com a cerveja, devagar.|
+Kir bretão|flute|#c03858,#f4b0b8|cassis=15 ml,sidra=130 ml|Ponha o licor de cassis na taça.;Complete com a sidra gelada, devagar.|
+Puccini|flute|#ff9c40,#ffdca8|s_tangerina|tangerina=40 ml,espumante=90 ml|Ponha o suco de tangerina coado na taça.;Complete com o espumante gelado, devagar.|
+Barraquito|mug|#5a3018,#ecd8b8|cafe=60 ml,l43=20 ml,condensado=20 ml,leite=40 ml,canela=1 pitada*,siciliano=1 fatia*|Ponha o leite condensado no fundo da caneca.;Junte o Licor 43 e depois o café quente, devagar, para ficar em camadas.;Cubra com o leite quente e polvilhe a canela.|É das Ilhas Canárias.
+Café shakerato|coupe|#4a2814,#c89868|cafe=60 ml,acucar=1 colher de chá,gelo=1 copo|Bata o café quente com o açúcar e bastante gelo na coqueteleira até espumar.;Coe para a taça gelada.|
+Café vietnamita|high|#4a2814,#e8d0a8|cafe=80 ml,condensado=30 ml,gelo=1 copo|Ponha o leite condensado no fundo do copo.;Junte o café bem forte e mexa.;Encha de gelo.|
+Café de olla|mug|#3a1c0c,#9a6438|cafe=200 ml,rapadura=1 colher de sopa,canela=1 un,cravo=1 un|Esquente o café com a rapadura, a canela e o cravo em fogo baixo por 5 minutos.;Coe para a caneca.|É o café de panela do México.
+Chá tailandês|high|#e07830,#f8d0a0|cha=180 ml,condensado=30 ml,leite=40 ml,anis=1 un,gelo=1 copo|Faça o chá bem forte com o anis e deixe esfriar.;Encha o copo de gelo e junte o chá e o leite condensado e mexa.;Despeje o leite por cima, devagar.|
+Ayran|high|#f8f8f2,#fefefc|iogurte=150 ml,agua=120 ml,sal=1 pitada,hortela=4 folha*,gelo=0.5 copo|Bata o iogurte, a água, o sal e o gelo no liquidificador até espumar.;Sirva no copo e enfeite com a hortelã.|É salgado e muito tomado na Turquia.
 Gimlet|coupe|#dcecb0,#f6fae4|gin=60 ml,limao=20 ml de suco,acucar=2 colher de chá,gelo=1 copo|Bata gin, suco do limão e açúcar com gelo na coqueteleira.;Coe para a taça gelada.|
 Bamboo|coupe|#e8d088,#f8f0cc|xerez=45 ml,seco=45 ml,bitter=2 gota,laranja=1 fatia*,gelo=1 copo|Mexa xerez, vermute e Angostura com bastante gelo por 20 segundos.;Coe para a taça gelada.|É leve em álcool e bem seco.
 Vieux Carré|rocks|#9a4020,#d88850|whisky=30 ml,conhaque=30 ml,rosso=30 ml,benedictine=5 ml,bitter=3 gota,gelo=4 cubo|Ponha whisky, conhaque, vermute, Bénédictine e Angostura no copo com gelo.;Mexa por 20 segundos.|
 Margarita de mezcal|rocks|#e0e4a8,#f8fae0|mezcal=50 ml,laranjal=20 ml,limao=20 ml de suco,sal=1 pitada*,gelo=1 copo|Bata mezcal, licor de laranja e suco do limão com gelo na coqueteleira.;Coe para um copo com gelo.|
 Milano Torino|rocks|#8a1818,#d05040|campari=45 ml,rosso=45 ml,laranja=1 fatia*,gelo=4 cubo|Ponha Campari e vermute no copo com gelo.;Mexa por 15 segundos.|É o avô do Negroni e do Americano.
 East 8 hold-up|coupe|#f49858,#fcdcb8|vodka=40 ml,aperol=15 ml,s_abacaxi|abacaxi=25 ml,limao=20 ml de suco,maracuja|s_maracuja=0.5 un,acucar=2 colher de chá,gelo=1 copo|Bata vodka, Aperol, suco de abacaxi, limão, a polpa do maracujá e o açúcar com gelo na coqueteleira.;Coe para a taça gelada.|
-Hurricane|high|#f05030,#fcc070|rum=40 ml,rumescuro|rumouro=40 ml,s_maracuja|maracuja=30 ml,s_laranja|laranja=30 ml,limao=15 ml de suco,grenadine=10 ml,gelo=1 copo|Bata os dois tipos de rum, o maracujá, o suco de laranja, o limão e a groselha com gelo na coqueteleira.;Coe para o copo alto com gelo.|
+Hurricane|furacao|#f05030,#fcc070|rum=40 ml,rumescuro|rumouro=40 ml,s_maracuja|maracuja=30 ml,s_laranja|laranja=30 ml,limao=15 ml de suco,grenadine=10 ml,gelo=1 copo|Bata os dois tipos de rum, o maracujá, o suco de laranja, o limão e a groselha com gelo na coqueteleira.;Coe para a taça com gelo.|
 Painkiller|high|#f8d880,#fef4d4|rumescuro|rumouro=60 ml,s_abacaxi|abacaxi=100 ml,s_laranja|laranja=30 ml,leitecoco=30 ml,acucar=1 colher de chá,noz=1 pitada*,gelo=1 copo|Bata rum, os sucos de abacaxi e laranja, leite de coco e açúcar com gelo na coqueteleira.;Coe para o copo alto com gelo.|
 Bahama mama|high|#f07838,#fcd090|rum|rumescuro=30 ml,coco_l=30 ml,s_abacaxi|abacaxi=60 ml,s_laranja|laranja=60 ml,grenadine=10 ml,gelo=1 copo|Bata os dois tipos de rum, os sucos de abacaxi e laranja e a groselha com gelo na coqueteleira.;Coe para o copo com gelo.|
-Chi chi|high|#f8f0d0,#fffcf0|vodka=50 ml,s_abacaxi|abacaxi=100 ml,leitecoco=40 ml,acucar=2 colher de chá,gelo=1 copo|Bata vodka, suco de abacaxi, leite de coco, açúcar e gelo no liquidificador.;Sirva no copo alto.|É a Piña colada feita com vodka.
+Chi chi|furacao|#f8f0d0,#fffcf0|vodka=50 ml,s_abacaxi|abacaxi=100 ml,leitecoco=40 ml,acucar=2 colher de chá,gelo=1 copo|Bata vodka, suco de abacaxi, leite de coco, açúcar e gelo no liquidificador.;Sirva na taça.|É a Piña colada feita com vodka.
 Miami Vice|high|#f05068,#fcf0d8|rum=50 ml,morango=4 un,s_abacaxi|abacaxi=80 ml,leitecoco=40 ml,acucar=1 colher de sopa,gelo=1.5 copo|Bata os morangos com metade do rum, do açúcar e do gelo no liquidificador e ponha no copo.;Lave o liquidificador e bata o suco de abacaxi, o leite de coco e o resto do rum, do açúcar e do gelo.;Despeje por cima, devagar, para ficar em camadas.|
 Margarita azul|rocks|#2890d8,#b0e0f4|tequila=50 ml,blue=20 ml,limao=20 ml de suco,sal=1 pitada*,gelo=1 copo|Bata tequila, curaçau e suco do limão com gelo na coqueteleira.;Coe para um copo com gelo.|
 Frozen margarita|coupe|#dcecb4,#f8fcec|tequila=50 ml,laranjal=20 ml,limao=30 ml de suco,acucar=1 colher de sopa,sal=1 pitada*,gelo=1.5 copo|Bata tequila, licor de laranja, limão, açúcar e gelo no liquidificador até virar raspadinha.;Sirva na taça.|
@@ -273,7 +480,7 @@ Salty dog|high|#f8b8a0,#fde4d8|vodka|gin=50 ml,s_toranja|toranja=120 ml,sal=1 pi
 Madras|high|#e85048,#fcb080|vodka=40 ml,s_cranberry=90 ml,s_laranja|laranja=30 ml,gelo=1 copo|Encha o copo de gelo e junte a vodka e o suco de cranberry.;Despeje o suco de laranja por cima.|
 Bay breeze|high|#e85060,#fcd080|vodka=40 ml,s_cranberry=90 ml,s_abacaxi|abacaxi=40 ml,gelo=1 copo|Encha o copo de gelo e junte a vodka e o suco de cranberry.;Despeje o suco de abacaxi por cima.|
 Woo woo|high|#e84068,#fab8c4|vodka=40 ml,pessegol=20 ml,s_cranberry=100 ml,limao=1 fatia*,gelo=1 copo|Encha o copo de gelo.;Junte vodka, licor de pêssego e suco de cranberry e mexa.|
-Appletini|mart|#b8dc70,#e8f6c8|vodka=45 ml,x_maca=15 ml,s_maca=30 ml,limao=10 ml de suco,gelo=1 copo|Bata vodka, xarope, suco de maçã e limão com gelo na coqueteleira.;Coe para a taça gelada.|
+Appletini|mart|#b8dc70,#e8f6c8|vodka=45 ml,maca_l|x_maca=15 ml,s_maca=30 ml,limao=10 ml de suco,gelo=1 copo|Bata vodka, licor ou xarope de maçã, suco de maçã e limão com gelo na coqueteleira.;Coe para a taça gelada.|
 Martini de lichia|mart|#f4e0e4,#fdf6f8|vodka=50 ml,lichia=4 un,limao=10 ml de suco,acucar=1 colher de chá,gelo=1 copo|Amasse as lichias sem caroço na coqueteleira.;Junte vodka, limão, açúcar e gelo e bata.;Coe para a taça gelada.|
 Baby Guinness|shot|#1c0c06,#f4e8d4|cafe_l=30 ml,irlandes=10 ml|Ponha o licor de café no copinho.;Despeje o licor cremoso devagar, nas costas de uma colher, para ficar por cima.|
 Harvey Wallbanger|high|#ffb838,#ffe498|vodka=45 ml,s_laranja|laranja=90 ml,galliano=15 ml,gelo=1 copo|Encha o copo de gelo e junte a vodka e o suco de laranja.;Despeje o licor Galliano por cima, devagar.|
@@ -363,7 +570,7 @@ Batida de vinho|copao|#8a1a3a,#e0a0b0|tinto=200 ml,condensado=40 ml,gelo=1 copo|
 Chocomenta|high|#6a4a34,#c8b098|menta_l=40 ml,achoc=150 ml,condensado=1 colher de sopa?,gelo=1 copo|Bata o licor, o achocolatado e o leite condensado com gelo na coqueteleira.;Coe para o copo alto com gelo.|
 Gin com laranja e energético|high|#ffa028,#ffd890|gin=50 ml,s_laranja|laranja=60 ml,energetico=150 ml,laranja=1 fatia*,gelo=1 copo|Encha o copo de gelo.;Junte o gin e o suco de laranja e mexa.;Complete com o energético gelado.|
 Whisky com laranja e canela|rocks|#b8641f,#e8a850|whisky=50 ml,laranjal=20 ml,canela=1 pitada*,laranja=1 fatia*,gelo=1 copo|Mexa o whisky e o licor com gelo por alguns segundos.;Coe para um copo baixo com gelo novo.|
-Aviation|coupe|#e8e8f0,#f8f8fc|gin=45 ml,maras=15 ml,siciliano|limao=15 ml de suco,cereja_c=1 un*,gelo=1 copo|Bata gin, maraschino e suco do limão com gelo na coqueteleira.;Coe para a taça gelada.|A versão completa leva também licor de violeta, que dá a cor azulada.
+Aviation|coupe|#e8e8f0,#f8f8fc|gin=45 ml,maras=15 ml,siciliano|limao=15 ml de suco,violeta=5 ml?,cereja_c=1 un*,gelo=1 copo|Bata gin, maraschino, suco do limão e, se tiver, o licor de violeta com gelo na coqueteleira.;Coe para a taça gelada.|O licor de violeta é o que dá a cor azulada.
 Entre lençóis|coupe|#e0b870,#f4e0b8|rum=30 ml,conhaque=30 ml,laranjal=30 ml,limao=20 ml de suco,gelo=1 copo|Bata rum, conhaque, licor e suco do limão com gelo na coqueteleira.;Coe para a taça gelada.|É o Between the Sheets, clássico dos anos 1920.
 Coquetel de champanhe|flute|#f0d080,#fbeec0|espumante=90 ml,conhaque=10 ml,acucar=1 colher de chá,bitter=2 gota,laranja=1 fatia*|Pingue a Angostura no açúcar, dentro da taça.;Junte o conhaque.;Complete com o espumante gelado, devagar.|
 Corpse reviver|coupe|#f0ecc8,#fbfaec|gin=30 ml,laranjal=30 ml,lillet=30 ml,siciliano|limao=30 ml de suco,absinto=1 gota?,gelo=1 copo|Bata gin, licor, aperitivo de vinho, suco do limão e absinto com gelo na coqueteleira.;Coe para a taça gelada.|
@@ -386,10 +593,10 @@ Gold rush|rocks|#e0a030,#f8e0a0|whisky=60 ml,siciliano|limao=22 ml de suco,mel=1
 New York sour|rocks|#e0a848,#7a1830|whisky=60 ml,siciliano|limao=30 ml de suco,acucar=2 colher de chá,tinto=15 ml,gelo=1 copo|Bata whisky, suco do limão e açúcar com gelo na coqueteleira.;Coe para um copo baixo com gelo.;Despeje o vinho por cima, encostado na colher.|
 Mint julep|rocks|#c88840,#f0d8a0|whisky=60 ml,hortela=6 folha,acucar=1 colher de chá,agua=1 colher de chá,gelo=1 copo|Aperte a hortelã com o açúcar e a água no copo.;Encha de gelo picado, junte o whisky e mexa até o copo suar.|
 Sazerac|rocks|#c07030,#e8b878|conhaque|whisky=50 ml,absinto=5 ml,acucar=1 colher de chá,bitter=2 gota,siciliano|limao=1 fatia*,gelo=1 copo|Molhe o copo por dentro com o absinto e jogue o excesso fora.;Mexa a bebida com açúcar, Angostura e gelo por 20 segundos em outro copo.;Coe para o copo com absinto, sem gelo.|
-Tommy's margarita|rocks|#e0dc90,#f6f4d0|tequila=60 ml,limao=30 ml de suco,mel=1 colher de sopa,sal=1 pitada*,gelo=1 copo|Dissolva o mel no suco do limão.;Bata com a tequila e gelo na coqueteleira.;Coe para um copo baixo com gelo.|A original usa néctar de agave no lugar do mel.
+Tommy's margarita|rocks|#e0dc90,#f6f4d0|tequila=60 ml,limao=30 ml de suco,agave|mel=1 colher de sopa,sal=1 pitada*,gelo=1 copo|Dissolva o agave ou o mel no suco do limão.;Bata com a tequila e gelo na coqueteleira.;Coe para um copo baixo com gelo.|A original usa agave. Com mel também fica boa.
 Vesper|mart|#eef0dc,#fafaf2|gin=45 ml,vodka=15 ml,lillet=7 ml,siciliano|limao=1 fatia*,gelo=1 copo|Bata gin, vodka e aperitivo de vinho com gelo na coqueteleira.;Coe para a taça gelada.|
 Dirty martini|mart|#d8dcb0,#f0f2dc|vodka|gin=60 ml,seco=10 ml,azeitona=10 ml de salmoura,gelo=1 copo|Mexa a bebida, o vermute e a salmoura da azeitona com gelo por 30 segundos.;Coe para a taça gelada.|
-French martini|coupe|#c86a80,#f4c8c8|vodka=45 ml,cassis|amora_l=15 ml,s_abacaxi|abacaxi=15 ml,gelo=1 copo|Bata vodka, licor e suco de abacaxi com gelo na coqueteleira, com força.;Coe para a taça: a espuma vem do abacaxi.|
+French martini|coupe|#c86a80,#f4c8c8|vodka=45 ml,fram_l|cassis|amora_l=15 ml,s_abacaxi|abacaxi=15 ml,gelo=1 copo|Bata vodka, licor e suco de abacaxi com gelo na coqueteleira, com força.;Coe para a taça: a espuma vem do abacaxi.|
 Lemon drop|coupe|#f4e880,#fcf8d0|vodka=30 ml,laranjal=20 ml,siciliano|limao=15 ml de suco,acucar=1 colher de chá,gelo=1 copo|Passe limão na borda da taça e encoste no açúcar.;Bata vodka, licor e suco do limão com gelo na coqueteleira.;Coe para a taça.|
 Kamikaze|coupe|#e4eccc,#f8faee|vodka=30 ml,laranjal=30 ml,limao=30 ml de suco,gelo=1 copo|Bata vodka, licor e suco do limão com gelo na coqueteleira.;Coe para a taça ou para copinhos de dose.|
 Hugo spritz|wine|#e8f0c8,#f8fce8|flor_s=40 ml,espumante=60 ml,gas=60 ml,hortela=5 folha,limao=1 fatia*,gelo=1 copo|Ponha a hortelã na taça e aperte de leve.;Encha de gelo e junte o licor.;Complete com o espumante e a água com gás.|
@@ -463,7 +670,7 @@ Gin com limão e tomilho|rocks|#f0e8a8,#fbf8e0|gin=50 ml,siciliano|limao=25 ml d
 Gin tônica com especiarias|wine|#e4ecec,#fafcfc|gin=50 ml,tonica=150 ml,zimbro=5 un,cardamomo=2 un,laranja=1 fatia*,gelo=1 copo|Amasse de leve o zimbro e o cardamomo e ponha na taça.;Encha de gelo e junte o gin.;Complete com a tônica e mexa uma vez.|
 Chá gelado de capim-limão|high|#d8dc88,#f4f6d4|capim=5 folha,agua=250 ml,mel|acucar=2 colher de chá,limao=1 fatia*,gelo=1 copo|Ferva a água com o capim-limão por 5 minutos em fogo baixo.;Adoce e deixe esfriar.;Coe e sirva no copo com gelo.|
 Hibisco gelado com canela|high|#b01a4a,#e87898|hibflor=1 colher de sopa,agua=250 ml,canela=1 pitada,acucar=2 colher de chá,gelo=1 copo|Ferva a água com a canela e desligue o fogo.;Junte o hibisco seco e o açúcar e tampe por 5 minutos.;Coe, deixe esfriar e sirva no copo com gelo.|
-Rosto de anjo|coupe|#e8b060,#f8e0b0|gin=30 ml,damasco_l=30 ml,conhaque=30 ml,gelo=1 copo|Bata gin, licor de damasco e conhaque com gelo na coqueteleira.;Coe para a taça gelada.|É o Angel face. O original leva calvados, um destilado de maçã, no lugar do conhaque.
+Rosto de anjo|coupe|#e8b060,#f8e0b0|gin=30 ml,damasco_l=30 ml,calvados|conhaque=30 ml,gelo=1 copo|Bata gin, licor de damasco e calvados ou conhaque com gelo na coqueteleira.;Coe para a taça gelada.|É o Angel face. Calvados é um destilado de maçã.
 Brandy crusta|coupe|#d89038,#f4d090|conhaque=50 ml,maras=7 ml,laranjal=7 ml,siciliano|limao=15 ml de suco,acucar=1 colher de chá,bitter=2 gota,gelo=1 copo|Passe limão na borda da taça e encoste no açúcar.;Bata conhaque, maraschino, licor de laranja, suco do limão e Angostura com gelo na coqueteleira.;Coe para a taça.|
 Cassino|coupe|#f0ecd0,#fbfaee|gin=40 ml,maras=10 ml,siciliano|limao=10 ml de suco,bitter=2 gota,cereja_c=1 un*,gelo=1 copo|Bata gin, maraschino, suco do limão e Angostura com gelo na coqueteleira.;Coe para a taça gelada.|
 Hanky panky|coupe|#6a2018,#b05a38|gin=45 ml,rosso=45 ml,fernet=7 ml,laranja=1 fatia*,gelo=1 copo|Mexa gin, vermute e fernet com bastante gelo por 20 segundos.;Coe para a taça gelada.|
@@ -486,7 +693,7 @@ Daiquiri de maracujá com mel|coupe|#f0a838,#fce0a0|rumouro|rum=45 ml,s_maracuja
 Queda do missionário|coupe|#a8d078,#e4f0c8|rum=40 ml,pessegol=15 ml,limao=15 ml de suco,mel=1 colher de sopa,hortela=8 folha,abacaxi=2 fatia,gelo=1 copo|Bata rum, licor de pêssego, limão, mel, hortelã, abacaxi e gelo no liquidificador.;Sirva na taça.|
 Nu e famoso|coupe|#f0a048,#fce0b0|mezcal|tequila=22 ml,chartreuse=22 ml,aperol=22 ml,limao=22 ml de suco,gelo=1 copo|Bata mezcal, Chartreuse, Aperol e suco do limão com gelo na coqueteleira.;Coe para a taça gelada.|
 Old Cuban|coupe|#d8c878,#f8f0cc|rumouro|rum=45 ml,limao=22 ml de suco,hortela=6 folha,acucar=2 colher de chá,bitter=2 gota?,espumante=60 ml,gelo=1 copo|Bata rum, limão, hortelã, açúcar e Angostura com gelo na coqueteleira.;Coe para a taça.;Complete com o espumante.|É um mojito com espumante.
-Avião de papel|coupe|#e07038,#f8c090|whisky=30 ml,aperol=30 ml,cynar=30 ml,siciliano|limao=30 ml de suco,gelo=1 copo|Bata whisky, Aperol, Cynar e suco do limão com gelo na coqueteleira.;Coe para a taça gelada.|É o Paper plane, com Cynar no papel do amaro.
+Avião de papel|coupe|#e07038,#f8c090|whisky=30 ml,aperol=30 ml,amaro|cynar=30 ml,siciliano|limao=30 ml de suco,gelo=1 copo|Bata whisky, Aperol, amaro ou Cynar e suco do limão com gelo na coqueteleira.;Coe para a taça gelada.|É o Paper plane.
 Ponche de pisco|wine|#f4d070,#fcf0c4|pisco=50 ml,s_abacaxi|abacaxi=30 ml,siciliano|limao=20 ml de suco,acucar=2 colher de chá,branco=30 ml,gelo=1 copo|Bata pisco, suco de abacaxi, limão, açúcar e vinho branco com gelo na coqueteleira.;Coe para a taça com gelo novo.|
 Martini de maracujá|coupe|#f0a030,#fcdc98|vodka=50 ml,maracuja|s_maracuja=1 un,x_baunilha=10 ml,limao=10 ml de suco,espumante=50 ml?,gelo=1 copo|Bata a vodka, a polpa do maracujá, o xarope e o limão com gelo na coqueteleira.;Coe para a taça.;Sirva o espumante em um copinho ao lado.|
 Ponche da primavera|high|#c04068,#f4c0c8|vodka=25 ml,cassis|amora_l=15 ml,siciliano|limao=25 ml de suco,acucar=2 colher de chá,espumante=60 ml,gelo=1 copo|Bata vodka, licor, limão e açúcar com gelo na coqueteleira.;Coe para o copo com gelo novo.;Complete com o espumante.|É o Russian spring punch.
@@ -709,7 +916,7 @@ Capeta|high|#b87a3a,#efd9b0|vodka=50 ml,condensado=40 ml,guarana_po=1 colher de 
 Bombeirinho|shot|#d0182e,#f07a6a|cachaca=40 ml,grenadine=10 ml,limao=0.5 un|Misture a cachaça com a groselha.;Junte o suco do limão e sirva gelado.|
 Porradinha|shot|#e4eeb8,#f8fbe8|cachaca|tequila=30 ml,soda=30 ml|Ponha as duas no copinho grosso.;Tampe com a mão, bata uma vez na mesa sobre um pano e beba enquanto espuma.|Use copo grosso e cheio só até a metade.
 Leite de onça|rocks|#efe0c4,#fffaf0|cachaca=40 ml,leite=60 ml,condensado=30 ml,cacau_l=20 ml?,canela=1 pitada?,gelo=0.5 copo|Bata tudo no liquidificador.;Sirva bem gelado com canela por cima.|
-Maria mole|rocks|#b0642a,#e8c080|conhaque=40 ml,bianco=40 ml,gelo=3 cubo|Ponha as duas bebidas no copo com gelo.;Mexa e sirva.|
+Maria mole|americano|#b0642a,#e8c080|conhaque=40 ml,bianco=40 ml,gelo=3 cubo|Ponha as duas bebidas no copo com gelo.;Mexa e sirva.|
 Conhaque com mel e limão|mug|#c8742a,#f0c878|conhaque=40 ml,mel=1 colher de sopa,limao=0.5 un,agua=100 ml|Esquente a água sem ferver.;Dissolva o mel e junte o limão.;Tire do fogo e misture o conhaque.|
 Espanhola|high|#8a1a3a,#f0b0b0|tinto=100 ml,abacaxi=3 fatia,condensado=40 ml,gelo=1 copo|Bata o abacaxi com o vinho e o leite condensado no liquidificador.;Junte o gelo, bata de novo e sirva.|
 Mate com rum e guaraná|high|#a8742a,#e8cf8a|rum|rumouro=40 ml,mate=120 ml,guarana=60 ml,limao=0.5 un,gelo=1 copo|Encha o copo de gelo.;Junte rum, mate e suco do limão.;Complete com o guaraná.|
@@ -746,12 +953,12 @@ Caipifruta de kiwi|rocks|#8fbb3b,#cfe08f|vodka|cachaca|sake=60 ml,kiwi=1 un,acuc
 Caipisaquê de abacaxi com hortelã|rocks|#f3d24e,#f9eaa0|sake=80 ml,abacaxi=3 fatia,hortela=6 folha?,acucar=1 colher de chá,gelo=1 copo|Pique o abacaxi e amasse com o açúcar.;Junte a hortelã apertada entre as mãos.;Complete com gelo e saquê e mexa.|
 Batida de coco|high|#f6f3ea,#ffffff|cachaca|vodka=50 ml,leitecoco=60 ml,condensado=30 ml,cocoral=1 pitada*,gelo=1 copo|Bata a bebida, o leite de coco, o leite condensado e o gelo no liquidificador até ficar cremoso.;Sirva na hora, bem gelada.|
 Batida de maracujá|high|#f5b93c,#fbe19a|cachaca|vodka=50 ml,maracuja=1 un,condensado=40 ml,gelo=1 copo|Peneire a polpa do maracujá.;Bata a polpa com o resto no liquidificador.;Sirva em copo gelado.|
-Rabo de galo|rocks|#7a2414,#b85a2a|cachaca=50 ml,rosso=25 ml,bitter=2 gota?,gelo=3 cubo|Ponha tudo num copo com gelo.;Mexa por uns 20 segundos e sirva.|
+Rabo de galo|americano|#7a2414,#b85a2a|cachaca=50 ml,rosso=25 ml,bitter=2 gota?,gelo=3 cubo|Ponha tudo num copo com gelo.;Mexa por uns 20 segundos e sirva.|
 Mojito|high|#cfe6b0,#eef7e0|rum=45 ml,limao=1 un,hortela=8 folha,acucar=2 colher de chá,gas=60 ml,gelo=1 copo|Junte açúcar, suco do limão e hortelã no copo.;Aperte a hortelã de leve, sem rasgar.;Encha de gelo, junte o rum e mexa.;Complete com água com gás.|
 Cuba libre|high|#3a100c,#7a2a1a|rum|rumouro=50 ml,cola=120 ml,limao=0.5 un,gelo=1 copo|Encha um copo alto de gelo.;Junte o rum e o suco do limão.;Complete com o refrigerante e mexa uma vez.|
 Daiquiri|coupe|#e6eec0,#f4f8e0|rum=60 ml,limao=1 un,acucar=2 colher de chá,gelo=1 copo|Dissolva o açúcar no suco do limão.;Bata com rum e gelo na coqueteleira por 12 segundos.;Coe para uma taça gelada.|Um pote com tampa que feche bem faz as vezes de coqueteleira.
 Daiquiri de morango|coupe|#e62f48,#f77f8d|rum=60 ml,morango=6 un,limao=0.5 un,acucar=2 colher de chá,gelo=1 copo|Ponha tudo no liquidificador.;Bata até virar um creme gelado.;Sirva na taça.|
-Piña colada|wine|#fbeeb0,#fff9e2|rum=50 ml,s_abacaxi|abacaxi=90 ml,leitecoco=40 ml,acucar=1 colher de chá?,gelo=1 copo|Bata tudo no liquidificador.;Quando ficar liso, sirva na taça.;Enfeite com abacaxi, se tiver.|
+Piña colada|furacao|#fbeeb0,#fff9e2|rum=50 ml,s_abacaxi|abacaxi=90 ml,leitecoco=40 ml,acucar=1 colher de chá?,gelo=1 copo|Bata tudo no liquidificador.;Quando ficar liso, sirva na taça.;Enfeite com abacaxi, se tiver.|
 Margarita|mart|#d9e59a,#eff5cf|tequila=50 ml,laranjal=20 ml,limao=0.5 un,sal=1 pitada?,gelo=1 copo|Passe limão na borda da taça e encoste no sal.;Bata tequila, licor, suco do limão e gelo na coqueteleira.;Coe para a taça.|
 Tequila sunrise|high|#e02a3f,#ffb02e|tequila=45 ml,s_laranja|laranja=90 ml,grenadine=15 ml,gelo=1 copo|Encha o copo de gelo e junte tequila e suco.;Despeje a groselha devagar, encostada na borda.;Não mexa: ela desce e faz o degradê.|
 Paloma|high|#f6a08e,#fcd7c9|tequila=50 ml,soda=120 ml,limao=0.5 un,sal=1 pitada?,gelo=1 copo|Passe limão na borda do copo e encoste no sal.;Ponha gelo, tequila e o suco do limão no copo.;Complete com o refrigerante e mexa de leve.|A original leva refrigerante de toranja; esta é a versão com o de limão.
@@ -834,15 +1041,16 @@ Laranja com gengibre e mel|high|#ff9d1c,#ffcf7a|s_laranja|laranja=200 ml,gengibr
 
 // ---------- leitura do preparo: liga cada ingrediente ao passo em que ele entra ----------
 // estrela: os 50 clássicos mais vendidos do mundo (Drinks International, 2026) e os mais conhecidos no Brasil
-const FAMA=new Set(`caipirinha mojito gin-tonica negroni margarita moscow-mule caipiroska-de-limao aperol-spritz cuba-libre pina-colada sex-on-the-beach whisky-com-energetico vodka-com-energetico cosmopolitan espresso-martini negroni margarita old-fashioned dry-martini espresso-martini daiquiri aperol-spritz paloma whisky-sour manhattan amaretto-sour mojito gimlet bloody-mary americano moscow-mule bamboo zumbi boulevardier penicillin-simples pisco-sour clover-club french-75 mai-tai gin-fizz martini-de-maracuja gin-com-manjericao vodka-martini bee-s-knees vesper ultima-palavra aviao-de-papel caipirinha margarita-de-mezcal aviation negroni-sbagliato brandy-crusta milano-torino bramble campari-com-laranja coquetel-de-champanhe cuba-libre pina-colada east-8-hold-up vieux-carre bellini sidecar southside nu-e-famoso caipiroska-de-limao caipiroska-de-morango caipirinha-de-saque caipirinha-de-maracuja gin-tonica gin-tropical sex-on-the-beach cosmopolitan tequila-sunrise lagoa-azul long-island-iced-tea black-russian white-russian hi-fi irish-coffee b-52 mimosa kir-royal sangria clericot quentao quentao-de-vinho rabo-de-galo batida-de-coco batida-de-maracuja batida-de-morango vodka-com-energetico whisky-com-energetico whisky-com-cola tom-collins singapore-sling sazerac mint-julep dark-and-stormy hurricane frozen-margarita jorge-amado bombeirinho macunaima fitzgerald meia-de-seda caju-amigo maria-mole michelada espanhola capeta licor-de-ervas-com-energetico gummy cachaca-com-cola leite-de-onca tequila-com-sal-e-limao jelly-shot moscow-mule-com-espuma-de-gengibre hugo-spritz coquetel-de-frutas limonada-suica pink-lemonade vaca-preta mojito-sem-alcool pina-colada-sem-alcool shirley-temple arnold-palmer coquetel-de-frutas-sem-alcool chocolate-quente cappuccino milk-shake-de-morango milk-shake-de-chocolate soda-italiana-de-maca-verde quentao-de-uva-sem-alcool`.split(' '));
+const FAMA=new Set(`caipirinha mojito gin-tonica negroni margarita moscow-mule caipiroska-de-limao aperol-spritz cuba-libre pina-colada sex-on-the-beach whisky-com-energetico vodka-com-energetico cosmopolitan espresso-martini negroni margarita old-fashioned dry-martini espresso-martini daiquiri aperol-spritz paloma whisky-sour manhattan amaretto-sour mojito gimlet bloody-mary americano moscow-mule bamboo zumbi boulevardier penicillin-simples pisco-sour clover-club french-75 mai-tai gin-fizz martini-de-maracuja gin-com-manjericao vodka-martini bee-s-knees vesper ultima-palavra aviao-de-papel caipirinha margarita-de-mezcal aviation negroni-sbagliato brandy-crusta milano-torino bramble campari-com-laranja coquetel-de-champanhe cuba-libre pina-colada east-8-hold-up vieux-carre bellini sidecar southside nu-e-famoso caipiroska-de-limao caipiroska-de-morango caipirinha-de-saque caipirinha-de-maracuja gin-tonica gin-tropical sex-on-the-beach cosmopolitan tequila-sunrise lagoa-azul long-island-iced-tea black-russian white-russian hi-fi irish-coffee b-52 mimosa kir-royal sangria clericot quentao quentao-de-vinho rabo-de-galo batida-de-coco batida-de-maracuja batida-de-morango vodka-com-energetico whisky-com-energetico whisky-com-cola tom-collins singapore-sling sazerac mint-julep dark-and-stormy hurricane frozen-margarita jorge-amado bombeirinho macunaima fitzgerald meia-de-seda caju-amigo maria-mole michelada espanhola capeta licor-de-ervas-com-energetico gummy cachaca-com-cola leite-de-onca tequila-com-sal-e-limao jelly-shot moscow-mule-com-espuma-de-gengibre hugo-spritz coquetel-de-frutas limonada-suica pink-lemonade vaca-preta mojito-sem-alcool pina-colada-sem-alcool shirley-temple arnold-palmer coquetel-de-frutas-sem-alcool chocolate-quente cappuccino milk-shake-de-morango milk-shake-de-chocolate soda-italiana-de-maca-verde quentao-de-uva-sem-alcool pimm-s-cup gibson negroni-branco jack-rose caipirinha-com-jambu pegu-club`.split(' '));
 const FO=new Map([...FAMA].map((x,i)=>[x,i]));
 // outros nomes do mesmo drink: aparecem na receita e valem na busca
-const TB=Object.fromEntries(`zumbi=Zombie|penicillin-simples=Penicillin|martini-de-maracuja=Pornstar martini|gin-com-manjericao=Gin basil smash|ultima-palavra=Last word|aviao-de-papel=Paper plane|campari-com-laranja=Garibaldi|coquetel-de-champanhe=Champagne cocktail|nu-e-famoso=Naked and famous|whisky-sour=Whiskey sour e Scotch sour|rosto-de-anjo=Angel face|cassino=Casino|paraiso=Paradise|lembre-do-maine=Remember the Maine|conexao-francesa=French connection|pescoco-de-cavalo=Horse's neck|brisa-do-mar=Sea breeze|havaiano-azul=Blue Hawaiian|lagoa-azul=Blue lagoon|ponche-do-fazendeiro=Planter's punch|entre-lencois=Between the sheets|cachaca-com-cola=Samba em Berlim|chelada=Cozumel|cola-com-groselha=Roy Rogers|cerveja-com-whisky=Boilermaker|licor-de-ervas-com-energetico=Jägerbomb|espumante-com-morango=Rossini|nascer-do-sol-sem-alcool=Virgin sunrise|vodka-com-cranberry=Cape Codder|chocolate-quente-com-conhaque=Choconhaque|gin-com-ginger-ale=Gin buck|amendoa-tostada=Toasted almond|morte-a-tarde=Death in the afternoon|quentao-de-vinho=Vinho quente|queda-do-missionario=Missionary's downfall|ponche-da-primavera=Russian spring punch|vodka-com-sabugueiro-e-pimenta=Spicy fifty|kalimotxo=Calimocho, vinho com cola|panache=Shandy, cerveja com limonada|veludo-negro=Black velvet|veludo-dourado=Black velvet com abacaxi|vaca-preta=Cola com sorvete|caipirinha-de-saque=Sakerinha|caipiroska-de-limao=Caipivodka|highball-de-whisky=Whisky com água com gás|soju-com-cerveja=Somaek|mary-sem-alcool=Virgin Mary|pina-colada-sem-alcool=Virgin colada|mojito-sem-alcool=Virgin mojito|daiquiri-congelado=Frozen daiquiri|margarita-picante=Spicy margarita|margarita-azul=Blue margarita|conhaque-com-licor-de-cafe=Dirty mother|shot-green-tea=Green tea shot|martini-de-lichia=Lychee martini|ponche-de-pisco=Pisco punch|daiquiri-do-hemingway=Hemingway special|porto-tonico=Portonic|agua-de-valencia=Agua de Valencia|manhattan-perfeito=Perfect Manhattan|swizzle-de-chartreuse=Chartreuse swizzle|screwdriver=Vodka com laranja|cafe-com-laranja=Bumble coffee|licor-de-cafe-com-cola=Kahlúa com cola|jelly-shot=Shot de gelatina|dirty-martini=Martini sujo|submarino=Cerveja com Steinhäger`.split('|').map(x=>x.split('=')));
-const CH={benedictine:'benedictine',melao_l:'licor',xerez:'xerez',mamao:'mamao',abacate:'abacate',gelatina:'gelatina',ovoi:'\\bovo\\b',limao:'limao|limoes',siciliano:'limao',gelo:'gelo|cubos',gelo_coco:'gelo',gelo_sab:'gelo',acucar:'acucar|adoce',sal:'\\bsal\\b',agua:'agua(?! com gas| de coco)',gas:'agua com gas|o gas|com gas',soda:'refrigerante|o gas|soda',cola:'refrigerante|cola',fanta:'refrigerante',fantauva:'refrigerante',citrus:'refrigerante',tonica:'tonica',gingerale:'ginger|refrigerante',guarana:'guarana(?! em po)',tubaina:'refrigerante',s_laranja:'suco(?! do limao)|laranja',laranja:'laranja|suco(?! do limao)',s_abacaxi:'suco|abacaxi',s_cranberry:'cranberry',s_uva:'suco de uva',s_tomate:'tomate',s_pessego:'suco',s_maca:'suco',whisky:'whisky',whiskymel:'whisky',laranjal:'licor|laranja por cima|de laranja para',cafe_l:'licor de cafe|licor',irlandes:'licor|irlandes',pessegol:'licor',menta_l:'licor',cassis:'licor',jager:'licor',l43:'licor',cacau_l:'licor',amaretto:'amaretto',blue:'curacau',coco_l:'rum',rumouro:'rum',rosso:'vermute',bianco:'vermute',seco:'vermute',bitter:'angostura',tinto:'vinho',branco:'vinho',grenadine:'groselha',x_maca:'xarope',x_blue:'xarope',x_gengibre:'xarope',x_morango:'xarope',condensado:'leite condensado|condensado',leite:'leite(?! condensado| de| em)',creme:'creme',leitecoco:'leite de coco',cha:'\\bcha\\b',mate:'mate',hibisco:'\\bcha\\b',ovo:'\\bclara\\b',ingles:'molho',pimenta:'molho',ice:'bebida ice|\\bice\\b',yakult:'fermentado',ninho:'leite em po',avela:'avela',halls:'balas',acai:'acai',chili:'\\bsal\\b',prosa:'pimenta-rosa',guarana_po:'guarana em po',hortela:'hortela',cafe:'cafe',rumescuro:'rum',mezcal:'mezcal',pisco:'pisco',steinhager:'steinhager',amora_l:'licor',limoncello:'limoncello',flor_s:'licor',maras:'maraschino',avela_l:'licor',drambuie:'licor',galliano:'licor',absinto:'absinto',lillet:'aperitivo',porto:'porto',cervpreta:'cerveja',cervsem:'cerveja',espsem:'espumante',pronto:'coquetel pronto',gingerbeer:'ginger',cajuina:'cajuina',s_caju:'suco de caju',s_maracuja:'suco',s_tangerina:'tangerina',tangerina:'tangerina',s_toranja:'toranja',s_manga:'suco',s_goiaba:'suco',x_fv:'xarope',x_maracuja:'xarope',x_coco:'xarope',x_capim:'xarope',x_baunilha:'xarope',x_orgeat:'xarope',x_caramelo:'xarope',baunilha:'baunilha',achoc:'achocolatado',docel:'doce de leite',cereja_c:'cereja',noz:'noz-moscada',pimr:'pimenta-do-reino',cocoral:'coco ralado',anis:'anis',siciliano:'lim(ao|oes)',jurubeba:'jurubeba',tubaina:'tubaina',chartreuse:'chartreuse',damasco_l:'licor',cereja_l:'licor',jurupinga:'jurupinga',rose:'vinho rose',cha_v:'\\bcha\\b',camomila:'camomila',bombom:'bombo',amendoim:'amendoim',geleia:'geleia',pimentad:'pimenta(?!-)',s_po:'suco em po',chocolate:'chocolate',salsao:'salsao',limacravo:'lim(ao|oes)'};
-const BEBE='vodka cachaca gin rum rumouro tequila whisky whiskymel conhaque sake soju pisco mezcal rumescuro'.split(' '),FRUTA=new Set(CATS.c.Frutas);
+const TB=Object.fromEntries(`zumbi=Zombie|penicillin-simples=Penicillin|martini-de-maracuja=Pornstar martini|gin-com-manjericao=Gin basil smash|ultima-palavra=Last word|aviao-de-papel=Paper plane|campari-com-laranja=Garibaldi|coquetel-de-champanhe=Champagne cocktail|nu-e-famoso=Naked and famous|whisky-sour=Whiskey sour e Scotch sour|rosto-de-anjo=Angel face|cassino=Casino|paraiso=Paradise|lembre-do-maine=Remember the Maine|conexao-francesa=French connection|pescoco-de-cavalo=Horse's neck|brisa-do-mar=Sea breeze|havaiano-azul=Blue Hawaiian|lagoa-azul=Blue lagoon|ponche-do-fazendeiro=Planter's punch|entre-lencois=Between the sheets|cachaca-com-cola=Samba em Berlim|chelada=Cozumel|cola-com-groselha=Roy Rogers|cerveja-com-whisky=Boilermaker|licor-de-ervas-com-energetico=Jägerbomb|espumante-com-morango=Rossini|nascer-do-sol-sem-alcool=Virgin sunrise|vodka-com-cranberry=Cape Codder|chocolate-quente-com-conhaque=Choconhaque|gin-com-ginger-ale=Gin buck|amendoa-tostada=Toasted almond|morte-a-tarde=Death in the afternoon|quentao-de-vinho=Vinho quente|queda-do-missionario=Missionary's downfall|ponche-da-primavera=Russian spring punch|vodka-com-sabugueiro-e-pimenta=Spicy fifty|kalimotxo=Calimocho, vinho com cola|panache=Shandy, cerveja com limonada|veludo-negro=Black velvet|veludo-dourado=Black velvet com abacaxi|vaca-preta=Cola com sorvete|caipirinha-de-saque=Sakerinha|caipiroska-de-limao=Caipivodka|highball-de-whisky=Whisky com água com gás|soju-com-cerveja=Somaek|mary-sem-alcool=Virgin Mary|pina-colada-sem-alcool=Virgin colada|mojito-sem-alcool=Virgin mojito|daiquiri-congelado=Frozen daiquiri|margarita-picante=Spicy margarita|margarita-azul=Blue margarita|conhaque-com-licor-de-cafe=Dirty mother|shot-green-tea=Green tea shot|martini-de-lichia=Lychee martini|ponche-de-pisco=Pisco punch|daiquiri-do-hemingway=Hemingway special|porto-tonico=Portonic|agua-de-valencia=Agua de Valencia|manhattan-perfeito=Perfect Manhattan|swizzle-de-chartreuse=Chartreuse swizzle|screwdriver=Vodka com laranja|cafe-com-laranja=Bumble coffee|licor-de-cafe-com-cola=Kahlúa com cola|jelly-shot=Shot de gelatina|dirty-martini=Martini sujo|submarino=Cerveja com Steinhäger|negroni-branco=White negroni|lua-azul=Blue moon|vento=Ve.n.to|pastis-com-groselha=Tomate|cerveja-de-trigo-com-limonada=Russ|cerveja-de-trigo-com-banana=Bananenweizen|cerveja-com-azeitona=Dirty beer|cha-com-leite-e-bolinhas=Bubble tea e boba|cha-verde-com-morango-e-bolinhas=Bubble tea de morango|umeshu-com-cha-verde=Umeshu com chá japonês|cafe-vietnamita=Cà phê sữa đá|cha-tailandes=Thai iced tea|highball-de-umeshu=Umeshu com gás|chuhai-de-limao=Lemon sour japonês|mula-nordica=Nordic mule|kir-bretao=Kir breton|sambuca-com-graos-de-cafe=Sambuca con la mosca|terere-com-limao-e-hortela=Tereré, mate gelado|gin-tonica-sem-alcool=GT zero|daiquiri-de-banana=Banana daiquiri|cafe-corretto=Caffè corretto`.split('|').map(x=>x.split('=')));
+const CH={cach_sab:'cachaca',fogop:'licor',umeshu:'vinho de ameixa',pastis:'pastis',arak:'arak',southern:'licor',ginsem:'\\bgin\\b',fiero:'aperitivo',cervtrigo:'cerveja',cervipa:'cerveja',chopv:'chope',ervam:'\\berva',graoc:'graos',salmoura:'agua da azeitona|salmoura',cebolinha:'cebolinha',jambu:'jambu',agave:'agave',x_tanger:'xarope',tapioca:'bolinhas',guaranat:'guarana',s_acerola:'acerola',s_graviola:'graviola',caldo:'caldo',espuma:'espuma',benedictine:'benedictine',melao_l:'licor',xerez:'xerez',mamao:'mamao',abacate:'abacate',gelatina:'gelatina',ovoi:'\\bovo\\b',limao:'limao|limoes',siciliano:'limao',gelo:'gelo|cubos',gelo_coco:'gelo',gelo_sab:'gelo',acucar:'acucar|adoce',sal:'\\bsal\\b',agua:'agua(?! com gas| de coco)',gas:'agua com gas|o gas|com gas',soda:'refrigerante|o gas|soda',cola:'refrigerante|cola',fanta:'refrigerante',fantauva:'refrigerante',citrus:'refrigerante',tonica:'tonica',gingerale:'ginger|refrigerante',guarana:'guarana(?! em po)',tubaina:'refrigerante',s_laranja:'suco(?! do limao)|laranja',laranja:'laranja|suco(?! do limao)',s_abacaxi:'suco|abacaxi',s_cranberry:'cranberry',s_uva:'suco de uva',s_tomate:'tomate',s_pessego:'suco',s_maca:'suco',whisky:'whisky',whiskymel:'whisky',laranjal:'licor|laranja por cima|de laranja para',cafe_l:'licor de cafe|licor',irlandes:'licor|irlandes',pessegol:'licor',menta_l:'licor',cassis:'licor',jager:'licor',l43:'licor',cacau_l:'licor',amaretto:'amaretto',blue:'curacau',coco_l:'rum',rumouro:'rum',rosso:'vermute',bianco:'vermute',seco:'vermute',bitter:'angostura',tinto:'vinho',branco:'vinho',grenadine:'groselha',x_maca:'xarope',x_blue:'xarope',x_gengibre:'xarope',x_morango:'xarope',condensado:'leite condensado|condensado',leite:'leite(?! condensado| de| em)',creme:'creme',leitecoco:'leite de coco',cha:'\\bcha\\b',mate:'mate',hibisco:'\\bcha\\b',ovo:'\\bclara\\b',ingles:'molho',pimenta:'molho',ice:'bebida ice|\\bice\\b',yakult:'fermentado',ninho:'leite em po',avela:'avela',halls:'balas',acai:'acai',chili:'\\bsal\\b',prosa:'pimenta-rosa',guarana_po:'guarana em po',hortela:'hortela',cafe:'cafe',rumescuro:'rum',mezcal:'mezcal',pisco:'pisco',steinhager:'steinhager',amora_l:'licor',limoncello:'limoncello',flor_s:'licor',maras:'maraschino',avela_l:'licor',drambuie:'licor',galliano:'licor',absinto:'absinto',lillet:'aperitivo',porto:'porto',cervpreta:'cerveja',cervsem:'cerveja',espsem:'espumante',pronto:'coquetel pronto',gingerbeer:'ginger',cajuina:'cajuina',s_caju:'suco de caju',s_maracuja:'suco',s_tangerina:'tangerina',tangerina:'tangerina',s_toranja:'toranja',s_manga:'suco',s_goiaba:'suco',x_fv:'xarope',x_maracuja:'xarope',x_coco:'xarope',x_capim:'xarope',x_baunilha:'xarope',x_orgeat:'xarope',x_caramelo:'xarope',baunilha:'baunilha',achoc:'achocolatado',docel:'doce de leite',cereja_c:'cereja',noz:'noz-moscada',pimr:'pimenta-do-reino',cocoral:'coco ralado',anis:'anis',siciliano:'lim(ao|oes)',jurubeba:'jurubeba',tubaina:'tubaina',chartreuse:'chartreuse',damasco_l:'licor',cereja_l:'licor',jurupinga:'jurupinga',rose:'vinho rose',cha_v:'\\bcha\\b',camomila:'camomila',bombom:'bombo',amendoim:'amendoim',geleia:'geleia',pimentad:'pimenta(?!-)',s_po:'suco em po',chocolate:'chocolate',salsao:'salsao',limacravo:'lim(ao|oes)'};
+const BEBE='vodka cachaca gin rum rumouro tequila whisky whiskymel conhaque sake soju pisco mezcal rumescuro tiquira cach_sab genebra shochu'.split(' '),FRUTA=new Set(CATS.c.Frutas);
 const RX={},rx=i=>RX[i]??=new RegExp(CH[i]||norm(I[i]?.n||i).split(' ')[0]);
 const casa=(t,x)=>(t.a||[]).some(i=>{if(rx(i).test(x))return true;return BEBE.includes(i)&&/\ba bebida\b/.test(x)||FRUTA.has(i)&&/\bfrutas?\b/.test(x)})||(t.n&&x.includes(norm(t.n).split(' ')[0]));
-const etapas=r=>{const xs=r.s.map(norm),q=xs.map(()=>[]),sobra=[];
+const etapas=r=>{if(Array.isArray(r.pk)&&r.pk.length==r.it.length)return{q:r.s.map((x,k)=>r.it.filter((t,i)=>r.pk[i]==k)),sobra:[]};
+ const xs=r.s.map(norm),q=xs.map(()=>[]),sobra=[];
  for(const t of r.it){let k=xs.findIndex(x=>casa(t,x));const g=xs.findIndex(x=>/\btudo\b|as (duas|tres)( bebidas)?|partes iguais|as bebidas|o resto|os dois/.test(x));if(k<0)k=g;if(k<0)sobra.push(t);else q[k].push(t)}
  return{q,sobra}};
 // ---------- enfeite: o que é só para ficar bonito não conta na hora de dizer se dá para fazer ----------

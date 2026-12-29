@@ -1,7 +1,7 @@
 // Confere as receitas antes de publicar. Se algo estiver errado, diz a linha e o que arrumar, e nada vai para o ar.
 import fs from 'fs';import vm from 'vm';
 const s=fs.readFileSync(new URL('./site/dados.js',import.meta.url),'utf8'),erros=[],avisos=[];
-const ini=s.indexOf('const R=(`')+10,fim=s.indexOf('`',ini),l0=s.slice(0,ini).split('\n').length,COPOS='rocks high mart wine flute mug shot coupe cobre copao'.split(' ');
+const ini=s.indexOf('const R=(`')+10,fim=s.indexOf('`',ini),l0=s.slice(0,ini).split('\n').length,COPOS='rocks high mart wine flute mug shot coupe cobre copao furacao americano'.split(' ');
 const err=(n,t)=>erros.push([n,t]);
 let I,BASE;try{const c=vm.createContext({document:{getElementById(){}}});vm.runInContext(s.slice(0,ini)+s.slice(fim)+';var _I=I,_B=BASE',c);I=c._I;BASE=c._B}catch(e){try{const c=vm.createContext({document:{getElementById(){}}});vm.runInContext(s+';var _I=I,_B=BASE',c);I=c._I;BASE=c._B}catch(e){err(1,'O arquivo não abre: '+e.message)}}
 if(I){const perto=a=>Object.keys(I).filter(i=>!I[i].tipo&&(i.includes(a)||a.includes(i)&&i.length>3||String(I[i].n).toLowerCase().includes(a))).slice(0,4).join(', '),nomes=new Map;
